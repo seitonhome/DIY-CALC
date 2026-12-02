@@ -11,7 +11,10 @@ export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> 
 
 const Input = React.forwardRef<HTMLInputElement, InputProps>(
   ({ className, type, label, error, hint, prefix, suffix, id, ...props }, ref) => {
-    const inputId = id ?? label?.toLowerCase().replace(/\s+/g, "-");
+    const autoId = React.useId();
+    const inputId = id ?? (label ? label.toLowerCase().replace(/\s+/g, "-") : undefined) ?? autoId;
+    const errorId = `${inputId}-error`;
+    const hintId = `${inputId}-hint`;
     return (
       <div className="w-full">
         {label && (
@@ -26,8 +29,11 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
           <input
             id={inputId}
             type={type ?? "text"}
+            aria-invalid={error ? true : props["aria-invalid"]}
+            aria-describedby={error ? errorId : hint ? hintId : undefined}
             className={cn(
-              "flex h-10 w-full rounded-lg border border-stone-200 bg-white px-3 py-2 text-sm text-stone-900 placeholder:text-stone-400",
+              // 16 px text: smaller makes iOS Safari zoom in on focus
+              "flex h-10 w-full rounded-lg border border-stone-200 bg-white px-3 py-2 text-base text-stone-900 placeholder:text-stone-400",
               "focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent",
               "disabled:cursor-not-allowed disabled:opacity-50 disabled:bg-stone-50",
               "transition-all",
@@ -43,8 +49,8 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             <span className="absolute right-3 text-sm text-stone-400 pointer-events-none">{suffix}</span>
           )}
         </div>
-        {hint && !error && <p className="mt-1 text-xs text-stone-500">{hint}</p>}
-        {error && <p className="mt-1 text-xs text-red-500">{error}</p>}
+        {hint && !error && <p id={hintId} className="mt-1 text-xs text-stone-500">{hint}</p>}
+        {error && <p id={errorId} role="alert" className="mt-1 text-xs text-red-600">{error}</p>}
       </div>
     );
   }

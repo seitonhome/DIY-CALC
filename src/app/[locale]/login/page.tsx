@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { Eye, EyeOff } from "lucide-react";
+import { Turnstile, turnstileEnabled } from "@/components/ui/turnstile";
 
 export default function LoginPage() {
   const t      = useTranslations("auth.login");
@@ -20,6 +21,8 @@ export default function LoginPage() {
   const router = useRouter();
   const [showPass, setShowPass] = useState(false);
   const [error,    setError]    = useState("");
+  const [captchaToken, setCaptchaToken] = useState("");
+  const [captchaKey,   setCaptchaKey]   = useState(0);
 
   const schema = z.object({
     email:    z.string().email(tErr("invalidEmail")),
@@ -33,11 +36,19 @@ export default function LoginPage() {
 
   async function onSubmit(data: FormData) {
     setError("");
+    if (turnstileEnabled && !captchaToken) { setError(tErr("captchaPending")); return; }
     const supabase = createClient();
+    // With Bot Protection on in Supabase Auth, Supabase verifies this token itself.
     const { error: authError } = await supabase.auth.signInWithPassword({
       email: data.email, password: data.password,
+      options: captchaToken ? { captchaToken } : undefined,
     });
-    if (authError) { setError(tErr("invalidCredentials")); return; }
+    if (authError) {
+      setError(authError.status === 429 ? tErr("tooManyRequests") : /captcha/i.test(authError.message) ? tErr("captchaFailed") : tErr("invalidCredentials"));
+      setCaptchaToken("");
+      setCaptchaKey((k) => k + 1);
+      return;
+    }
     router.push("/dashboard");
   }
 
@@ -53,7 +64,7 @@ export default function LoginPage() {
           <h1 style={{ fontSize: 22, fontWeight: 800, color: "#2C2C2C", margin: "0 0 4px", fontFamily: "Georgia, serif" }}>
             DIY Calc Pro
           </h1>
-          <p style={{ fontSize: 13, color: "#9E998F", margin: 0 }}>{t("subtitle")}</p>
+          <p style={{ fontSize: 13, color: "#6B6460", margin: 0 }}>{t("subtitle")}</p>
         </div>
 
         {/* Card */}
@@ -62,15 +73,18 @@ export default function LoginPage() {
             <Input
               label={t("email")}
               type="email"
-              placeholder="tu@email.com"
+              placeholder={t("emailPlaceholder")}
+              inputMode="email"
               error={errors.email?.message}
               autoComplete="email"
               {...register("email")}
             />
             <div style={{ position: "relative" }}>
               <Input
+                id="login-password"
                 label={t("password")}
                 type={showPass ? "text" : "password"}
+                className="pr-11"
                 placeholder="••••••••"
                 error={errors.password?.message}
                 autoComplete="current-password"
@@ -79,20 +93,26 @@ export default function LoginPage() {
               <button
                 type="button"
                 onClick={() => setShowPass(!showPass)}
-                style={{ position: "absolute", right: 12, top: 32, background: "none", border: "none", cursor: "pointer", color: "#9E998F" }}
+                aria-label={showPass ? t("hidePassword") : t("showPassword")}
+                aria-pressed={showPass}
+                aria-controls="login-password"
+                className="focus-visible:outline-2 focus-visible:outline-[#8A6A1A]"
+                style={{ position: "absolute", right: 0, top: 26, width: 44, height: 44, display: "flex", alignItems: "center", justifyContent: "center", background: "none", border: "none", borderRadius: 10, cursor: "pointer", color: "#6B6460" }}
               >
-                {showPass ? <EyeOff size={16} /> : <Eye size={16} />}
+                {showPass ? <EyeOff size={18} aria-hidden="true" /> : <Eye size={18} aria-hidden="true" />}
               </button>
             </div>
 
             <div style={{ textAlign: "right", marginTop: -8 }}>
-              <Link href={`/${locale}/forgot-password`} style={{ fontSize: 12, color: "#C9A347", textDecoration: "none" }}>
+              <Link href={`/${locale}/forgot-password`} style={{ fontSize: 13, color: "#8A6A1A", textDecoration: "none", display: "inline-block", padding: "4px 0" }}>
                 {t("forgot")}
               </Link>
             </div>
 
+            <Turnstile key={captchaKey} onToken={setCaptchaToken} locale={locale} />
+
             {error && (
-              <div style={{ background: "#FEF2F2", border: "1px solid #FCA5A5", borderRadius: 10, padding: "10px 14px", fontSize: 13, color: "#991B1B" }}>
+              <div role="alert" style={{ background: "#FEF2F2", border: "1px solid #FCA5A5", borderRadius: 10, padding: "10px 14px", fontSize: 13, color: "#991B1B" }}>
                 {error}
               </div>
             )}
@@ -101,7 +121,7 @@ export default function LoginPage() {
               type="submit"
               disabled={isSubmitting}
               style={{
-                width: "100%", padding: "13px", background: "#C9A347", color: "white",
+                width: "100%", padding: "13px", background: "#C9A347", color: "#1F1D1A",
                 border: "none", borderRadius: 10, fontSize: 14, fontWeight: 700,
                 cursor: isSubmitting ? "not-allowed" : "pointer", opacity: isSubmitting ? 0.7 : 1,
                 boxShadow: "0 4px 16px #C9A34755"
@@ -113,9 +133,9 @@ export default function LoginPage() {
 
         </div>
 
-        <p style={{ marginTop: 20, textAlign: "center", fontSize: 13, color: "#9E998F" }}>
+        <p style={{ marginTop: 20, textAlign: "center", fontSize: 13, color: "#6B6460" }}>
           {t("noAccount")}{" "}
-          <Link href={`/${locale}/register`} style={{ fontWeight: 600, color: "#C9A347", textDecoration: "none" }}>
+          <Link href={`/${locale}/register`} style={{ fontWeight: 600, color: "#8A6A1A", textDecoration: "none", display: "inline-block", padding: "4px 0" }}>
             {t("register")}
           </Link>
         </p>

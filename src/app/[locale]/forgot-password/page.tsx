@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { createClient } from "@/lib/supabase/client";
 import { CheckCircle, ArrowLeft } from "lucide-react";
+import { Turnstile, turnstileEnabled } from "@/components/ui/turnstile";
 
 export default function ForgotPasswordPage() {
   const t = useTranslations("auth");
@@ -14,17 +15,25 @@ export default function ForgotPasswordPage() {
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [captchaToken, setCaptchaToken] = useState("");
+  const [captchaKey, setCaptchaKey] = useState(0);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setLoading(true);
     setError(null);
+    if (turnstileEnabled && !captchaToken) { setError(t("errors.captchaPending")); return; }
+    setLoading(true);
     const supabase = createClient();
     const { error: err } = await supabase.auth.resetPasswordForEmail(email, {
       redirectTo: `${window.location.origin}/${locale}/reset-password`,
+      captchaToken: captchaToken || undefined,
     });
-    if (err) setError(err.message);
-    else setSent(true);
+    if (err) {
+      // Supabase's own messages are English and technical; show ours instead.
+      setError(err.status === 429 ? t("errors.tooManyRequests") : t("errors.tryLater"));
+      setCaptchaToken("");
+      setCaptchaKey((k) => k + 1);
+    } else setSent(true);
     setLoading(false);
   }
 
@@ -57,7 +66,8 @@ export default function ForgotPasswordPage() {
                   onChange={e => setEmail(e.target.value)}
                   required
                 />
-                {error && <p className="text-sm text-red-600 bg-red-50 rounded-lg px-3 py-2">{error}</p>}
+                <Turnstile key={captchaKey} onToken={setCaptchaToken} locale={locale} />
+                {error && <p role="alert" className="text-sm text-red-700 bg-red-50 rounded-lg px-3 py-2">{error}</p>}
                 <Button type="submit" variant="primary" className="w-full" loading={loading}>
                   {t("forgotPassword.send")}
                 </Button>

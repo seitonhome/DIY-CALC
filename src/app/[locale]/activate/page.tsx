@@ -10,6 +10,10 @@ import { useRouter } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { CheckCircle, Key } from "lucide-react";
+import { authErrorKey } from "@/lib/auth-errors";
+
+// Sales page on the main Seiton site (checkout runs through Hotmart from there).
+const BUY_URL = "https://www.seitonhome.com/diy-calc-pro";
 
 export default function ActivatePage() {
   const t = useTranslations("auth.activate");
@@ -43,9 +47,9 @@ export default function ActivatePage() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ code: data.code }),
     });
-    const result = await res.json();
-    if (!result.ok) {
-      setError(tErr("invalidCode"));
+    const result: { ok?: boolean; error?: string } | null = await res.json().catch(() => null);
+    if (!result?.ok) {
+      setError(result ? tErr(authErrorKey(result.error)) : tErr("genericError"));
       return;
     }
 
@@ -59,7 +63,7 @@ export default function ActivatePage() {
         <div className="w-full max-w-md text-center rounded-2xl border border-stone-200 bg-white p-10 shadow-sm">
           <CheckCircle className="mx-auto h-12 w-12 text-emerald-500 mb-4" />
           <h2 className="text-xl font-bold text-stone-900 mb-2">{t("success")}</h2>
-          <p className="text-sm text-stone-500">Redirigiendo al panel...</p>
+          <p className="text-sm text-stone-600">{t("redirecting")}</p>
         </div>
       </div>
     );
@@ -95,7 +99,7 @@ export default function ActivatePage() {
             />
 
             {error && (
-              <div className="rounded-lg bg-red-50 border border-red-100 px-4 py-3 text-sm text-red-600">{error}</div>
+              <div role="alert" className="rounded-lg bg-red-50 border border-red-100 px-4 py-3 text-sm text-red-700">{error}</div>
             )}
 
             <Button type="submit" variant="primary" className="w-full" loading={isSubmitting}>
@@ -106,9 +110,9 @@ export default function ActivatePage() {
 
         <p className="mt-6 text-center text-sm text-stone-500">
           {t("noCode")}{" "}
-          <Link href={`/${locale}/`} className="font-medium text-amber-700 hover:underline">
+          <a href={BUY_URL} target="_blank" rel="noopener" className="font-medium text-[#8A6A1A] underline underline-offset-2">
             {t("buy")}
-          </Link>
+          </a>
         </p>
       </div>
     </div>

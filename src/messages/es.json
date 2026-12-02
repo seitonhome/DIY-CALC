@@ -254,7 +254,10 @@
       "submit": "Entrar",
       "noAccount": "¿No tienes cuenta?",
       "register": "Regístrate aquí",
-      "loading": "Iniciando sesión..."
+      "loading": "Iniciando sesión...",
+      "emailPlaceholder": "tu@correo.com",
+      "showPassword": "Mostrar contraseña",
+      "hidePassword": "Ocultar contraseña"
     },
     "register": {
       "title": "Crear cuenta",
@@ -269,7 +272,14 @@
       "hasAccount": "¿Ya tienes cuenta?",
       "login": "Inicia sesión aquí",
       "loading": "Creando cuenta...",
-      "success": "Cuenta creada correctamente."
+      "success": "Cuenta creada correctamente.",
+      "namePlaceholder": "María García",
+      "emailPlaceholder": "tu@correo.com",
+      "termsConsent": "Acepto los <terms>Términos de servicio</terms>.",
+      "termsRequired": "Para crear la cuenta tienes que aceptar los Términos de servicio.",
+      "dataConsent": "Autorizo a Seiton Home a tratar mis datos personales (nombre y correo) para crear y administrar mi cuenta, según la <privacy>Política de tratamiento de datos</privacy> y la Ley 1581 de 2012.",
+      "dataConsentRequired": "Sin tu autorización no podemos guardar tus datos ni crear la cuenta.",
+      "successHint": "Ya puedes entrar con tu correo y tu contraseña."
     },
     "activate": {
       "title": "Activar licencia",
@@ -280,7 +290,8 @@
       "loading": "Activando...",
       "success": "¡Licencia activada! Bienvenido a DIY Calc Pro.",
       "noCode": "¿No tienes código?",
-      "buy": "Obtener acceso completo"
+      "buy": "Obtener acceso completo",
+      "redirecting": "Te estamos llevando al panel..."
     },
     "email": "Correo electrónico",
     "backToLogin": "Volver al inicio de sesión",
@@ -312,7 +323,14 @@
       "expiredCode": "Este código ha expirado",
       "genericError": "Ocurrió un error. Intenta de nuevo.",
       "invalidCredentials": "Correo o contraseña incorrectos",
-      "emailTaken": "Ya existe una cuenta con este correo."
+      "emailTaken": "Ya existe una cuenta con este correo.",
+      "signupFailed": "No pudimos crear la cuenta. Inténtalo de nuevo en unos minutos o escríbenos a servicioalcliente@seitonhome.com.",
+      "licenseFailed": "Tu cuenta quedó creada, pero la licencia no se activó. Escríbenos a servicioalcliente@seitonhome.com con tu correo y la dejamos lista.",
+      "tooManyRequests": "Hiciste varios intentos seguidos. Espera un minuto y vuelve a probar.",
+      "captchaFailed": "No pudimos comprobar que eres una persona. Recarga la página y vuelve a intentarlo.",
+      "captchaPending": "Espera a que termine la verificación de seguridad de abajo.",
+      "network": "No pudimos revisar tu código en este momento. Inténtalo de nuevo en unos minutos.",
+      "tryLater": "No pudimos enviar el correo. Espera unos minutos y vuelve a intentarlo."
     }
   },
   "dashboard": {
