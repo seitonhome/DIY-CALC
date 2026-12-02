@@ -5,6 +5,7 @@ import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { AppLayout } from "@/components/layout/app-layout";
+import { useCalculatorFeedback, FormErrorSummary } from "@/components/ui/form-feedback";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -140,6 +141,8 @@ export default function ResinCalculatorPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [resinCategory]);
 
+  const { invalidItems, onInvalid, onCalculated, resultsRef } = useCalculatorFeedback();
+
   const onSubmit = useCallback((data: FormValues) => {
     const volumeToUse = data.moldVolumeMl || moldVolFromShape;
     const calc = calculateResin({
@@ -149,7 +152,8 @@ export default function ResinCalculatorPage() {
     } as any);
     setResults(calc);
     setSaved(false);
-  }, [moldVolFromShape]);
+    onCalculated();
+  }, [moldVolFromShape, onCalculated]);
 
   async function handleSave() {
     if (!results) return;
@@ -222,7 +226,7 @@ export default function ResinCalculatorPage() {
         </div>
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit)}>
+      <form onSubmit={handleSubmit(onSubmit, onInvalid)}>
         <div className="grid gap-6 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-4">
 
@@ -453,6 +457,7 @@ export default function ResinCalculatorPage() {
               </CardContent>
             </Card>
 
+            <FormErrorSummary items={invalidItems} />
             <div className="flex gap-3">
               <Button type="submit" variant="primary" className="flex-1 sm:flex-none">
                 <Droplets className="h-4 w-4" />
@@ -466,7 +471,7 @@ export default function ResinCalculatorPage() {
           </div>
 
           {/* RIGHT: Results */}
-          <div className="space-y-4">
+          <div ref={resultsRef} className="space-y-4 scroll-mt-20">
             <TipsRotator locale={locale} category="resin" resultsKey={results} />
             {results ? (
               <>

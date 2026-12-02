@@ -130,6 +130,9 @@ export interface SoapCalculationResult extends CalculationResults {
   isSaponified: boolean;
 }
 
+export const NAOH_TO_KOH = 56.11 / 40.0;
+export const KOH_PURITY = 0.9;
+
 const SAPONIFIED_TYPES = ["coldProcess", "hotProcess", "liquid", "castile", "shampooBarCP", "saltBar", "milkSoap"];
 
 export function calculateSoap(inputs: SoapInputs & {
@@ -196,16 +199,17 @@ export function calculateSoap(inputs: SoapInputs & {
       other:      otherOilsPct  || 0,
     };
 
-    // KOH adjustment for liquid soap (KOH purity ~90%, NaOH purity ~99%)
+    // SAP_VALUES are NaOH g/g. KOH = NaOH × (56.11 / 40.00) molar mass ratio, then
+    // divided by the ~90% purity of commercial KOH flakes.
     const isLiquid = soapType === "liquid";
-    lyeAmountG = calculateLye(oilBlend, totalOilsG, superfattPct || 5);
-    if (isLiquid) lyeAmountG = lyeAmountG * (0.134 / 0.090) * 1.40; // NaOH→KOH conversion × purity
+    lyeAmountG = calculateLye(oilBlend, totalOilsG, superfattPct ?? 5);
+    if (isLiquid) lyeAmountG = Math.round(lyeAmountG * NAOH_TO_KOH / KOH_PURITY * 100) / 100;
 
     waterAmountG = calculateWaterForLye(lyeAmountG, lyeConcentrationPct || 38);
 
     const totalOilPct = Object.values(oilBlend).reduce((s, v) => s + v, 0);
     if (totalOilPct > 101) warnings.push("oilPctOver100");
-    if (totalOilPct < 99 && totalOilPct > 0) warnings.push("oilPctUnder100");
+    if (totalOilPct < 99) warnings.push("oilPctUnder100");
     if ((castorPct || 0) > 15) warnings.push("castorHigh");
     if (superfattPct > 10) warnings.push("highSuperfat");
     if (isLiquid && (superfattPct || 0) > 3) warnings.push("liquidSoapHighSuperfat");

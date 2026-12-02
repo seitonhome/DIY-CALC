@@ -5,6 +5,7 @@ import { useForm, Controller, useFieldArray } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { AppLayout } from "@/components/layout/app-layout";
+import { useCalculatorFeedback, FormErrorSummary } from "@/components/ui/form-feedback";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -114,11 +115,14 @@ export default function MultiCalculatorPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const { invalidItems, onInvalid, onCalculated, resultsRef } = useCalculatorFeedback();
+
   const onSubmit = useCallback((data: FormValues) => {
     const calc = calculateMulti(data as unknown as MultiInputs);
     setResults(calc);
     setSaved(false);
-  }, []);
+    onCalculated();
+  }, [onCalculated]);
 
   async function handleSave() {
     if (!results) return;
@@ -150,7 +154,7 @@ export default function MultiCalculatorPage() {
         <p className="text-xs text-stone-400 mt-1">{t("description")}</p>
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit)}>
+      <form onSubmit={handleSubmit(onSubmit, onInvalid)}>
         <div className="grid gap-6 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-4">
             <Card>
@@ -263,6 +267,7 @@ export default function MultiCalculatorPage() {
               </CardContent>
             </Card>
 
+            <FormErrorSummary items={invalidItems} />
             <div className="flex gap-3">
               <Button type="submit" variant="primary" className="flex-1 sm:flex-none">
                 <Package className="h-4 w-4" />{tCommon("calculate")}
@@ -273,7 +278,7 @@ export default function MultiCalculatorPage() {
             </div>
           </div>
 
-          <div className="space-y-4">
+          <div ref={resultsRef} className="space-y-4 scroll-mt-20">
             <TipsRotator locale={locale} category="multi" resultsKey={results} />
             {results ? (
               <>

@@ -5,6 +5,7 @@ import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { AppLayout } from "@/components/layout/app-layout";
+import { useCalculatorFeedback, FormErrorSummary } from "@/components/ui/form-feedback";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -44,7 +45,7 @@ function getCandleSteps(locale: Locale, waxType: string, isMW: boolean, results:
 }
 
 const schema = z.object({
-  productName: z.string().min(1),
+  productName: z.string().default(""),
   candleType: z.string().min(1),
   moldShape: z.string().min(1),
   // Dimensions
@@ -115,7 +116,7 @@ export default function CandlesCalculatorPage() {
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
 
-  const { register, handleSubmit, control, watch, reset, setValue, formState: { errors, isSubmitting } } = useForm<FormValues>({
+  const { register, handleSubmit, control, watch, reset, setValue, formState: { isSubmitting } } = useForm<FormValues>({
     resolver: zodResolver(schema) as any,
     defaultValues: {
       candleType: "glass",
@@ -163,6 +164,8 @@ export default function CandlesCalculatorPage() {
   const vybarType = watch("vybarType");
   const isMoldWax = waxType === "moldWax";
 
+  const { invalidItems, onInvalid, onCalculated, resultsRef } = useCalculatorFeedback();
+
   const onSubmit = useCallback((data: FormValues) => {
     const dims = {
       diameter: data.diameter,
@@ -179,7 +182,8 @@ export default function CandlesCalculatorPage() {
     const calc = calculateCandles(inputs);
     setResults(calc);
     setSaved(false);
-  }, []);
+    onCalculated();
+  }, [onCalculated]);
 
   async function handleSave() {
     if (!results) return;
@@ -223,7 +227,7 @@ export default function CandlesCalculatorPage() {
         <p className="text-sm text-stone-500">{t("subtitle")}</p>
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit)}>
+      <form onSubmit={handleSubmit(onSubmit, onInvalid)}>
         <div className="grid gap-6 lg:grid-cols-3">
           {/* LEFT: inputs */}
           <div className="lg:col-span-2 space-y-4">
@@ -234,7 +238,6 @@ export default function CandlesCalculatorPage() {
                   label={tCommon("productName")}
                   placeholder="Ej: Vela Lavanda 200g"
                   {...register("productName")}
-                  error={errors.productName?.message}
                 />
               </CardContent>
             </Card>
@@ -709,6 +712,7 @@ export default function CandlesCalculatorPage() {
             </Tabs>
 
             {/* Action buttons */}
+            <FormErrorSummary items={invalidItems} />
             <div className="flex gap-3 flex-wrap">
               <Button type="submit" variant="primary" loading={isSubmitting} className="flex-1 sm:flex-none">
                 <Flame className="h-4 w-4" />
@@ -722,7 +726,7 @@ export default function CandlesCalculatorPage() {
           </div>
 
           {/* RIGHT: results */}
-          <div className="space-y-4">
+          <div ref={resultsRef} className="space-y-4 scroll-mt-20">
             <TipsRotator locale={locale} category="candles" resultsKey={results} />
             {results ? (
               <>

@@ -5,6 +5,7 @@ import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { AppLayout } from "@/components/layout/app-layout";
+import { useCalculatorFeedback, FormErrorSummary } from "@/components/ui/form-feedback";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -114,6 +115,8 @@ export default function PlasterCalculatorPage() {
     setMoldDims(dims);
   }
 
+  const { invalidItems, onInvalid, onCalculated, resultsRef } = useCalculatorFeedback();
+
   const onSubmit = useCallback((data: FormValues) => {
     const calc = calculatePlaster({
       ...data,
@@ -122,7 +125,8 @@ export default function PlasterCalculatorPage() {
     } as any);
     setResults(calc);
     setSaved(false);
-  }, [moldShape, moldDims]);
+    onCalculated();
+  }, [moldShape, moldDims, onCalculated]);
 
   async function handleSave() {
     if (!results) return;
@@ -170,7 +174,7 @@ export default function PlasterCalculatorPage() {
         </div>
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit)}>
+      <form onSubmit={handleSubmit(onSubmit, onInvalid)}>
         <div className="grid gap-6 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-4">
 
@@ -259,6 +263,7 @@ export default function PlasterCalculatorPage() {
               </CardContent>
             </Card>
 
+            <FormErrorSummary items={invalidItems} />
             <div className="flex gap-3">
               <Button type="submit" variant="primary" className="flex-1 sm:flex-none">
                 <Layers3 className="h-4 w-4" />
@@ -272,7 +277,7 @@ export default function PlasterCalculatorPage() {
           </div>
 
           {/* RIGHT: Results */}
-          <div className="space-y-4">
+          <div ref={resultsRef} className="space-y-4 scroll-mt-20">
             <TipsRotator locale={locale} category="plaster" resultsKey={results} />
             {results ? (
               <>

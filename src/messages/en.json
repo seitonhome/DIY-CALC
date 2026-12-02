@@ -40,9 +40,18 @@
       "title": "Selling more does not always mean earning more",
       "subtitle": "Many makers end up losing money without realizing it",
       "items": [
-        { "title": "They estimate by intuition", "desc": "They guess costs without real data and set prices without technical basis." },
-        { "title": "They forget critical variables", "desc": "Waste, packaging, labor, time, and commissions are never included." },
-        { "title": "They sell at a loss", "desc": "Even as sales grow, the real margin is negative or invisible." }
+        {
+          "title": "They estimate by intuition",
+          "desc": "They guess costs without real data and set prices without technical basis."
+        },
+        {
+          "title": "They forget critical variables",
+          "desc": "Waste, packaging, labor, time, and commissions are never included."
+        },
+        {
+          "title": "They sell at a loss",
+          "desc": "Even as sales grow, the real margin is negative or invisible."
+        }
       ]
     },
     "solution": {
@@ -60,43 +69,113 @@
       "title": "A calculator for every material",
       "subtitle": "Specialized logic per category — not generic calculations",
       "items": [
-        { "name": "Candles", "desc": "Wax, fragrance, wick, molds, waste, and pricing." },
-        { "name": "Epoxy resin", "desc": "Mix ratio, layers, pigments, molds, and coverage." },
-        { "name": "Artisan soap", "desc": "Saponification, oils, SAP index, and curing time." },
-        { "name": "Decorative concrete", "desc": "Mix, pigments, sealant, and drying time." },
-        { "name": "Plaster & gypsum", "desc": "Water/plaster ratio, release agent, and setting time." },
-        { "name": "Multi-material", "desc": "Combine multiple materials in one product or set." }
+        {
+          "name": "Candles",
+          "desc": "Wax, fragrance, wick, molds, waste, and pricing."
+        },
+        {
+          "name": "Epoxy resin",
+          "desc": "Mix ratio, layers, pigments, molds, and coverage."
+        },
+        {
+          "name": "Artisan soap",
+          "desc": "Saponification, oils, SAP index, and curing time."
+        },
+        {
+          "name": "Decorative concrete",
+          "desc": "Mix, pigments, sealant, and drying time."
+        },
+        {
+          "name": "Plaster & gypsum",
+          "desc": "Water/plaster ratio, release agent, and setting time."
+        },
+        {
+          "name": "Multi-material",
+          "desc": "Combine multiple materials in one product or set."
+        }
       ]
     },
     "benefits": {
       "title": "Everything you need to professionalize your production",
       "items": [
-        { "title": "Precise formulas", "desc": "Calculate exact quantities of each material before you produce." },
-        { "title": "Zero hidden losses", "desc": "Include all the variables that are usually forgotten." },
-        { "title": "Profitable prices", "desc": "Set prices based on data, not intuition." },
-        { "title": "Save your recipes", "desc": "Formula library with versions and comparisons." },
-        { "title": "Compare scenarios", "desc": "Evaluate materials, suppliers, and pricing strategies." },
-        { "title": "Export results", "desc": "Professional PDF with technical and cost sheets." },
-        { "title": "Complete library", "desc": "Register materials and molds, control your inventory." },
-        { "title": "Multi-material", "desc": "Create sets and combined products with integrated costs." }
+        {
+          "title": "Precise formulas",
+          "desc": "Calculate exact quantities of each material before you produce."
+        },
+        {
+          "title": "Zero hidden losses",
+          "desc": "Include all the variables that are usually forgotten."
+        },
+        {
+          "title": "Profitable prices",
+          "desc": "Set prices based on data, not intuition."
+        },
+        {
+          "title": "Save your recipes",
+          "desc": "Formula library with versions and comparisons."
+        },
+        {
+          "title": "Compare scenarios",
+          "desc": "Evaluate materials, suppliers, and pricing strategies."
+        },
+        {
+          "title": "Export results",
+          "desc": "Professional PDF with technical and cost sheets."
+        },
+        {
+          "title": "Complete library",
+          "desc": "Register materials and molds, control your inventory."
+        },
+        {
+          "title": "Multi-material",
+          "desc": "Create sets and combined products with integrated costs."
+        }
       ]
     },
     "howItWorks": {
       "title": "How it works",
       "steps": [
-        { "step": "1", "title": "Choose your category", "desc": "Candles, resin, soap, concrete, plaster, or multi-material." },
-        { "step": "2", "title": "Enter your data", "desc": "Materials, quantities, costs, mold, and production variables." },
-        { "step": "3", "title": "Get results", "desc": "Real cost, suggested price, margin, and automatic recommendations." },
-        { "step": "4", "title": "Save and export", "desc": "Save the formula, export the PDF, and make data-driven decisions." }
+        {
+          "step": "1",
+          "title": "Choose your category",
+          "desc": "Candles, resin, soap, concrete, plaster, or multi-material."
+        },
+        {
+          "step": "2",
+          "title": "Enter your data",
+          "desc": "Materials, quantities, costs, mold, and production variables."
+        },
+        {
+          "step": "3",
+          "title": "Get results",
+          "desc": "Real cost, suggested price, margin, and automatic recommendations."
+        },
+        {
+          "step": "4",
+          "title": "Save and export",
+          "desc": "Save the formula, export the PDF, and make data-driven decisions."
+        }
       ]
     },
     "forWho": {
       "title": "Who is DIY Calc Pro for?",
       "items": [
-        { "title": "DIY entrepreneurs", "desc": "Who want to know their real cost before setting prices." },
-        { "title": "Artisan brands", "desc": "That need to systematize production and cost management." },
-        { "title": "Content creators", "desc": "Who teach DIY and need to share formulas with precision." },
-        { "title": "Online and physical stores", "desc": "Selling on marketplaces who need safe profit margins." }
+        {
+          "title": "DIY entrepreneurs",
+          "desc": "Who want to know their real cost before setting prices."
+        },
+        {
+          "title": "Artisan brands",
+          "desc": "That need to systematize production and cost management."
+        },
+        {
+          "title": "Content creators",
+          "desc": "Who teach DIY and need to share formulas with precision."
+        },
+        {
+          "title": "Online and physical stores",
+          "desc": "Selling on marketplaces who need safe profit margins."
+        }
       ]
     },
     "pricing": {
@@ -319,6 +398,16 @@
         "energyCost": "Electricity, gas, or other energy used in production.",
         "desiredMarginPct": "Profit percentage you want to maintain on the sale price.",
         "platformFeePct": "Commission charged by the platform where you sell (Etsy, Amazon, etc.)."
+      },
+      "validation": {
+        "title": "Check this before calculating:",
+        "range": "has to be between {min} and {max}",
+        "min": "has to be {min} or more",
+        "max": "has to be {max} or less",
+        "required": "can't be empty",
+        "invalid": "the value isn't valid",
+        "field": "A field",
+        "hiddenField": "There's an out-of-range value in another tab of the form. Open them and check the numbers in red."
       }
     },
     "results": {
@@ -595,7 +684,9 @@
         "sapIndex": "SAP index",
         "calculatedLye": "Calculated lye (NaOH / KOH)",
         "tooltipSuperfat": "Superfat (2–8%) leaves free oils in the soap for skin softness. Higher superfat = softer soap but less cleansing.",
-        "tooltipLye": "Automatically calculated using the saponification index of each oil."
+        "tooltipLye": "Automatically calculated using the saponification index of each oil.",
+        "oilsMustSum100": "Your oils add up to {total}%. Adjust them to 100%: with any other total the lye amount comes out wrong and the soap can end up harsh or greasy.",
+        "oilsMustSum100Field": "Total oils"
       },
       "additives": {
         "title": "Additives and extras",

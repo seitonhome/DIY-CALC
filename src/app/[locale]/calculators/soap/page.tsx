@@ -21,6 +21,7 @@ import { Sparkles, AlertTriangle, Save, FileDown, RefreshCw, ShieldAlert, Scale,
 import { saveFormula } from "@/lib/formulas";
 import { getPreferredCurrency } from "@/lib/preferences";
 import { CURRENCIES } from "@/lib/currencies";
+import { useCalculatorFeedback, FormErrorSummary } from "@/components/ui/form-feedback";
 
 function getSoapSteps(locale: Locale, soapType: string, soapData: (typeof SOAP_TYPES)[string], results: SoapCalculationResult | null): StepGuideStep[] {
   const es = locale === "es";
@@ -100,6 +101,8 @@ const schema = z.object({
 
 type FormValues = z.infer<typeof schema>;
 
+const OIL_FIELDS = ["olivePct", "coconutPct", "palmPct", "sheaPct", "cocoaPct", "castorPct", "lardPct", "tallowPct", "sunflowerPct", "avocadoPct", "riceBranPct", "sweetAlmondPct", "otherOilsPct"] as const;
+
 export default function SoapCalculatorPage() {
   const t = useTranslations("calculators.soap");
   const tCommon = useTranslations("calculators.common");
@@ -133,11 +136,21 @@ export default function SoapCalculatorPage() {
   const soapData = SOAP_TYPES[soapType] ?? SOAP_TYPES.meltPour;
   const isSaponified = soapData.isSaponified;
 
+  const { invalidItems, onInvalid, onCalculated, showInvalid, resultsRef } = useCalculatorFeedback();
+
   const onSubmit = useCallback((data: FormValues) => {
     const calc = calculateSoap(data as unknown as SoapInputs);
+    // A lye amount computed from oils that don't add up to 100 % is unsafe: block it.
+    if (calc.isSaponified && (calc.warnings.includes("oilPctOver100") || calc.warnings.includes("oilPctUnder100"))) {
+      const total = OIL_FIELDS.reduce((sum, f) => sum + (Number(data[f]) || 0), 0);
+      setResults(null);
+      showInvalid([`${t("saponification.oilsMustSum100Field")}: ${t("saponification.oilsMustSum100", { total })}`], document.querySelector<HTMLInputElement>('[name="olivePct"]'));
+      return;
+    }
     setResults(calc);
     setSaved(false);
-  }, []);
+    onCalculated();
+  }, [onCalculated, showInvalid, t]);
 
   async function handleSave() {
     if (!results) return;
@@ -165,7 +178,7 @@ export default function SoapCalculatorPage() {
         <p className="text-sm text-stone-500">{t("subtitle")}</p>
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit)}>
+      <form onSubmit={handleSubmit(onSubmit, onInvalid)}>
         <div className="grid gap-6 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-4">
             <Card>
@@ -357,6 +370,7 @@ export default function SoapCalculatorPage() {
               </CardContent>
             </Card>
 
+            <FormErrorSummary items={invalidItems} />
             <div className="flex gap-3">
               <Button type="submit" variant="primary" className="flex-1 sm:flex-none">
                 <Sparkles className="h-4 w-4" />{tCommon("calculate")}
@@ -367,7 +381,7 @@ export default function SoapCalculatorPage() {
             </div>
           </div>
 
-          <div className="space-y-4">
+          <div ref={resultsRef} className="space-y-4 scroll-mt-20">
             <TipsRotator locale={locale} category="soap" resultsKey={results} />
             {results ? (
               <>

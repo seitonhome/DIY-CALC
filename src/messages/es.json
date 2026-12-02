@@ -40,9 +40,18 @@
       "title": "Vender mucho no siempre significa ganar más",
       "subtitle": "Muchos creadores terminan perdiendo dinero sin saberlo",
       "items": [
-        { "title": "Calculan a ojo", "desc": "Estiman costos sin datos reales y fijan precios sin base técnica." },
-        { "title": "Olvidan variables críticas", "desc": "Merma, empaque, mano de obra, tiempo y comisiones no se incluyen." },
-        { "title": "Venden con pérdida", "desc": "Aunque las ventas crecen, el margen real es negativo o invisible." }
+        {
+          "title": "Calculan a ojo",
+          "desc": "Estiman costos sin datos reales y fijan precios sin base técnica."
+        },
+        {
+          "title": "Olvidan variables críticas",
+          "desc": "Merma, empaque, mano de obra, tiempo y comisiones no se incluyen."
+        },
+        {
+          "title": "Venden con pérdida",
+          "desc": "Aunque las ventas crecen, el margen real es negativo o invisible."
+        }
       ]
     },
     "solution": {
@@ -60,43 +69,113 @@
       "title": "Una calculadora para cada material",
       "subtitle": "Lógica especializada por categoría, no cálculos genéricos",
       "items": [
-        { "name": "Velas artesanales", "desc": "Cera, fragancia, pabilo, moldes, merma y precio." },
-        { "name": "Resina epóxica", "desc": "Ratio de mezcla, capas, pigmentos, moldes y cobertura." },
-        { "name": "Jabón artesanal", "desc": "Saponificación, aceites, índice SAP y curado." },
-        { "name": "Concreto decorativo", "desc": "Mezcla, pigmentos, sellador y tiempo de secado." },
-        { "name": "Yeso y escayola", "desc": "Ratio agua/yeso, desmoldante y tiempo de fraguado." },
-        { "name": "Multimaterial", "desc": "Combina varios materiales en un solo producto o set." }
+        {
+          "name": "Velas artesanales",
+          "desc": "Cera, fragancia, pabilo, moldes, merma y precio."
+        },
+        {
+          "name": "Resina epóxica",
+          "desc": "Ratio de mezcla, capas, pigmentos, moldes y cobertura."
+        },
+        {
+          "name": "Jabón artesanal",
+          "desc": "Saponificación, aceites, índice SAP y curado."
+        },
+        {
+          "name": "Concreto decorativo",
+          "desc": "Mezcla, pigmentos, sellador y tiempo de secado."
+        },
+        {
+          "name": "Yeso y escayola",
+          "desc": "Ratio agua/yeso, desmoldante y tiempo de fraguado."
+        },
+        {
+          "name": "Multimaterial",
+          "desc": "Combina varios materiales en un solo producto o set."
+        }
       ]
     },
     "benefits": {
       "title": "Todo lo que necesitas para profesionalizar tu producción",
       "items": [
-        { "title": "Fórmulas precisas", "desc": "Calcula cantidades exactas de cada material antes de producir." },
-        { "title": "Cero pérdidas ocultas", "desc": "Incluye todas las variables que normalmente se olvidan." },
-        { "title": "Precios rentables", "desc": "Define precios basados en datos, no en intuición." },
-        { "title": "Guarda tus recetas", "desc": "Biblioteca de fórmulas con versiones y comparaciones." },
-        { "title": "Compara escenarios", "desc": "Evalúa materiales, proveedores y estrategias de precio." },
-        { "title": "Exporta resultados", "desc": "PDF profesional con ficha técnica y de costos." },
-        { "title": "Biblioteca completa", "desc": "Registra materiales, moldes y controla tu inventario." },
-        { "title": "Multimaterial", "desc": "Crea sets y productos combinados con costos integrados." }
+        {
+          "title": "Fórmulas precisas",
+          "desc": "Calcula cantidades exactas de cada material antes de producir."
+        },
+        {
+          "title": "Cero pérdidas ocultas",
+          "desc": "Incluye todas las variables que normalmente se olvidan."
+        },
+        {
+          "title": "Precios rentables",
+          "desc": "Define precios basados en datos, no en intuición."
+        },
+        {
+          "title": "Guarda tus recetas",
+          "desc": "Biblioteca de fórmulas con versiones y comparaciones."
+        },
+        {
+          "title": "Compara escenarios",
+          "desc": "Evalúa materiales, proveedores y estrategias de precio."
+        },
+        {
+          "title": "Exporta resultados",
+          "desc": "PDF profesional con ficha técnica y de costos."
+        },
+        {
+          "title": "Biblioteca completa",
+          "desc": "Registra materiales, moldes y controla tu inventario."
+        },
+        {
+          "title": "Multimaterial",
+          "desc": "Crea sets y productos combinados con costos integrados."
+        }
       ]
     },
     "howItWorks": {
       "title": "Cómo funciona",
       "steps": [
-        { "step": "1", "title": "Elige tu categoría", "desc": "Velas, resina, jabón, concreto, yeso o multimaterial." },
-        { "step": "2", "title": "Ingresa tus datos", "desc": "Materiales, cantidades, costos, molde y variables de producción." },
-        { "step": "3", "title": "Obtén resultados", "desc": "Costo real, precio sugerido, margen y recomendaciones automáticas." },
-        { "step": "4", "title": "Guarda y exporta", "desc": "Guarda la fórmula, exporta el PDF y toma decisiones con datos." }
+        {
+          "step": "1",
+          "title": "Elige tu categoría",
+          "desc": "Velas, resina, jabón, concreto, yeso o multimaterial."
+        },
+        {
+          "step": "2",
+          "title": "Ingresa tus datos",
+          "desc": "Materiales, cantidades, costos, molde y variables de producción."
+        },
+        {
+          "step": "3",
+          "title": "Obtén resultados",
+          "desc": "Costo real, precio sugerido, margen y recomendaciones automáticas."
+        },
+        {
+          "step": "4",
+          "title": "Guarda y exporta",
+          "desc": "Guarda la fórmula, exporta el PDF y toma decisiones con datos."
+        }
       ]
     },
     "forWho": {
       "title": "¿Para quién es DIY Calc Pro?",
       "items": [
-        { "title": "Emprendedores DIY", "desc": "Que quieren conocer su costo real antes de fijar precios." },
-        { "title": "Marcas artesanales", "desc": "Que necesitan sistematizar su producción y costeo." },
-        { "title": "Creadores de contenido", "desc": "Que enseñan DIY y necesitan compartir fórmulas con precisión." },
-        { "title": "Tiendas físicas y online", "desc": "Que venden en marketplace y necesitan márgenes seguros." }
+        {
+          "title": "Emprendedores DIY",
+          "desc": "Que quieren conocer su costo real antes de fijar precios."
+        },
+        {
+          "title": "Marcas artesanales",
+          "desc": "Que necesitan sistematizar su producción y costeo."
+        },
+        {
+          "title": "Creadores de contenido",
+          "desc": "Que enseñan DIY y necesitan compartir fórmulas con precisión."
+        },
+        {
+          "title": "Tiendas físicas y online",
+          "desc": "Que venden en marketplace y necesitan márgenes seguros."
+        }
       ]
     },
     "pricing": {
@@ -319,6 +398,16 @@
         "energyCost": "Electricidad, gas u otra energía usada en la producción.",
         "desiredMarginPct": "Porcentaje de ganancia que quieres mantener sobre el precio de venta.",
         "platformFeePct": "Comisión que cobra la plataforma donde vendes (Etsy, MercadoLibre, etc.)."
+      },
+      "validation": {
+        "title": "Revisa esto antes de calcular:",
+        "range": "tiene que estar entre {min} y {max}",
+        "min": "tiene que ser {min} o más",
+        "max": "tiene que ser {max} o menos",
+        "required": "no puede quedar vacío",
+        "invalid": "el valor no es válido",
+        "field": "Un campo",
+        "hiddenField": "Hay un dato fuera de rango en otra pestaña del formulario. Ábrelas y revisa los números en rojo."
       }
     },
     "results": {
@@ -595,7 +684,9 @@
         "sapIndex": "Índice SAP",
         "calculatedLye": "Sosa / KOH calculada",
         "tooltipSuperfat": "El sobreengrasado (2-8%) deja aceites libres en el jabón para suavidad. Más sobreengrase = jabón más suave pero con menos limpieza.",
-        "tooltipLye": "Calculado automáticamente con el índice de saponificación de cada aceite."
+        "tooltipLye": "Calculado automáticamente con el índice de saponificación de cada aceite.",
+        "oilsMustSum100": "Tus aceites suman {total} %. Ajústalos hasta llegar a 100 %: con otro total la cantidad de sosa sale mal y el jabón puede quedar cáustico o grasoso.",
+        "oilsMustSum100Field": "Total de aceites"
       },
       "additives": {
         "title": "Aditivos y extras",
