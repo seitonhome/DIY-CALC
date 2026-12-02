@@ -1,3 +1,4 @@
+import { routeMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import Image from "next/image";
 import { getLocale } from "next-intl/server";
@@ -208,3 +209,5 @@ export default async function PrivacyPage() {
     </div>
   );
 }
+
+export const generateMetadata = routeMetadata("privacy");

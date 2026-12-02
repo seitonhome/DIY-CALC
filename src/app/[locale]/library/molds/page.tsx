@@ -1,3 +1,4 @@
+import { routeMetadata } from "@/lib/metadata";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import { getLocale } from "next-intl/server";
@@ -11,3 +12,5 @@ export default async function MoldsPage() {
   const { data: molds } = await supabase.from("molds").select("*").eq("user_id", user.id).order("name");
   return <MoldsClient molds={molds ?? []} userId={user.id} />;
 }
+
+export const generateMetadata = routeMetadata("molds");

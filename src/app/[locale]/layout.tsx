@@ -1,8 +1,15 @@
 import { NextIntlClientProvider } from "next-intl";
-import { getMessages, setRequestLocale } from "next-intl/server";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { Geist, Geist_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { routing } from "@/i18n/routing";
 import type { Metadata } from "next";
+import "../globals.css";
+
+const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 type Props = { children: React.ReactNode; params: Promise<{ locale: string }> };
 
@@ -12,25 +19,23 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "meta" });
+  const appName = t("appName");
   return {
-    title: "DIY Calc Pro by Seiton Home",
-    description:
-      locale === "es"
-        ? "La calculadora profesional para creadores DIY. Calcula materiales, costos, precios y márgenes con precisión."
-        : "The professional calculator for DIY makers. Calculate materials, costs, prices and margins with precision.",
+    metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://diycalc.seitonhome.com"),
+    title: { default: appName, template: `%s | DIY Calc Pro` },
+    description: t("description"),
+    // Private, license-gated app: the public sales page is seitonhome.com/diy-calc-pro.
+    robots: { index: false, follow: false },
     openGraph: {
-      title: "DIY Calc Pro by Seiton Home",
+      title: appName,
+      description: t("description"),
       siteName: "Seiton Home",
-      locale: locale === "es" ? "es_MX" : "en_US",
+      locale: locale === "es" ? "es_CO" : "en_US",
       type: "website",
+      images: [{ url: "/og.png", width: 1200, height: 630, alt: appName }],
     },
-    alternates: {
-      canonical: `/${locale}`,
-      languages: {
-        "es": "/es",
-        "en": "/en",
-      },
-    },
+    twitter: { card: "summary_large_image", title: appName, description: t("description"), images: ["/og.png"] },
   };
 }
 
@@ -50,8 +55,14 @@ export default async function LocaleLayout({ children, params }: Props) {
   const messages = await getMessages({ locale });
 
   return (
-    <NextIntlClientProvider messages={messages} locale={locale}>
-      {children}
-    </NextIntlClientProvider>
+    <html lang={locale} className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+      <body className="min-h-full">
+        <NextIntlClientProvider messages={messages} locale={locale}>
+          {children}
+        </NextIntlClientProvider>
+        <Analytics />
+        <SpeedInsights />
+      </body>
+    </html>
   );
 }

@@ -1,3 +1,4 @@
+import { routeMetadata } from "@/lib/metadata";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import { getLocale } from "next-intl/server";
@@ -23,3 +24,5 @@ export default async function AdminPage() {
 
   return <AdminClient users={users ?? []} calculations={calculations ?? []} />;
 }
+
+export const generateMetadata = routeMetadata("admin");
