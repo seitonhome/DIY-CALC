@@ -2,6 +2,7 @@ import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import { getLocale } from "next-intl/server";
 import { AdminClient } from "./admin-client";
+import { isAllowedAdminEmail } from "@/lib/admin";
 
 export default async function AdminPage() {
   const supabase = await createClient();
@@ -10,7 +11,7 @@ export default async function AdminPage() {
   if (!user) redirect(`/${locale}/login`);
 
   const { data: profile } = await supabase.from("users_profile").select("role").eq("user_id", user.id).single();
-  if (profile?.role !== "admin") redirect(`/${locale}/dashboard`);
+  if (profile?.role !== "admin" || !isAllowedAdminEmail(user.email)) redirect(`/${locale}/dashboard`);
 
   const [
     { data: users },

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { checkLicenseCode } from "@/lib/licensing";
 
 export async function POST(request: Request) {
@@ -22,7 +23,10 @@ export async function POST(request: Request) {
     return NextResponse.json(result, { status: 400 });
   }
 
-  const { error: updateError } = await supabase
+  // Since migration 006 users can't write their own license row: the server does
+  // it with the service role, only after Seiton confirmed the code. user.id comes
+  // from the session (getUser), never from the request body.
+  const { error: updateError } = await createAdminClient()
     .from("licenses")
     .update({ status: "active", plan: "premium", activated_at: new Date().toISOString() })
     .eq("user_id", user.id);
