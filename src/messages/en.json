@@ -14,7 +14,10 @@
     "logout": "Sign out",
     "login": "Sign in",
     "register": "Register",
-    "langSwitch": "ES"
+    "langSwitch": "ES",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "mainMenu": "Main menu"
   },
   "landing": {
     "hero": {
@@ -426,7 +429,8 @@
         "invalid": "the value isn't valid",
         "field": "A field",
         "hiddenField": "There's an out-of-range value in another tab of the form. Open them and check the numbers in red."
-      }
+      },
+      "saveFailed": "Not saved. Tap to try again"
     },
     "results": {
       "title": "Calculation Results",
@@ -455,7 +459,8 @@
       "tooltipGrossMargin": "What's left from the sale price after paying only for materials, before subtracting labor, packaging and fees.",
       "tooltipNetMargin": "What you actually earn per unit after ALL costs. Below 20% is risky; above 30% is healthy.",
       "tooltipBreakEvenUnits": "How many units you need to sell to recover what you spent producing them (not counting your profit yet).",
-      "tooltipWholesalePrice": "Suggested price if you sell in volume to shops or resellers, with a smaller margin than the retail price."
+      "tooltipWholesalePrice": "Suggested price if you sell in volume to shops or resellers, with a smaller margin than the retail price.",
+      "priceLoadTooHigh": "Your margin plus fees and taxes take {pct}% of the price. That's why the suggested price comes out about {times} times the cost. Check your target margin or the fees before using this price."
     },
     "recommendations": {
       "lowMargin": "Your margin is below the recommended minimum (20%). Review your costs or adjust the price.",
@@ -1320,5 +1325,39 @@
     "back": "Back",
     "multiQuestion": "What's the main material for your combined set?",
     "multiSubtitle": "Start with the base material, then add the rest of the components in the calculator."
+  },
+  "meta": {
+    "appName": "DIY Calc Pro by Seiton Home",
+    "description": "Work out how much wax, resin, lye or plaster you need, how to mix it step by step, and what price to sell each piece at.",
+    "dashboard": "Dashboard",
+    "login": "Log in",
+    "register": "Create account",
+    "activate": "Activate license",
+    "forgotPassword": "Reset your password",
+    "resetPassword": "New password",
+    "support": "Support",
+    "terms": "Terms of Service",
+    "privacy": "Privacy Policy",
+    "settings": "Settings",
+    "simulator": "Price simulator",
+    "compare": "Compare scenarios",
+    "learn": "Learn",
+    "wizard": "New calculation",
+    "admin": "Admin",
+    "materials": "My materials",
+    "molds": "My molds",
+    "formulas": "My formulas",
+    "candles": "Candle calculator",
+    "resin": "Resin calculator",
+    "soap": "Soap calculator",
+    "concrete": "Concrete calculator",
+    "plaster": "Plaster calculator",
+    "multi": "Multi-material calculator"
+  },
+  "notFound": {
+    "title": "This page doesn't exist",
+    "body": "The link may be mistyped or the page may have moved. Your formulas and calculations are still saved.",
+    "toDashboard": "Go to my dashboard",
+    "toLogin": "Log in"
   }
 }

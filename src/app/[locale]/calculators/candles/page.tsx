@@ -96,7 +96,7 @@ const schema = z.object({
   taxPct: z.coerce.number().min(0).max(100).default(0),
   platformFeePct: z.coerce.number().min(0).max(100).default(0),
   affiliateFeePct: z.coerce.number().min(0).max(100).default(0),
-  desiredMarginPct: z.coerce.number().min(1).max(100).default(35),
+  desiredMarginPct: z.coerce.number().min(1).max(95).default(35),
   curingTimeHours: z.coerce.number().min(0).default(24),
   productionTimeMin: z.coerce.number().min(0).default(30),
   notes: z.string().default(""),
@@ -115,6 +115,7 @@ export default function CandlesCalculatorPage() {
   const [results, setResults] = useState<CandleCalculationResult | null>(null);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [saveFailed, setSaveFailed] = useState(false);
 
   const { register, handleSubmit, control, watch, reset, setValue, formState: { isSubmitting } } = useForm<FormValues>({
     resolver: zodResolver(schema) as any,
@@ -199,7 +200,8 @@ export default function CandlesCalculatorPage() {
         results,
         locale,
       });
-      if (ok) setSaved(true);
+      setSaved(ok);
+      setSaveFailed(!ok);
     } finally {
       setSaving(false);
     }
@@ -227,7 +229,7 @@ export default function CandlesCalculatorPage() {
         <p className="text-sm text-stone-500">{t("subtitle")}</p>
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit, onInvalid)}>
+      <form noValidate onSubmit={handleSubmit(onSubmit, onInvalid)}>
         <div className="grid gap-6 lg:grid-cols-3">
           {/* LEFT: inputs */}
           <div className="lg:col-span-2 space-y-4">
@@ -703,7 +705,7 @@ export default function CandlesCalculatorPage() {
                           <label className="text-sm font-medium text-stone-700">{tCommon("desiredMarginPct")}</label>
                           <TooltipHelp text={tCommon("tooltips.desiredMarginPct")} />
                         </div>
-                        <Input type="number" min="1" max="100" {...register("desiredMarginPct")} suffix="%" />
+                        <Input type="number" min="1" max="95" {...register("desiredMarginPct")} suffix="%" />
                       </div>
                     </div>
                   </CardContent>
@@ -786,7 +788,7 @@ export default function CandlesCalculatorPage() {
                 <div className="flex gap-2">
                   <Button variant="outline" className="flex-1" onClick={handleSave} loading={saving} disabled={saved}>
                     <Save className="h-4 w-4" />
-                    {saved ? tCommon("saved") : tCommon("save")}
+                    {saveFailed ? tCommon("saveFailed") : saved ? tCommon("saved") : tCommon("save")}
                   </Button>
                   <Button variant="outline" className="flex-1" onClick={handleExport}>
                     <FileDown className="h-4 w-4" />

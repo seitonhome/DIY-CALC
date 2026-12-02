@@ -102,6 +102,17 @@ export function Sidebar() {
   }
 
   const isActive = (href: string) => pathname.includes(href);
+  // On phones the menu is a drawer: close it after navigating or with Escape.
+  const closeOnMobile = () => {
+    if (window.matchMedia("(max-width: 1023px)").matches) setSidebarOpen(false);
+  };
+  useEffect(() => {
+    if (!sidebarOpen) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") closeOnMobile(); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sidebarOpen]);
 
   return (
     <>
@@ -109,6 +120,7 @@ export function Sidebar() {
       {sidebarOpen && (
         <div
           className="fixed inset-0 z-30 bg-black/20 backdrop-blur-sm lg:hidden"
+          aria-hidden="true"
           onClick={() => setSidebarOpen(false)}
         />
       )}
@@ -116,7 +128,9 @@ export function Sidebar() {
       <aside
         className={cn(
           "fixed left-0 top-0 z-40 flex h-full flex-col bg-white border-r transition-all duration-200",
-          sidebarOpen ? "w-60" : "w-16",
+          // Phones: off-canvas drawer, so a collapsed rail never covers the content.
+          // Desktop: in the flow, 64 px rail or 240 px open.
+          sidebarOpen ? "w-60 translate-x-0" : "w-60 -translate-x-full lg:w-16",
           "lg:sticky lg:translate-x-0"
         )}
         style={{ borderColor: "#EDE8E1" }}
@@ -139,16 +153,19 @@ export function Sidebar() {
             <Image src="/DIY.png" alt="DIY Calc Pro" width={28} height={28} style={{ borderRadius: 8 }} />
           )}
           <button
+            type="button"
             onClick={() => setSidebarOpen(!sidebarOpen)}
-            className="rounded-lg p-1.5 transition-colors"
-            style={{ color: "#9E998F" }}
+            aria-label={sidebarOpen ? t("closeMenu") : t("openMenu")}
+            aria-expanded={sidebarOpen}
+            className="rounded-lg p-2.5 -m-1 transition-colors"
+            style={{ color: "#6B6460" }}
           >
             {sidebarOpen ? <ChevronLeft className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
         </div>
 
         {/* Navigation */}
-        <nav className="flex-1 overflow-y-auto py-4 px-2">
+        <nav aria-label={t("mainMenu")} className="flex-1 overflow-y-auto py-4 px-2">
           {NAV_SECTIONS.map((section) => (
             <div key={section.key} className="mb-4">
               {section.labelKey && sidebarOpen && (
@@ -162,6 +179,9 @@ export function Sidebar() {
                   <Link
                     key={item.href}
                     href={`/${locale}${item.href}`}
+                    onClick={closeOnMobile}
+                    aria-current={active ? "page" : undefined}
+                    aria-label={!sidebarOpen ? getLabel(item.href) : undefined}
                     className={cn(
                       "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all",
                       !sidebarOpen && "justify-center px-2"

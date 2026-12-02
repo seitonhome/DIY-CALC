@@ -7,6 +7,7 @@ import type { CalculationResults, Locale } from "@/types";
 import { TrendingUp, TrendingDown, AlertTriangle, CheckCircle, Shield, Info } from "lucide-react";
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer, Legend } from "recharts";
 import { TooltipHelp } from "@/components/ui/tooltip";
+import { PRICE_LOAD_WARNING } from "@/lib/calculations/core";
 
 interface ResultPanelProps {
   results: CalculationResults;
@@ -53,6 +54,14 @@ export function ResultPanel({ results, locale, currency = "USD", className, hide
         <div className="flex items-start gap-2 rounded-lg bg-sky-50 border border-sky-100 px-4 py-3 text-sm text-sky-800">
           <Info className="h-4 w-4 flex-shrink-0 mt-0.5" />
           <span>{t("costsIncomplete")}</span>
+        </div>
+      )}
+
+      {/* Margin + fees too high: the suggested price explodes (core.ts divides by 1 - load) */}
+      {(results.priceLoadPct ?? 0) >= PRICE_LOAD_WARNING && (
+        <div role="alert" className="flex items-start gap-2 rounded-lg bg-amber-50 border border-amber-200 px-4 py-3 text-sm text-amber-900">
+          <AlertTriangle className="h-4 w-4 flex-shrink-0 mt-0.5" aria-hidden="true" />
+          <span>{t("priceLoadTooHigh", { pct: Math.round((results.priceLoadPct ?? 0) * 100), times: Math.round(1 / Math.max(1 - (results.priceLoadPct ?? 0), 0.01)) })}</span>
         </div>
       )}
 

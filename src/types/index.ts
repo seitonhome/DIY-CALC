@@ -162,6 +162,8 @@ export interface CalculationResults {
   costDistribution: CostItem[];
   mostExpensiveMaterial: string;
   productionTimeMinutes: number;
+  /** Margin + platform + affiliate + tax as a share of the price (0-1). */
+  priceLoadPct?: number;
 }
 
 export interface CostItem {

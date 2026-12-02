@@ -1,6 +1,6 @@
 "use client";
 import { useState, useCallback, useEffect } from "react";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -78,7 +78,7 @@ const schema = z.object({
   polishCost:        z.coerce.number().min(0).default(0),
   laborCostPerHour:  z.coerce.number().min(0).default(0),
   laborHours:        z.coerce.number().min(0).default(0),
-  desiredMarginPct:  z.coerce.number().min(1).default(40),
+  desiredMarginPct:  z.coerce.number().min(1).max(95).default(40),
   units:             z.coerce.number().min(1).default(1),
   batchSize:         z.coerce.number().min(1).default(1),
   wastePct:          z.coerce.number().min(0).default(8),
@@ -108,9 +108,11 @@ type FormValues = z.infer<typeof schema>;
 export default function ConcreteCalculatorPage() {
   const locale = useLocale() as Locale;
   const es = locale === "es";
+  const tCommon = useTranslations("calculators.common");
   const [results, setResults] = useState<ConcreteCalculationResult | null>(null);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [saveFailed, setSaveFailed] = useState(false);
   const [moldShape, setMoldShape] = useState("");
   const [moldDims, setMoldDims] = useState<Record<string, number>>({});
   const [moldVolume, setMoldVolume] = useState(0);
@@ -170,7 +172,8 @@ export default function ConcreteCalculatorPage() {
       results,
       locale,
     });
-    if (ok) setSaved(true);
+    setSaved(ok);
+      setSaveFailed(!ok);
     setSaving(false);
   }
 
@@ -211,7 +214,7 @@ export default function ConcreteCalculatorPage() {
         </div>
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit, onInvalid)}>
+      <form noValidate onSubmit={handleSubmit(onSubmit, onInvalid)}>
         <div className="grid gap-6 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-4">
 
@@ -329,7 +332,7 @@ export default function ConcreteCalculatorPage() {
                   <Input label={es ? "Desmoldante" : "Release agent"} type="number" min="0" step="0.01" {...register("releaseAgentCost")} prefix="$" hint={es ? "Spray o aceite para que la pieza no se pegue al molde" : "Spray or oil so the piece doesn't stick to the mold"} />
                   <Input label={es ? "Mano de obra $/h" : "Labor $/h"} type="number" min="0" step="0.01" {...register("laborCostPerHour")} prefix="$" />
                   <Input label={es ? "Horas" : "Hours"} type="number" min="0" step="0.5" {...register("laborHours")} />
-                  <Input label={es ? "Margen deseado %" : "Desired margin %"} type="number" min="1" max="100" {...register("desiredMarginPct")} suffix="%" />
+                  <Input label={es ? "Margen deseado %" : "Desired margin %"} type="number" min="1" max="95" {...register("desiredMarginPct")} suffix="%" />
                   <Input label={es ? "Unidades" : "Units"} type="number" min="1" {...register("units")} />
                 </div>
               </CardContent>
@@ -398,7 +401,7 @@ export default function ConcreteCalculatorPage() {
 
                 <div className="flex gap-2">
                   <Button variant="outline" className="flex-1" onClick={handleSave} loading={saving} disabled={saved}>
-                    <Save className="h-4 w-4" />{saved ? (es ? "Guardado" : "Saved") : (es ? "Guardar" : "Save")}
+                    <Save className="h-4 w-4" />{saveFailed ? tCommon("saveFailed") : saved ? tCommon("saved") : tCommon("save")}
                   </Button>
                   <Button variant="outline" className="flex-1" onClick={() => exportCalculationPDF({ results, productName: watch("productName") || "Concrete", category: "concrete", locale, currency: watch("currency") })}>
                     <FileDown className="h-4 w-4" />{es ? "PDF" : "PDF"}

@@ -2,7 +2,7 @@
 import { useTranslations } from "next-intl";
 import { useLocale } from "next-intl";
 import Link from "next/link";
-import { Bell, User, LogOut, Menu } from "lucide-react";
+import { LogOut, Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { LanguageSwitcher } from "./language-switcher";
 import { useAppStore } from "@/store";
@@ -29,21 +29,22 @@ export function Header({ title }: HeaderProps) {
 
   return (
     <header className="sticky top-0 z-20 flex h-14 items-center justify-between bg-white/95 backdrop-blur-sm px-4 lg:px-6" style={{ borderBottom: "1px solid #EDE8E1" }}>
-      <div className="flex items-center gap-3">
+      <div className="flex min-w-0 items-center gap-3">
         <button
+          type="button"
           onClick={() => setSidebarOpen(!sidebarOpen)}
-          className="rounded-lg p-1.5 text-stone-400 hover:bg-stone-50 hover:text-stone-700 transition-colors lg:hidden"
+          aria-label={sidebarOpen ? t("closeMenu") : t("openMenu")}
+          aria-expanded={sidebarOpen}
+          className="rounded-lg p-2.5 -ml-2 text-stone-600 hover:bg-stone-50 hover:text-stone-900 transition-colors lg:hidden"
         >
-          <Menu className="h-5 w-5" />
+          <Menu className="h-5 w-5" aria-hidden="true" />
         </button>
-        {title && <h1 className="text-base font-semibold text-stone-900 truncate">{title}</h1>}
+        {/* Not an h1: every page already has its own. */}
+        {title && <p className="text-base font-semibold text-stone-900 truncate">{title}</p>}
       </div>
 
-      <div className="flex items-center gap-2">
+      <div className="flex flex-shrink-0 items-center gap-2">
         <LanguageSwitcher compact />
-        <button className="rounded-lg p-1.5 text-stone-400 hover:bg-stone-50 hover:text-stone-700 transition-colors">
-          <Bell className="h-4 w-4" />
-        </button>
         <div className="flex items-center gap-2 ml-1">
           <div className="flex h-8 w-8 items-center justify-center rounded-full text-xs font-semibold" style={{ background: "#F5F0EA", color: "#A8862A" }}>
             {user?.full_name?.charAt(0)?.toUpperCase() ?? "U"}
@@ -53,9 +54,10 @@ export function Header({ title }: HeaderProps) {
             size="icon"
             onClick={handleLogout}
             title={t("logout")}
-            className="h-8 w-8"
+            aria-label={t("logout")}
+            className="h-10 w-10"
           >
-            <LogOut className="h-4 w-4" />
+            <LogOut className="h-4 w-4" aria-hidden="true" />
           </Button>
         </div>
       </div>

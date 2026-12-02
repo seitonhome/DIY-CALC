@@ -39,3 +39,11 @@ describe("calculateSoap lye", () => {
     expect(oliveOnly().warnings).not.toContain("oilPctUnder100");
   });
 });
+
+describe("suggested price load", () => {
+  it("reports the share of the price taken by margin + fees", () => {
+    const r = oliveOnly({ desiredMarginPct: 60, platformFeePct: 30, taxPct: 15 });
+    expect(r.priceLoadPct).toBeCloseTo(1.05, 5);
+    expect(oliveOnly().priceLoadPct).toBeCloseTo(0.35, 5);
+  });
+});

@@ -145,14 +145,14 @@ export function MoldCalculator({ locale, onVolume }: Props) {
 
   function setDim(key: string, val: string) {
     const n = parseFloat(val);
-    setDims(prev => ({ ...prev, [key]: isNaN(n) ? 0 : n }));
+    setDims(prev => ({ ...prev, [key]: isNaN(n) ? 0 : Math.max(0, n) }));
   }
 
   const inputStyle = {
     border: "1px solid #EDE8E1",
     borderRadius: 8,
     padding: "8px 10px",
-    fontSize: 13,
+    fontSize: 16,
     color: "#2C2C2C",
     background: "white",
     width: "100%",

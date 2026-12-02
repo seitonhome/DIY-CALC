@@ -1,5 +1,11 @@
 import type { CalculationResults, CostItem, CommonCalcInputs } from "@/types";
 
+/**
+ * From this share of the price (margin + fees + tax) on, the suggested price grows
+ * out of proportion: at 80 % it is 5x the cost, at 95 % 20x. The result panel warns.
+ */
+export const PRICE_LOAD_WARNING = 0.8;
+
 export interface CostBreakdown {
   materialCost: number;
   laborCost: number;
@@ -115,6 +121,7 @@ export function calculateResults(
   });
 
   return {
+    priceLoadPct: feesAndMarginPct,
     totalMaterialCost: adjustedMaterialCost * units,
     totalProductionCost: productionCostPerUnit * units,
     costPerUnit: productionCostPerUnit,

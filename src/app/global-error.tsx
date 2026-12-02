@@ -42,7 +42,7 @@ export default function GlobalError({
             <h1 style={{ fontSize: 20, fontWeight: 800, color: "#2C2C2C", margin: "0 0 8px" }}>
               Algo salió mal / Something went wrong
             </h1>
-            <p style={{ fontSize: 13, color: "#9E998F", margin: "0 0 24px", lineHeight: 1.6 }}>
+            <p style={{ fontSize: 13, color: "#6B6460", margin: "0 0 24px", lineHeight: 1.6 }}>
               Ocurrió un error inesperado. Intenta de nuevo o contáctanos si persiste.
               <br />
               An unexpected error occurred. Try again, or contact us if it persists.
@@ -52,7 +52,7 @@ export default function GlobalError({
               style={{
                 padding: "12px 24px",
                 background: "#C9A347",
-                color: "white",
+                color: "#1F1D1A",
                 border: "none",
                 borderRadius: 10,
                 fontSize: 14,

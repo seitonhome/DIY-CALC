@@ -14,7 +14,10 @@
     "logout": "Cerrar sesión",
     "login": "Iniciar sesión",
     "register": "Registrarse",
-    "langSwitch": "EN"
+    "langSwitch": "EN",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "mainMenu": "Menú principal"
   },
   "landing": {
     "hero": {
@@ -426,7 +429,8 @@
         "invalid": "el valor no es válido",
         "field": "Un campo",
         "hiddenField": "Hay un dato fuera de rango en otra pestaña del formulario. Ábrelas y revisa los números en rojo."
-      }
+      },
+      "saveFailed": "No se guardó. Toca para reintentar"
     },
     "results": {
       "title": "Resultados del cálculo",
@@ -455,7 +459,8 @@
       "tooltipGrossMargin": "Lo que te queda del precio de venta después de pagar solo los materiales, antes de restar mano de obra, empaque y comisiones.",
       "tooltipNetMargin": "Lo que realmente ganas por unidad después de TODOS los costos. Debajo de 20% es riesgoso; arriba de 30% es saludable.",
       "tooltipBreakEvenUnits": "Cuántas unidades necesitas vender para recuperar lo que gastaste en producirlas (sin contar aún tu ganancia).",
-      "tooltipWholesalePrice": "Precio sugerido si vendes por volumen a tiendas o revendedores, con un margen menor que el precio al público."
+      "tooltipWholesalePrice": "Precio sugerido si vendes por volumen a tiendas o revendedores, con un margen menor que el precio al público.",
+      "priceLoadTooHigh": "Tu margen más las comisiones e impuestos se llevan el {pct} % del precio. Por eso el precio sugerido sale unas {times} veces más alto que el costo. Revisa el margen deseado o las comisiones antes de usar este precio."
     },
     "recommendations": {
       "lowMargin": "Tu margen está por debajo del mínimo recomendado (20%). Revisa tus costos o ajusta el precio.",
@@ -1320,5 +1325,39 @@
     "back": "Atrás",
     "multiQuestion": "¿Cuál es el material principal de tu set combinado?",
     "multiSubtitle": "Empieza con el material base y luego agrega el resto de componentes en la calculadora."
+  },
+  "meta": {
+    "appName": "DIY Calc Pro by Seiton Home",
+    "description": "Calcula cuánta cera, resina, sosa o yeso necesitas, cómo mezclarlo paso a paso y a qué precio vender cada pieza.",
+    "dashboard": "Panel",
+    "login": "Iniciar sesión",
+    "register": "Crear cuenta",
+    "activate": "Activar licencia",
+    "forgotPassword": "Recuperar contraseña",
+    "resetPassword": "Nueva contraseña",
+    "support": "Soporte",
+    "terms": "Términos de servicio",
+    "privacy": "Política de privacidad",
+    "settings": "Configuración",
+    "simulator": "Simulador de precios",
+    "compare": "Comparar escenarios",
+    "learn": "Aprende",
+    "wizard": "Nuevo cálculo",
+    "admin": "Administración",
+    "materials": "Mis materiales",
+    "molds": "Mis moldes",
+    "formulas": "Mis fórmulas",
+    "candles": "Calculadora de velas",
+    "resin": "Calculadora de resina",
+    "soap": "Calculadora de jabón",
+    "concrete": "Calculadora de concreto",
+    "plaster": "Calculadora de yeso",
+    "multi": "Calculadora multimaterial"
+  },
+  "notFound": {
+    "title": "Esta página no existe",
+    "body": "Puede que el enlace esté mal escrito o que la página se haya movido. Tus fórmulas y cálculos siguen guardados.",
+    "toDashboard": "Ir a mi panel",
+    "toLogin": "Iniciar sesión"
   }
 }

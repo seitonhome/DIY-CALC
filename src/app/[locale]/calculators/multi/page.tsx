@@ -60,7 +60,7 @@ const schema = z.object({
   taxPct: z.coerce.number().min(0).default(0),
   platformFeePct: z.coerce.number().min(0).default(0),
   affiliateFeePct: z.coerce.number().min(0).default(0),
-  desiredMarginPct: z.coerce.number().min(1).default(40),
+  desiredMarginPct: z.coerce.number().min(1).max(95).default(40),
   productionTimeMin: z.coerce.number().min(0).default(0),
   notes: z.string().default(""),
   currency: z.string().default("USD"),
@@ -84,6 +84,7 @@ export default function MultiCalculatorPage() {
   const [results, setResults] = useState<MultiCalculationResult | null>(null);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [saveFailed, setSaveFailed] = useState(false);
 
   const { register, handleSubmit, control, watch, reset, setValue } = useForm<FormValues>({
     resolver: zodResolver(schema) as any,
@@ -136,7 +137,8 @@ export default function MultiCalculatorPage() {
       results,
       locale,
     });
-    if (ok) setSaved(true);
+    setSaved(ok);
+      setSaveFailed(!ok);
     setSaving(false);
   }
 
@@ -154,7 +156,7 @@ export default function MultiCalculatorPage() {
         <p className="text-xs text-stone-400 mt-1">{t("description")}</p>
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit, onInvalid)}>
+      <form noValidate onSubmit={handleSubmit(onSubmit, onInvalid)}>
         <div className="grid gap-6 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-4">
             <Card>
@@ -262,7 +264,7 @@ export default function MultiCalculatorPage() {
                   <Input label={tCommon("laborHours")} type="number" min="0" step="0.5" {...register("laborHours")} />
                   <Input label={tCommon("packagingCost")} type="number" min="0" step="0.01" {...register("packagingCost")} prefix="$" />
                   <Input label={tCommon("platformFeePct")} type="number" min="0" max="100" {...register("platformFeePct")} suffix="%" />
-                  <Input label={tCommon("desiredMarginPct")} type="number" min="1" max="100" {...register("desiredMarginPct")} suffix="%" />
+                  <Input label={tCommon("desiredMarginPct")} type="number" min="1" max="95" {...register("desiredMarginPct")} suffix="%" />
                 </div>
               </CardContent>
             </Card>
@@ -346,7 +348,7 @@ export default function MultiCalculatorPage() {
 
                 <div className="flex gap-2">
                   <Button variant="outline" className="flex-1" onClick={handleSave} loading={saving} disabled={saved}>
-                    <Save className="h-4 w-4" />{saved ? tCommon("saved") : tCommon("save")}
+                    <Save className="h-4 w-4" />{saveFailed ? tCommon("saveFailed") : saved ? tCommon("saved") : tCommon("save")}
                   </Button>
                   <Button variant="outline" className="flex-1" onClick={() => exportCalculationPDF({ results, productName: watch("productName") || "Multi", category: "multi", locale, currency })}>
                     <FileDown className="h-4 w-4" />{tCommon("export")}
