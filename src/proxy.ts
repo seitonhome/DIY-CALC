@@ -2,19 +2,16 @@ import createMiddleware from "next-intl/middleware";
 import { NextRequest, NextResponse } from "next/server";
 import { routing } from "./i18n/routing";
 import { updateSession } from "./lib/supabase/middleware";
+import { classifyPath } from "./lib/route-guard";
 
 const intlMiddleware = createMiddleware(routing);
 
-const PROTECTED_PATHS = ["/dashboard", "/calculators", "/library", "/simulator", "/compare", "/learn", "/settings", "/wizard"];
-const ADMIN_PATHS = ["/admin"];
-
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-
-  const pathnameWithoutLocale = pathname.replace(/^\/(es|en)/, "") || "/";
-
-  const isProtected = PROTECTED_PATHS.some((p) => pathnameWithoutLocale.startsWith(p));
-  const isAdmin     = ADMIN_PATHS.some((p) => pathnameWithoutLocale.startsWith(p));
+  const kind = classifyPath(pathname);
+  if (kind === "bad") return new NextResponse(null, { status: 400 });
+  const isProtected = kind === "protected";
+  const isAdmin = kind === "admin";
 
   if (isProtected || isAdmin) {
     const { supabaseResponse, user, supabase } = await updateSession(request);
