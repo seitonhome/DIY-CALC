@@ -241,7 +241,7 @@ export default function ResinCalculatorPage() {
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <Input label={es ? "Nombre del proyecto" : "Project name"} placeholder={es ? "Ej: Mesa río nogal" : "E.g: Walnut river table"} {...register("productName")} />
+                <Input label={es ? "Nombre del proyecto" : "Project name"} placeholder={es ? "Ej: Mesa río nogal" : "E.g. Walnut river table"} {...register("productName")} />
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))", gap: 10, marginTop: 14 }}>
                   {TECHNIQUES.map(tech => {
                     const active = resinCategory === tech.value;
@@ -437,7 +437,7 @@ export default function ResinCalculatorPage() {
                 <div className="grid gap-3 sm:grid-cols-3">
                   <Input label={es ? "Micas / pigmentos" : "Micas / pigments"} type="number" min="0" step="0.01" {...register("micasCost")} prefix="$" />
                   <Input label={es ? "Tintas de alcohol" : "Alcohol inks"} type="number" min="0" step="0.01" {...register("alcoholInksCost")} prefix="$" />
-                  <Input label="Glitter" type="number" min="0" step="0.01" {...register("glitterCost")} prefix="$" />
+                  <Input label={es ? "Escarcha" : "Glitter"} type="number" min="0" step="0.01" {...register("glitterCost")} prefix="$" />
                   <Input label={es ? "Pan de oro" : "Gold leaf"} type="number" min="0" step="0.01" {...register("goldLeafCost")} prefix="$" />
                   <Input label={es ? "Inclusiones" : "Inclusions"} type="number" min="0" step="0.01" {...register("inclusionsCost")} prefix="$" />
                   <Input label={es ? "Sellador final" : "Top coat sealant"} type="number" min="0" step="0.01" {...register("sealantCost")} prefix="$" />

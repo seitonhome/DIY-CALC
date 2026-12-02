@@ -92,7 +92,7 @@ export function FormulasClient({ formulas: initialFormulas, userId }: Props) {
                       <div className="mt-3 text-xs text-stone-500 bg-stone-50 rounded p-3">{f.notes}</div>
                     )}
                     <p className="mt-3 text-xs text-stone-400">
-                      {locale === "es" ? "Creada" : "Created"}: {new Date(f.created_at).toLocaleDateString()}
+                      {locale === "es" ? "Creada" : "Created"}: {new Date(f.created_at).toLocaleDateString(locale === "es" ? "es-CO" : "en-US")}
                     </p>
                   </div>
                 )}

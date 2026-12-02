@@ -141,7 +141,7 @@ export default function SettingsPage() {
             {license?.activated_at && (
               <div className="flex items-center justify-between">
                 <span className="text-sm text-stone-600">{t("license.activatedAt")}</span>
-                <span className="text-sm font-medium">{new Date(license.activated_at).toLocaleDateString()}</span>
+                <span className="text-sm font-medium">{new Date(license.activated_at).toLocaleDateString(locale === "es" ? "es-CO" : "en-US")}</span>
               </div>
             )}
             {licenseStatus !== "active" && (

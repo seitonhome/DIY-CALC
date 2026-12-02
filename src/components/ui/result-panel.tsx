@@ -2,7 +2,7 @@
 import * as React from "react";
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils/cn";
-import { formatCurrency, formatPct } from "@/lib/utils/format";
+import { costLabel, formatCurrency, formatPct } from "@/lib/utils/format";
 import type { CalculationResults, Locale } from "@/types";
 import { TrendingUp, TrendingDown, AlertTriangle, CheckCircle, Shield, Info } from "lucide-react";
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer, Legend } from "recharts";
@@ -127,7 +127,7 @@ export function ResultPanel({ results, locale, currency = "USD", className, hide
           <ResponsiveContainer width="100%" height={200}>
             <PieChart>
               <Pie
-                data={results.costDistribution}
+                data={results.costDistribution.map((i) => ({ ...i, name: costLabel(i.name, locale) }))}
                 cx="50%"
                 cy="50%"
                 innerRadius={55}

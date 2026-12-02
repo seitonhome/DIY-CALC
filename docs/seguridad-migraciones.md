@@ -84,7 +84,7 @@ order by 2, 3, 4;
 
 ## 4. Pendiente después
 
-- Límite de peticiones: el de la app es en memoria (por instancia de Vercel). Para un límite global, regla en Vercel → Firewall: 5 peticiones/min por IP en `/api/register`, `/api/activate-license` y `/api/login`.
+- Límite de peticiones: el de la app es en memoria (por instancia de Vercel). Para un límite global, regla en Vercel → Firewall: 5 peticiones/min por IP en `/api/register` y `/api/activate-license`. El inicio de sesión va directo a Supabase Auth: su límite se ajusta en Supabase → Authentication → Rate Limits (y Bot Protection con Turnstile).
 
 - Exportar `activation_codes` (respaldo) y luego `drop table public.activation_codes cascade;` en una migración nueva.
 - Pasar `Content-Security-Policy-Report-Only` a `Content-Security-Policy` tras una semana sin reportes.

@@ -35,20 +35,20 @@ const LABELS: Record<Locale, Record<string, string>> = {
   },
 };
 
-function rowsFor(users: CustomerRow[]) {
+function rowsFor(users: CustomerRow[], locale: "es" | "en") {
   return users.map((u) => [
     u.full_name ?? "—",
     u.email,
     u.licenses?.[0]?.status ?? "demo",
     u.user_preferences?.[0]?.preferred_language ?? "es",
-    new Date(u.created_at).toLocaleDateString(),
+    new Date(u.created_at).toLocaleDateString(locale === "es" ? "es-CO" : "en-US"),
   ]);
 }
 
 export function exportCustomersCSV(users: CustomerRow[], locale: Locale) {
   const l = LABELS[locale];
   const header = [l.name, l.email, l.license, l.language, l.joinedAt];
-  const csv = toCsv([header, ...rowsFor(users)]);
+  const csv = toCsv([header, ...rowsFor(users, locale)]);
 
   const blob = new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8;" });
   const url = URL.createObjectURL(blob);
@@ -85,13 +85,13 @@ export async function exportCustomersPDF(users: CustomerRow[], locale: Locale) {
   doc.text(l.brand, 14, 17);
 
   doc.setFontSize(8);
-  doc.text(`${l.generatedAt}: ${new Date().toLocaleDateString(locale === "es" ? "es-MX" : "en-US")}`, pageW - 14, 11, { align: "right" });
+  doc.text(`${l.generatedAt}: ${new Date().toLocaleDateString(locale === "es" ? "es-CO" : "en-US")}`, pageW - 14, 11, { align: "right" });
   doc.text(`${l.total}: ${users.length}`, pageW - 14, 17, { align: "right" });
 
   autoTable(doc, {
     startY: 30,
     head: [[l.name, l.email, l.license, l.language, l.joinedAt]],
-    body: rowsFor(users),
+    body: rowsFor(users, locale),
     theme: "striped",
     headStyles: { fillColor: AMBER, textColor: [255, 255, 255], fontStyle: "bold" },
     styles: { fontSize: 9, cellPadding: 3, textColor: STONE_DARK },

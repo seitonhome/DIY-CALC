@@ -40,8 +40,8 @@ export const WAX_TYPES: Record<string, {
     needsSecondPour: false, containerType: "container",
     label_es: "Cera de coco pura — vela en vaso (acabado cremoso)",
     label_en: "Pure Coconut Wax — container candle (creamy finish)",
-    desc_es: "Conocida comercialmente como cera de coco 76°F (por su nombre de producto, no la temperatura de fusión real). Superficie cremosa, excelente hot throw. Punto de fusión bajo (45 °C). Puede presentar separación — usar a temperatura controlada. Ideal 50–60 °C de colada.",
-    desc_en: "Commercially known as 76°F coconut wax (product name, not the actual melt temperature). Creamy surface, excellent hot throw. Low melt point (45 °C). May show separation — use at controlled temp. Ideal pour 50–60 °C.",
+    desc_es: "Conocida comercialmente como cera de coco 76°F (por su nombre de producto, no la temperatura de fusión real). Superficie cremosa, se huele muy bien encendida. Punto de fusión bajo (45 °C). Puede presentar separación — usar a temperatura controlada. Ideal 50–60 °C de colada.",
+    desc_en: "Commercially known as 76°F coconut wax (product name, not the actual melt temperature). Creamy surface, strong scent when lit. Low melt point (45 °C). May show separation — use at controlled temp. Ideal pour 50–60 °C.",
   },
   coconutApricot: {
     density: 0.88, maxFragrancePct: 12,
@@ -69,8 +69,8 @@ export const WAX_TYPES: Record<string, {
     needsSecondPour: true, containerType: "both",
     label_es: "Parafina estándar — vela en vaso o sin envase (la más usada)",
     label_en: "Standard Paraffin — container or freestanding (most common)",
-    desc_es: "Punto de fusión 52–54 °C. La más usada industrialmente. Resultado cristalino, excelente throw de fragancia. Temperatura óptima de mezcla: 72 °C. Siempre necesita segunda colada por contracción.",
-    desc_en: "Melt point 52–54 °C. Most widely used industrially. Crystal clear result, excellent fragrance throw. Optimal mixing temp: 72 °C. Always needs second pour due to shrinkage.",
+    desc_es: "Punto de fusión 52–54 °C. La más usada industrialmente. Resultado cristalino, se huele muy bien. Temperatura óptima de mezcla: 72 °C. Siempre necesita segunda colada por contracción.",
+    desc_en: "Melt point 52–54 °C. Most widely used industrially. Crystal clear result, strong scent. Optimal mixing temp: 72 °C. Always needs second pour due to shrinkage.",
   },
   moldWax: {
     density: 0.92, maxFragrancePct: 8,
@@ -108,8 +108,8 @@ export const WAX_TYPES: Record<string, {
     needsSecondPour: false, containerType: "container",
     label_es: "Mezcla soya-parafina — vela en vaso (buena para empezar)",
     label_en: "Soy-Paraffin Blend — container candle (good for beginners)",
-    desc_es: "Proporción típica 50:50 o 60:40. Combina el aspecto natural de la soya con la resistencia y throw de la parafina. Resultado más liso que la soya pura. Muy popular para empezar. Colar a 63 °C.",
-    desc_en: "Typical ratio 50:50 or 60:40. Combines soy's natural look with paraffin's performance and throw. Smoother result than pure soy. Very popular for beginners. Pour at 63 °C.",
+    desc_es: "Proporción típica 50:50 o 60:40. Combina el aspecto natural de la soya con la resistencia y el buen aroma de la parafina. Resultado más liso que la soya pura. Muy popular para empezar. Colar a 63 °C.",
+    desc_en: "Typical ratio 50:50 or 60:40. Combines soy's natural look with paraffin's strength and scent. Smoother result than pure soy. Very popular for beginners. Pour at 63 °C.",
   },
   // ── Custom ───────────────────────────────────────────────────────────────
   custom: {

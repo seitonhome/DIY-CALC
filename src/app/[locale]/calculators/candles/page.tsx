@@ -749,7 +749,7 @@ export default function CandlesCalculatorPage() {
                     items.push({ label: es ? "Estearina (ácido esteárico)" : "Stearin (stearic acid)", amount: `${results.stearicAcidG.toFixed(1)} g`, sub: `${results.stearicAcidPct.toFixed(1)}%`, highlight: isMW });
                   }
                   items.push({ label: es ? "Fragancia" : "Fragrance", amount: `${results.fragranceAmountG.toFixed(1)} g`, sub: `${watch("fragranceLoadPct")}%`, highlight: true });
-                  if (results.vybarAmountG > 0) items.push({ label: `Vybar ${watch("vybarType")}`, amount: `${results.vybarAmountG.toFixed(2)} g`, sub: `${results.vybarPct.toFixed(2)}%` });
+                  if (results.vybarAmountG > 0) items.push({ label: es ? "Aditivo endurecedor" : "Hardening additive", amount: `${results.vybarAmountG.toFixed(2)} g`, sub: `${results.vybarPct.toFixed(2)}%` });
                   if (results.colorantAmountG > 0) items.push({ label: es ? "Colorante" : "Colorant", amount: `${results.colorantAmountG.toFixed(1)} g` });
                   items.push({ separator: true });
                   items.push({ label: es ? "1 Pabilo" : "1 Wick", amount: es ? "1 pieza" : "1 pc" });

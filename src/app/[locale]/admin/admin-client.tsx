@@ -114,7 +114,7 @@ export function AdminClient({ users, calculations }: Props) {
                           </Badge>
                         </td>
                         <td className="py-2.5 text-stone-600">{u.user_preferences?.[0]?.preferred_language ?? "es"}</td>
-                        <td className="py-2.5 text-stone-400">{new Date(u.created_at).toLocaleDateString()}</td>
+                        <td className="py-2.5 text-stone-400">{new Date(u.created_at).toLocaleDateString(locale === "es" ? "es-CO" : "en-US")}</td>
                       </tr>
                     ))}
                   </tbody>

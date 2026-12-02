@@ -82,7 +82,7 @@
         },
         {
           "name": "Jabón artesanal",
-          "desc": "Saponificación, aceites, índice SAP y curado."
+          "desc": "Aceites, sosa, mezcla y tiempo de curado."
         },
         {
           "name": "Concreto decorativo",
@@ -206,7 +206,7 @@
       "items": [
         {
           "q": "¿Necesito conocimientos técnicos para usarla?",
-          "a": "No. La app está diseñada para que cualquier creador pueda usarla sin formación técnica. Incluye tooltips explicativos en cada campo."
+          "a": "No. La app está diseñada para que cualquier creador pueda usarla sin formación técnica. Cada campo tiene una ayuda corta que explica qué poner."
         },
         {
           "q": "¿Funciona para cualquier tipo de vela o resina?",
@@ -483,8 +483,8 @@
         "molded": "Vela moldeada",
         "decorative": "Vela decorativa",
         "pillar": "Vela pilar",
-        "waxMelt": "Cubo de cera para difusor (wax melt)",
-        "tealight": "Vela tealight (veladora pequeña)",
+        "waxMelt": "Cubos de cera aromática para quemador",
+        "tealight": "Velita en cápsula de aluminio",
         "votive": "Vela votiva",
         "sculptural": "Vela escultórica",
         "multilayer": "Vela multicapa",
@@ -561,18 +561,18 @@
         "stearicWarnNone": "La cera de molde requiere estearina para mantener su forma. Agrega al menos 5%.",
         "stearicWarnLow": "Menos del 5% puede hacer que la vela no soporte su propio peso.",
         "stearicWarnHigh": "Más del 20% puede hacer la vela muy frágil y quebradiza.",
-        "moldWaxInfo": "Cera de molde — Parafina de alto punto de fusión (58–68°C) para velas de pie, figuras y pillar. SIEMPRE requiere segunda vertida.",
-        "vybar": "Vybar",
-        "vybarType": "Tipo de Vybar",
+        "moldWaxInfo": "Cera de molde: parafina dura para velas que se sostienen solas y figuras. Siempre necesita una segunda vertida para rellenar el hundimiento del centro.",
+        "vybar": "Aditivo endurecedor",
+        "vybarType": "Tipo de aditivo endurecedor",
         "vybarTypes": {
-          "103": "Vybar 103 — parafina pillar",
-          "260": "Vybar 260 — mezclas blandas"
+          "103": "Para parafina (velas de molde)",
+          "260": "Para ceras blandas (soya, coco)"
         },
         "vybarHint": "Rango ideal: 0.5–1% del peso de cera. Más del 1.5% reduce el olor.",
-        "vybarWarnHigh": "Vybar por encima del 1.5% puede reducir significativamente el throw de fragancia.",
-        "vybarWarnLow": "Con menos del 0.5% el efecto del Vybar es mínimo.",
-        "vybar103Desc": "Para velas de molde con parafina. Endurece, reduce motas, mejora superficie.",
-        "vybar260Desc": "Para mezclas de ceras blandas (soya, coco). Mayor retención de fragancia.",
+        "vybarWarnHigh": "Con más del 1,5 % de aditivo la vela encendida huele bastante menos.",
+        "vybarWarnLow": "Con menos del 0,5 % el aditivo casi no hace efecto.",
+        "vybar103Desc": "Para velas de molde con parafina. Endurece la vela, evita las manchas blancas y deja la superficie lisa. En las tiendas lo encuentras como Vybar 103.",
+        "vybar260Desc": "Para ceras blandas como soya o coco. Ayuda a que la cera retenga más fragancia. En las tiendas lo encuentras como Vybar 260.",
         "uvInhibitor": "Inhibidor UV",
         "uvHint": "Previene el amarillamiento de velas blancas. Uso: 0.1–0.5% del peso de cera.",
         "hardener": "Endurecedor",
@@ -640,8 +640,8 @@
       "pigments": {
         "title": "Pigmentos y accesorios",
         "micas": "Micas",
-        "alcoholInks": "Alcohol inks",
-        "glitter": "Escarcha / Glitter",
+        "alcoholInks": "Tintas de alcohol",
+        "glitter": "Escarcha",
         "goldLeaf": "Hoja de oro",
         "stones": "Piedras y cristales",
         "inclusions": "Incrustaciones",
@@ -701,10 +701,10 @@
         "cocoacPct": "Manteca de cacao (%)",
         "otherOils": "Otros aceites (%)",
         "superfattPct": "Sobreengrasado (%)",
-        "lyeConcentration": "Concentración de lejía (%)",
+        "lyeConcentration": "Concentración de la solución de sosa (%)",
         "waterAmount": "Cantidad de agua (g)",
         "lyeAmount": "Cantidad de sosa cáustica (g)",
-        "sapIndex": "Índice SAP",
+        "sapIndex": "Valor de saponificación (SAP)",
         "calculatedLye": "Sosa / KOH calculada",
         "tooltipSuperfat": "El sobreengrasado (2-8%) deja aceites libres en el jabón para suavidad. Más sobreengrase = jabón más suave pero con menos limpieza.",
         "tooltipLye": "Calculado automáticamente con el índice de saponificación de cada aceite.",
@@ -998,8 +998,8 @@
     "salePrice": "Precio de venta",
     "discount": "Descuento (%)",
     "wholesalePrice": "Precio mayorista",
-    "marketplaceFee": "Comisión marketplace (%)",
-    "hotmartFee": "Comisión Hotmart (%)",
+    "marketplaceFee": "Comisión de la tienda en línea (%)",
+    "hotmartFee": "Comisión de la plataforma de pagos (%)",
     "gatewayFee": "Comisión pasarela (%)",
     "affiliateFee": "Comisión afiliado (%)",
     "shippingCost": "Costo de envío",
@@ -1095,7 +1095,7 @@
       "sets": {
         "title": "Cómo costear sets",
         "summary": "Un set debe cubrir los costos de todos sus componentes más el empaque de presentación.",
-        "content": "Al crear un set, suma el costo de cada componente individual, agrega el empaque especial del set, el tiempo extra de montaje y un margen que justifique el valor percibido. Un set bien costeo puede tener mejor margen que cada pieza vendida por separado."
+        "content": "Al crear un set, suma el costo de cada componente individual, agrega el empaque especial del set, el tiempo extra de montaje y un margen que justifique el valor percibido. Un set bien costeado puede tener mejor margen que cada pieza vendida por separado."
       },
       "custom": {
         "title": "Cómo costear productos personalizados",

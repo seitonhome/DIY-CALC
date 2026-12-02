@@ -1,5 +1,6 @@
 import { toCsv } from "@/lib/csv";
 import type { CalculationResults, Locale } from "@/types";
+import { costLabel } from "@/lib/utils/format";
 
 interface ExportOptions {
   results: CalculationResults;
@@ -62,7 +63,7 @@ const LABELS: Record<Locale, Record<string, string>> = {
 };
 
 function fmt(value: number, currency: string, locale: Locale): string {
-  const localeStr = locale === "es" ? "es-MX" : "en-US";
+  const localeStr = locale === "es" ? "es-CO" : "en-US";
   return new Intl.NumberFormat(localeStr, {
     style: "currency",
     currency,
@@ -110,7 +111,7 @@ export async function exportCalculationPDF(options: ExportOptions) {
   doc.text(l.title, pageW - 14, 16, { align: "right" });
   doc.setFont("helvetica", "normal");
   doc.setFontSize(8);
-  doc.text(`${l.generatedAt}: ${new Date().toLocaleDateString(locale === "es" ? "es-MX" : "en-US")}`, pageW - 14, 22, { align: "right" });
+  doc.text(`${l.generatedAt}: ${new Date().toLocaleDateString(locale === "es" ? "es-CO" : "en-US")}`, pageW - 14, 22, { align: "right" });
 
   // Product info section
   doc.setFillColor(...STONE_LIGHT);
@@ -169,7 +170,7 @@ export async function exportCalculationPDF(options: ExportOptions) {
       startY: y,
       head: [[l.material, l.cost, l.percentage]],
       body: results.costDistribution.map((item) => [
-        item.name,
+        costLabel(item.name, locale),
         fmt(item.cost, currency, locale),
         fmtPct(item.percentage, locale),
       ]),
@@ -224,7 +225,7 @@ export async function exportCalculationCSV(
     [l.breakEvenUnits, String(results.breakEvenUnits)],
     [],
     [l.material, l.cost, l.percentage],
-    ...results.costDistribution.map((i) => [i.name, i.cost.toFixed(2), `${i.percentage.toFixed(1)}%`]),
+    ...results.costDistribution.map((i) => [costLabel(i.name, locale), i.cost.toFixed(2), `${i.percentage.toFixed(1)}%`]),
   ];
 
   const csv = toCsv(rows);

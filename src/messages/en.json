@@ -82,7 +82,7 @@
         },
         {
           "name": "Artisan soap",
-          "desc": "Saponification, oils, SAP index, and curing time."
+          "desc": "Oils, lye, mixing and curing time."
         },
         {
           "name": "Decorative concrete",
@@ -562,17 +562,17 @@
         "stearicWarnLow": "Under 5% may not provide enough hardness for a free-standing candle.",
         "stearicWarnHigh": "Over 20% may make the candle too brittle and prone to cracking.",
         "moldWaxInfo": "Mold wax — High-melting-point paraffin (58–68°C) for pillar, figure, and free-standing candles. ALWAYS requires a second pour.",
-        "vybar": "Vybar",
-        "vybarType": "Vybar type",
+        "vybar": "Hardening additive",
+        "vybarType": "Hardening additive type",
         "vybarTypes": {
-          "103": "Vybar 103 — paraffin pillar",
-          "260": "Vybar 260 — soft wax blends"
+          "103": "For paraffin (molded candles)",
+          "260": "For soft waxes (soy, coconut)"
         },
-        "vybarHint": "Ideal range: 0.5–1% of wax weight. Over 1.5% reduces scent throw.",
-        "vybarWarnHigh": "Vybar above 1.5% can significantly reduce fragrance throw.",
-        "vybarWarnLow": "Below 0.5%, Vybar's effect is minimal.",
-        "vybar103Desc": "For molded paraffin candles. Hardens, reduces mottling, improves surface.",
-        "vybar260Desc": "For soft wax blends (soy, coconut). Better fragrance retention.",
+        "vybarHint": "Ideal range: 0.5–1% of wax weight. Over 1.5% makes the lit candle smell weaker.",
+        "vybarWarnHigh": "Above 1.5% additive, the lit candle smells noticeably weaker.",
+        "vybarWarnLow": "Below 0.5%, the additive barely does anything.",
+        "vybar103Desc": "For molded paraffin candles. Hardens the candle, prevents white spots and leaves a smooth surface. Sold as Vybar 103.",
+        "vybar260Desc": "For soft waxes like soy or coconut. Helps the wax hold more fragrance. Sold as Vybar 260.",
         "uvInhibitor": "UV inhibitor",
         "uvHint": "Prevents yellowing of white candles. Use: 0.1–0.5% of wax weight.",
         "hardener": "Hardener",
@@ -704,7 +704,7 @@
         "lyeConcentration": "Lye concentration (%)",
         "waterAmount": "Water amount (g)",
         "lyeAmount": "Sodium hydroxide amount (g)",
-        "sapIndex": "SAP index",
+        "sapIndex": "Saponification value (SAP)",
         "calculatedLye": "Calculated lye (NaOH / KOH)",
         "tooltipSuperfat": "Superfat (2–8%) leaves free oils in the soap for skin softness. Higher superfat = softer soap but less cleansing.",
         "tooltipLye": "Automatically calculated using the saponification index of each oil.",
@@ -998,8 +998,8 @@
     "salePrice": "Sale price",
     "discount": "Discount (%)",
     "wholesalePrice": "Wholesale price",
-    "marketplaceFee": "Marketplace fee (%)",
-    "hotmartFee": "Hotmart fee (%)",
+    "marketplaceFee": "Online store fee (%)",
+    "hotmartFee": "Payment platform fee (%)",
     "gatewayFee": "Payment gateway fee (%)",
     "affiliateFee": "Affiliate fee (%)",
     "shippingCost": "Shipping cost",

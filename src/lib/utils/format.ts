@@ -5,7 +5,7 @@ export function formatCurrency(
   currency = "USD",
   locale: Locale = "es"
 ): string {
-  const localeStr = locale === "es" ? "es-MX" : "en-US";
+  const localeStr = locale === "es" ? "es-CO" : "en-US";
   // No forced fraction digits: currencies like CLP/PYG have 0 decimals by
   // convention, so let Intl apply each currency's own default precision.
   return new Intl.NumberFormat(localeStr, {
@@ -15,7 +15,7 @@ export function formatCurrency(
 }
 
 export function formatNumber(value: number, locale: Locale = "es", decimals = 2): string {
-  const localeStr = locale === "es" ? "es-MX" : "en-US";
+  const localeStr = locale === "es" ? "es-CO" : "en-US";
   return new Intl.NumberFormat(localeStr, {
     minimumFractionDigits: decimals,
     maximumFractionDigits: decimals,
@@ -42,3 +42,9 @@ export function gToOz(g: number): number { return g * 0.035274; }
 export function ozToG(oz: number): number { return oz * 28.3495; }
 export function cmToIn(cm: number): number { return cm * 0.393701; }
 export function inToCm(inch: number): number { return inch * 2.54; }
+
+/** Engine cost names are "Español / English" pairs; show only the active language. */
+export function costLabel(name: string, locale: Locale = "es"): string {
+  const parts = name.split(" / ");
+  return parts.length === 2 ? parts[locale === "es" ? 0 : 1] : name;
+}
