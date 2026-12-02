@@ -1,3 +1,4 @@
+import { toCsv } from "@/lib/csv";
 import type { CalculationResults, Locale } from "@/types";
 
 interface ExportOptions {
@@ -226,7 +227,7 @@ export async function exportCalculationCSV(
     ...results.costDistribution.map((i) => [i.name, i.cost.toFixed(2), `${i.percentage.toFixed(1)}%`]),
   ];
 
-  const csv = rows.map((r) => r.join(",")).join("\n");
+  const csv = toCsv(rows);
   const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");

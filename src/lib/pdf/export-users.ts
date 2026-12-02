@@ -1,3 +1,4 @@
+import { toCsv } from "@/lib/csv";
 import type { Locale } from "@/types";
 
 interface CustomerRow {
@@ -47,10 +48,7 @@ function rowsFor(users: CustomerRow[]) {
 export function exportCustomersCSV(users: CustomerRow[], locale: Locale) {
   const l = LABELS[locale];
   const header = [l.name, l.email, l.license, l.language, l.joinedAt];
-  const escape = (v: string) => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
-  const csv = [header, ...rowsFor(users)]
-    .map((r) => r.map((cell) => escape(String(cell))).join(","))
-    .join("\n");
+  const csv = toCsv([header, ...rowsFor(users)]);
 
   const blob = new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8;" });
   const url = URL.createObjectURL(blob);

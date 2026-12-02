@@ -8,20 +8,21 @@ const saved: { locale?: string; pages: number }[] = [];
 // jsPDF defines its methods per instance, so wrap them in a subclass.
 vi.mock("jspdf", async (importOriginal) => {
   const { jsPDF } = await importOriginal<typeof import("jspdf")>();
+  type Doc = InstanceType<typeof jsPDF>;
   class SpyPDF extends jsPDF {
     constructor(...args: ConstructorParameters<typeof jsPDF>) {
       super(...args);
       const origText = this.text.bind(this);
-      this.text = ((...a: Parameters<jsPDF["text"]>) => {
-        calls.push({ page: this.getCurrentPageInfo().pageNumber, text: [a[0]].flat().join(" "), y: a[2] as number, pageH: this.internal.pageSize.getHeight() });
-        return origText(...a);
-      }) as jsPDF["text"];
+      this.text = ((text: string | string[], x: number, y: number, ...rest: unknown[]) => {
+        calls.push({ page: this.getCurrentPageInfo().pageNumber, text: [text].flat().join(" "), y, pageH: this.internal.pageSize.getHeight() });
+        return (origText as (...args: unknown[]) => Doc)(text, x, y, ...rest);
+      }) as Doc["text"];
       this.save = ((filename: string) => {
         saved.push({ locale: filename, pages: this.getNumberOfPages() });
         // GUIDE_PDF_OUT=<dir> writes the file so it can be rendered and reviewed.
         if (process.env.GUIDE_PDF_OUT) writeFileSync(`${process.env.GUIDE_PDF_OUT}/${filename}`, Buffer.from(this.output("arraybuffer")));
         return this;
-      }) as jsPDF["save"];
+      }) as unknown as Doc["save"];
     }
   }
   return { jsPDF: SpyPDF, default: SpyPDF };
