@@ -263,6 +263,10 @@ no analytics, no error monitoring) were identified and fixed the same session:
 Owner asked to confirm customer data (the registered-user list in Admin → Usuarios,
 currently ~10 rows) can't be accidentally deleted, and to be able to export it.
 
+- **Superseded 2026-12-02**: migration `006_harden_rls.sql` removes the user's
+  own insert/update on `licenses` and limits `users_profile` updates to
+  `full_name`; license writes now go through the API routes with the service
+  role. The paragraph below describes the state before that.
 - **Audited deletion risk**: `users_profile` and `licenses` (migration
   `001_initial_schema.sql`) have RLS policies for `select`/`insert`/`update` only —
   **no `delete` policy exists for either table**, so RLS denies any delete attempt
@@ -521,6 +525,26 @@ clarity and completeness. Found and fixed several real issues, not just copy:
 - Verified by actually downloading and reading the generated PDF (not just
   eyeballing the source) — confirmed 10 pages (cover + 9), all content and page
   order correct, before finding the rendering bugs above from the real file.
+
+## Audit fixes (2026-12-02)
+
+Lots 1 and 2 of the 2026-12-02 audit (report:
+`C:/Users/cesar/auditorias/2026-12-02/diy-calc/correcciones.md`). Decisions are in
+`docs/decisions.md`; SQL order and Vercel variables in
+`docs/seguridad-migraciones.md` (migrations 006 and 007 are NOT applied yet).
+
+- Tests: `npm test` (Vitest): KOH, proxy path decoding, admin allow-list, CSV,
+  API schemas, PDF guide, saved recipe.
+- `src/app/layout.tsx` is a pass-through; the real root layout with `<html lang>`
+  is `src/app/[locale]/layout.tsx`. Unknown paths go to `[locale]/[...rest]` ->
+  `[locale]/not-found.tsx`.
+- Page titles: `routeMetadata(key)` in `src/lib/metadata.ts`, texts in `meta.*`.
+- `proxy.ts` uses `classifyPath()` (`src/lib/route-guard.ts`), which decodes the
+  URL first; the paid pages also check the license in their server layout
+  (`requireActiveLicense`).
+- Visual checks without touching production: build with
+  `NEXT_PUBLIC_SUPABASE_URL` pointing to a local fake Supabase and a
+  `sb-localhost-auth-token` cookie.
 
 ## Standing preferences
 
