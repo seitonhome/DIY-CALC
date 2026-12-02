@@ -903,7 +903,26 @@ export async function exportGuidePDF(locale: GuideLocale = "es") {
   y = sectionTitle(c.page5.title, y);
   y = bodyText(c.page5.body, y);
 
-  y += 6;
+  // Lye safety box goes first, above the tables: drawn after them it landed under
+  // the footer and was cut off (QA 2026-12-02, C3).
+  y += 2;
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(8);
+  const safetyLines: string[] = doc.splitTextToSize(c.page5.safetyBody, W - 28 - 12);
+  const safetyH = 9 + safetyLines.length * 3.8;
+  doc.setFillColor(254, 242, 242);
+  doc.roundedRect(14, y, W - 28, safetyH, 3, 3, "F");
+  doc.setFillColor(220, 38, 38);
+  doc.rect(14, y, 3, safetyH, "F");
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(8.5);
+  doc.setTextColor(153, 27, 27);
+  doc.text(c.page5.safetyLabel, 22, y + 5.5);
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(8);
+  doc.text(safetyLines, 22, y + 10);
+  y += safetyH + 4;
+
   autoTable(doc, {
     startY: y,
     head: [c.page5.soapTableHead],
@@ -928,7 +947,7 @@ export async function exportGuidePDF(locale: GuideLocale = "es") {
     body: c.page5.oilsTableBody,
     theme: "striped",
     headStyles: { fillColor: GOLD_DARK, textColor: WHITE, fontStyle: "bold", fontSize: 7.5 },
-    styles: { fontSize: 7.5, cellPadding: 2 },
+    styles: { fontSize: 7.5, cellPadding: 1.5 },
     columnStyles: {
       0: { fontStyle: "bold", cellWidth: 42 },
       1: { cellWidth: 20, halign: "center" },
@@ -937,18 +956,6 @@ export async function exportGuidePDF(locale: GuideLocale = "es") {
     margin: { left: 14, right: 14 },
   });
 
-  y = (doc as any).lastAutoTable?.finalY + 6;
-  doc.setFillColor(254, 242, 242);
-  doc.roundedRect(14, y, W - 28, 16, 3, 3, "F");
-  doc.setFillColor(220, 38, 38);
-  doc.rect(14, y, 3, 16, "F");
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(8.5);
-  doc.setTextColor(153, 27, 27);
-  doc.text(c.page5.safetyLabel, 22, y + 6);
-  doc.setFont("helvetica", "normal");
-  doc.setFontSize(8);
-  doc.text(c.page5.safetyBody, 22, y + 12);
 
   pageFooter();
 
