@@ -225,9 +225,9 @@ export default function CandlesCalculatorPage() {
       <CalcHeader material="candles" title={t("title")} subtitle={t("subtitle")} />
 
       <form noValidate onSubmit={handleSubmit(onSubmit, onInvalid)}>
-        <div className="grid gap-6 lg:grid-cols-12 lg:items-start lg:gap-8">
+        <div className="grid gap-6 xl:grid-cols-12 xl:items-start xl:gap-8">
           {/* LEFT: inputs */}
-          <div className="min-w-0 space-y-4 lg:col-span-7">
+          <div className="min-w-0 space-y-4 xl:col-span-7">
             {/* Product name */}
             <Card>
               <CardContent className="pt-5">
@@ -711,7 +711,7 @@ export default function CandlesCalculatorPage() {
             {/* Action buttons */}
             <FormErrorSummary items={invalidItems} />
             <div className={calcActionsClass}>
-              <Button type="submit" variant="primary" loading={isSubmitting} className="flex-1 lg:flex-none lg:min-w-44">
+              <Button type="submit" variant="primary" loading={isSubmitting} className="flex-1 xl:flex-none xl:min-w-44">
                 <Flame className="h-4 w-4" />
                 {tCommon("calculate")}
               </Button>

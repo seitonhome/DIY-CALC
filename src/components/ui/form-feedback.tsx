@@ -62,8 +62,8 @@ export function useCalculatorFeedback() {
 
   const onCalculated = useCallback(() => {
     clearInvalid();
-    // Below the lg breakpoint the results column sits under a long form.
-    if (window.matchMedia("(max-width: 1023px)").matches) {
+    // Below xl the results column sits under a long form.
+    if (window.matchMedia("(max-width: 1279px)").matches) {
       setTimeout(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
     }
   }, [clearInvalid]);

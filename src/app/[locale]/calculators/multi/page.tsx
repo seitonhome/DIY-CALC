@@ -152,8 +152,8 @@ export default function MultiCalculatorPage() {
       </CalcHeader>
 
       <form noValidate onSubmit={handleSubmit(onSubmit, onInvalid)}>
-        <div className="grid gap-6 lg:grid-cols-12 lg:items-start lg:gap-8">
-          <div className="min-w-0 space-y-4 lg:col-span-7">
+        <div className="grid gap-6 xl:grid-cols-12 xl:items-start xl:gap-8">
+          <div className="min-w-0 space-y-4 xl:col-span-7">
             <Card>
               <CardContent className="pt-5">
                 <Input label={tCommon("productName")} placeholder={tCommon("placeholders.multi")} {...register("productName")} />
@@ -266,7 +266,7 @@ export default function MultiCalculatorPage() {
 
             <FormErrorSummary items={invalidItems} />
             <div className={calcActionsClass}>
-              <Button type="submit" variant="primary" className="flex-1 lg:flex-none lg:min-w-44">
+              <Button type="submit" variant="primary" className="flex-1 xl:flex-none xl:min-w-44">
                 <Package className="h-4 w-4" />{tCommon("calculate")}
               </Button>
               <Button type="button" variant="outline" onClick={() => { reset(); setResults(null); }}>

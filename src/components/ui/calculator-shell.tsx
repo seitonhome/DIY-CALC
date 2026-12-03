@@ -41,13 +41,13 @@ export function ResultsEmpty({ material }: { material: MaterialKey }) {
   );
 }
 
-/** Calculate / Reset row: a sticky bottom bar on phones and tablets, inline on desktop. */
+/** Calculate / Reset row: a sticky bottom bar up to 1279 px, inline beside the results from xl. */
 export const calcActionsClass =
-  "sticky bottom-0 z-10 -mx-4 flex gap-3 border-t border-border bg-bg/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-sm sm:-mx-6 sm:px-6 lg:static lg:mx-0 lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none";
+  "sticky bottom-0 z-10 -mx-4 flex gap-3 border-t border-border bg-bg/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-sm sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8 xl:static xl:mx-0 xl:border-0 xl:bg-transparent xl:p-0 xl:backdrop-blur-none";
 
-/** Result column: sticky beside the form on desktop. */
+/** Result column: sticky beside the form from xl (at 1024 the two columns were too narrow). */
 export const resultsColumnClass =
-  "min-w-0 space-y-4 scroll-mt-20 lg:col-span-5 lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto lg:overscroll-contain lg:pb-2 lg:pr-1";
+  "min-w-0 space-y-4 scroll-mt-20 xl:col-span-5 xl:sticky xl:top-24 xl:max-h-[calc(100dvh-7rem)] xl:overflow-y-auto xl:overscroll-contain xl:pb-2 xl:pr-1";
 
 const RESIN_TECHNIQUE_ICONS: Record<string, LucideIcon> = {
   casting: Snowflake, riverTable: Mountain, coating: TreePine, jewelry: Gem,

@@ -169,8 +169,8 @@ export default function PlasterCalculatorPage() {
       <CalcHeader material="plaster" title={es ? "Calculadora de Yeso" : "Plaster Calculator"} subtitle={es ? "¿Cuánto yeso y agua necesitas? Elige el tipo y el molde." : "How much plaster and water? Choose the type and the mold."} />
 
       <form noValidate onSubmit={handleSubmit(onSubmit, onInvalid)}>
-        <div className="grid gap-6 lg:grid-cols-12 lg:items-start lg:gap-8">
-          <div className="min-w-0 space-y-4 lg:col-span-7">
+        <div className="grid gap-6 xl:grid-cols-12 xl:items-start xl:gap-8">
+          <div className="min-w-0 space-y-4 xl:col-span-7">
 
             {/* STEP 1: Plaster type */}
             <Card>
@@ -259,7 +259,7 @@ export default function PlasterCalculatorPage() {
 
             <FormErrorSummary items={invalidItems} />
             <div className={calcActionsClass}>
-              <Button type="submit" variant="primary" className="flex-1 lg:flex-none lg:min-w-44">
+              <Button type="submit" variant="primary" className="flex-1 xl:flex-none xl:min-w-44">
                 <Layers3 className="h-4 w-4" />
                 {tCommon("calculate")}
               </Button>
