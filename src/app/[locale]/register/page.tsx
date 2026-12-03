@@ -10,7 +10,8 @@ import { useRouter } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
-import { LanguageSwitcher } from "@/components/layout/language-switcher";
+import { AuthShell, FormAlert, authLinkClass } from "@/components/layout/auth-shell";
+import { BUY_URL } from "@/lib/links";
 import { CheckCircle } from "lucide-react";
 import { Turnstile, turnstileEnabled } from "@/components/ui/turnstile";
 import { authErrorKey } from "@/lib/auth-errors";
@@ -90,29 +91,26 @@ export default function RegisterPage() {
 
   if (success) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-stone-50 p-4">
-        <div className="w-full max-w-md text-center rounded-2xl border border-stone-200 bg-white p-10 shadow-sm">
-          <CheckCircle className="mx-auto h-12 w-12 text-emerald-500 mb-4" />
-          <h2 className="text-xl font-bold text-stone-900 mb-2">{t("success")}</h2>
-          <p className="text-sm text-stone-600">{t("successHint")}</p>
-          <Button asChild variant="primary" className="mt-6 w-full">
-            <Link href={`/${locale}/login`}>{tLogin("submit")}</Link>
-          </Button>
-        </div>
-      </div>
+      <AuthShell title={t("success")} subtitle={t("successHint")}>
+        <CheckCircle className="mx-auto mb-5 h-12 w-12 text-sage" aria-hidden="true" />
+        <Button asChild variant="primary" className="w-full">
+          <Link href={`/${locale}/login`}>{tLogin("submit")}</Link>
+        </Button>
+      </AuthShell>
     );
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-stone-50 p-4">
-      <div className="w-full max-w-md">
-        <div className="mb-8 text-center">
-          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-amber-700 text-white font-black text-xl">D</div>
-          <h1 className="text-2xl font-bold text-stone-900">{t("title")}</h1>
-          <p className="mt-1 text-sm text-stone-500">{t("subtitle")}</p>
-        </div>
-
-        <div className="rounded-2xl border border-stone-200 bg-white p-8 shadow-sm">
+    <AuthShell
+      title={t("title")}
+      subtitle={t("subtitle")}
+      footer={
+        <>
+          {t("hasAccount")}{" "}
+          <Link href={`/${locale}/login`} className={authLinkClass}>{t("login")}</Link>
+        </>
+      }
+    >
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
             <Input label={t("name")} placeholder={t("namePlaceholder")} autoComplete="name" error={errors.name?.message} {...register("name")} />
             <Input label={t("email")} type="email" inputMode="email" placeholder={t("emailPlaceholder")} autoComplete="email" error={errors.email?.message} {...register("email")} />
@@ -133,10 +131,14 @@ export default function RegisterPage() {
                 e.target.value = formatted;
               }}
             />
+            <p className="-mt-2 text-[13px] leading-[18px] text-ink-subtle">
+              {t("codeHelp")} {t("codeHelpQuestion")}{" "}
+              <a href={BUY_URL} target="_blank" rel="noopener" className={authLinkClass}>{t("buy")}</a>
+            </p>
 
             {([
-              ["agreeToTerms", t.rich("termsConsent", { terms: (c) => <Link href={`/${locale}/terms`} target="_blank" className="font-medium text-gold-ink underline underline-offset-2">{c}</Link> })],
-              ["dataConsent", t.rich("dataConsent", { privacy: (c) => <Link href={`/${locale}/privacy`} target="_blank" className="font-medium text-gold-ink underline underline-offset-2">{c}</Link> })],
+              ["agreeToTerms", t.rich("termsConsent", { terms: (c) => <Link href={`/${locale}/terms`} target="_blank" className={authLinkClass}>{c}</Link> })],
+              ["dataConsent", t.rich("dataConsent", { privacy: (c) => <Link href={`/${locale}/privacy`} target="_blank" className={authLinkClass}>{c}</Link> })],
             ] as const).map(([name, text]) => (
               <div key={name}>
                 <div className="flex items-start gap-2.5">
@@ -154,10 +156,10 @@ export default function RegisterPage() {
                       />
                     )}
                   />
-                  <label htmlFor={name} className="text-sm leading-snug text-stone-700 py-0.5">{text}</label>
+                  <label htmlFor={name} className="py-0.5 text-sm leading-5 text-ink">{text}</label>
                 </div>
                 {errors[name] && (
-                  <p id={`${name}-error`} role="alert" className="mt-1 text-xs text-red-600">{errors[name]?.message}</p>
+                  <p id={`${name}-error`} role="alert" className="mt-1 text-[13px] text-danger">{errors[name]?.message}</p>
                 )}
               </div>
             ))}
@@ -165,25 +167,13 @@ export default function RegisterPage() {
             <Turnstile key={captchaKey} onToken={setCaptchaToken} locale={locale} />
 
             {error && (
-              <div role="alert" className="rounded-lg bg-red-50 border border-red-100 px-4 py-3 text-sm text-red-700">{error}</div>
+              <FormAlert>{error}</FormAlert>
             )}
 
             <Button type="submit" variant="primary" className="w-full" loading={isSubmitting}>
               {isSubmitting ? t("loading") : t("submit")}
             </Button>
           </form>
-        </div>
-
-        <p className="mt-6 text-center text-sm text-stone-500">
-          {t("hasAccount")}{" "}
-          <Link href={`/${locale}/login`} className="font-medium text-amber-700 hover:underline">
-            {t("login")}
-          </Link>
-        </p>
-        <div className="mt-4 flex justify-center">
-          <LanguageSwitcher />
-        </div>
-      </div>
-    </div>
+    </AuthShell>
   );
 }

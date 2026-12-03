@@ -2,7 +2,8 @@
 import { useTranslations, useLocale } from "next-intl";
 import Link from "next/link";
 import { AppLayout } from "@/components/layout/app-layout";
-import { StatCard } from "@/components/ui/stat-card";
+import { TipsRotator } from "@/components/ui/tips-rotator";
+import { MATERIALS } from "@/components/ui/materials";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -35,12 +36,12 @@ const CALC_ICONS: Record<string, React.ElementType> = {
 };
 
 const CALC_COLORS: Record<string, string> = {
-  candles: "text-orange-500",
-  resin: "text-sky-500",
-  soap: "text-pink-500",
-  concrete: "text-stone-500",
-  plaster: "text-violet-500",
-  multi: "text-emerald-500",
+  candles: "text-mat-candles",
+  resin: "text-mat-resin",
+  soap: "text-mat-soap",
+  concrete: "text-mat-concrete",
+  plaster: "text-mat-plaster",
+  multi: "text-mat-multi",
 };
 
 export function DashboardClient({ profile, license, calculations, formulas, materials, products, demoMode }: Props) {
@@ -49,7 +50,7 @@ export function DashboardClient({ profile, license, calculations, formulas, mate
   const locale = useLocale() as Locale;
   const premium = isPremium(license) || isAdmin(profile);
 
-  const userName = profile?.full_name?.split(" ")[0] ?? "👋";
+  const userName = profile?.full_name?.split(" ")[0] ?? "";
 
   // Stats
   const avgCost = products.length > 0
@@ -77,75 +78,50 @@ export function DashboardClient({ profile, license, calculations, formulas, mate
   // Low margin alert
   const lowMarginProducts = products.filter((p) => p.net_margin < 20 && p.is_active);
 
-  const QUICK_CALCS = [
-    { href: "/calculators/candles", icon: Flame, label: t("quickAccess.candles"), color: "bg-orange-50 text-orange-600 hover:bg-orange-100" },
-    { href: "/calculators/resin", icon: Droplets, label: t("quickAccess.resin"), color: "bg-sky-50 text-sky-600 hover:bg-sky-100" },
-    { href: "/calculators/soap", icon: Sparkles, label: t("quickAccess.soap"), color: "bg-pink-50 text-pink-600 hover:bg-pink-100" },
-    { href: "/calculators/concrete", icon: Mountain, label: t("quickAccess.concrete"), color: "bg-stone-50 text-stone-600 hover:bg-stone-100" },
-    { href: "/calculators/plaster", icon: Layers3, label: t("quickAccess.plaster"), color: "bg-violet-50 text-violet-600 hover:bg-violet-100" },
-    { href: "/calculators/multi", icon: Package, label: t("quickAccess.multi"), color: "bg-emerald-50 text-emerald-600 hover:bg-emerald-100" },
+  const stats = [
+    { label: t("stats.formulas"), value: String(formulas.length) },
+    { label: t("stats.products"), value: String(products.length) },
+    { label: t("stats.avgMargin"), value: products.length ? formatPct(avgMargin, locale) : "—" },
   ];
 
   return (
-    <AppLayout title={t("greeting", { name: userName })}>
-      {/* Stats grid */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-6">
-        <StatCard
-          title={t("stats.products")}
-          value={String(products.length)}
-          icon={<Package className="h-4 w-4" />}
-        />
-        <StatCard
-          title={t("stats.formulas")}
-          value={String(formulas.length)}
-          icon={<BarChart3 className="h-4 w-4" />}
-        />
-        <StatCard
-          title={t("stats.avgCost")}
-          value={formatCurrency(avgCost, "USD", locale)}
-          icon={<TrendingUp className="h-4 w-4" />}
-          accent="gold"
-        />
-        <StatCard
-          title={t("stats.avgMargin")}
-          value={formatPct(avgMargin, locale)}
-          icon={<TrendingUp className="h-4 w-4" />}
-          accent={avgMargin >= 20 ? "success" : avgMargin >= 0 ? "warning" : "danger"}
-        />
-      </div>
+    <AppLayout title={tNav("dashboard")}>
+      {/* One action first: start a calculation */}
+      <section className="mb-6 gap-6 rounded-2xl border border-border/70 bg-surface p-5 shadow-[var(--shadow-card)] sm:p-6 lg:flex lg:items-end lg:justify-between">
+        <div>
+          <h1 className="text-[28px] font-semibold leading-[34px] text-ink lg:text-4xl lg:leading-[42px]">
+            {userName ? t("greeting", { name: userName }) : t("home.question")}
+          </h1>
+          {userName && <p className="mt-1.5 text-[15px] text-ink-muted">{t("home.question")}</p>}
+        </div>
+        <Button asChild variant="primary" className="mt-4 w-full sm:w-auto lg:mt-0 lg:flex-shrink-0">
+          <Link href={`/${locale}/wizard`}>
+            <Plus className="h-4 w-4" aria-hidden="true" />
+            {t("home.start")}
+          </Link>
+        </Button>
+      </section>
+
+      <nav aria-label={t("quickAccess.title")} className="mb-6">
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          {MATERIALS.map(({ key, icon: Icon, color }) => (
+            <li key={key}>
+              <Link
+                href={`/${locale}/calculators/${key}`}
+                className="flex min-h-14 items-center gap-3 rounded-xl border border-border/70 border-l-[3px] bg-surface px-3.5 py-3 text-[15px] font-medium text-ink shadow-[var(--shadow-card)] transition-colors hover:bg-surface-warm"
+                style={{ borderLeftColor: color }}
+              >
+                <Icon className="h-5 w-5 flex-shrink-0" style={{ color }} aria-hidden="true" />
+                {t(`quickAccess.${key}`)}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
       <div className="grid gap-6 lg:grid-cols-3">
         {/* Left column */}
         <div className="lg:col-span-2 space-y-6">
-          {/* Quick access */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center justify-between">
-                {t("quickAccess.title")}
-                <Button asChild variant="primary" size="sm">
-                  <Link href={`/${locale}/wizard`}>
-                    <Plus className="h-3.5 w-3.5" />
-                    {t("quickAccess.newCalc")}
-                  </Link>
-                </Button>
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                {QUICK_CALCS.map((calc) => (
-                  <Link
-                    key={calc.href}
-                    href={`/${locale}${calc.href}`}
-                    className={`flex items-center gap-2.5 rounded-lg border border-transparent p-3 transition-all hover:shadow-sm ${calc.color}`}
-                  >
-                    <calc.icon className="h-4 w-4 flex-shrink-0" />
-                    <span className="text-sm font-medium">{calc.label}</span>
-                  </Link>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-
           {/* Recent calculations */}
           <Card>
             <CardHeader>
@@ -166,7 +142,7 @@ export function DashboardClient({ profile, license, calculations, formulas, mate
                 <div className="rounded-xl bg-stone-50 border border-dashed border-stone-200 py-10 text-center">
                   <BarChart3 className="mx-auto h-8 w-8 text-stone-300 mb-3" />
                   <p className="text-sm text-stone-500 mb-4">{t("recentCalcs.empty")}</p>
-                  <Button asChild variant="primary" size="sm">
+                  <Button asChild variant="outline" size="sm">
                     <Link href={`/${locale}/wizard`}>{t("recentCalcs.startCalc")}</Link>
                   </Button>
                 </div>
@@ -192,8 +168,8 @@ export function DashboardClient({ profile, license, calculations, formulas, mate
                               {calc.product_name ?? "—"}
                             </td>
                             <td className="py-2.5">
-                              <span className={`inline-flex items-center gap-1 text-xs ${iconClass}`}>
-                                <Icon className="h-3 w-3" />
+                              <span className="inline-flex items-center gap-1.5 text-[13px] text-ink-muted">
+                                <Icon className={`h-3.5 w-3.5 ${iconClass}`} aria-hidden="true" />
                                 {t(`quickAccess.${calc.category}` as any)}
                               </span>
                             </td>
@@ -220,11 +196,22 @@ export function DashboardClient({ profile, license, calculations, formulas, mate
 
         {/* Right column */}
         <div className="space-y-6">
+          <TipsRotator locale={locale} title={t("home.tip")} />
+
+          <dl className="grid grid-cols-3 divide-x divide-border rounded-2xl border border-border/70 bg-surface shadow-[var(--shadow-card)]">
+            {stats.map((st) => (
+              <div key={st.label} className="min-w-0 px-3 py-4 text-center">
+                <dt className="text-[13px] leading-[18px] text-ink-muted">{st.label}</dt>
+                <dd className="mt-1 text-xl font-bold tabular-nums text-ink">{st.value}</dd>
+              </div>
+            ))}
+          </dl>
+
           {/* Guide download */}
-          <Card className="border-amber-200 bg-gradient-to-br from-amber-50 to-amber-100/40">
+          <Card>
             <CardContent className="pt-5 pb-4">
               <div className="flex items-start gap-3">
-                <div className="rounded-lg bg-amber-600/10 p-2 flex-shrink-0">
+                <div className="rounded-lg bg-gold-tint p-2 flex-shrink-0">
                   <FileDown className="h-4 w-4 text-amber-700" />
                 </div>
                 <div className="flex-1 min-w-0">
@@ -237,7 +224,7 @@ export function DashboardClient({ profile, license, calculations, formulas, mate
                       : "Candles, soaps, resin, concrete, plaster — all technical reference"}
                   </p>
                   <Button
-                    variant="primary"
+                    variant="outline"
                     size="sm"
                     className="w-full"
                     onClick={async () => {
@@ -261,27 +248,27 @@ export function DashboardClient({ profile, license, calculations, formulas, mate
             <CardContent>
               <div className="space-y-3">
                 {lowMarginProducts.length > 0 && (
-                  <div className="flex items-start gap-2 rounded-lg bg-amber-50 border border-amber-100 p-3 text-xs text-amber-800">
+                  <div className="flex items-start gap-2 rounded-lg bg-amber-50 border border-amber-100 p-3 text-sm text-amber-800">
                     <AlertTriangle className="h-3.5 w-3.5 flex-shrink-0 mt-0.5" />
                     <span>{t("alerts.lowMargin", { count: lowMarginProducts.length })}</span>
                   </div>
                 )}
                 {materials.length === 0 && (
-                  <div className="flex items-start gap-2 rounded-lg bg-sky-50 border border-sky-100 p-3 text-xs text-sky-800">
+                  <div className="flex items-start gap-2 rounded-lg bg-sky-50 border border-sky-100 p-3 text-sm text-sky-800">
                     <AlertTriangle className="h-3.5 w-3.5 flex-shrink-0 mt-0.5" />
                     <span>{t("alerts.noMaterials")}</span>
                   </div>
                 )}
                 {formulas.length === 0 && (
-                  <div className="flex items-start gap-2 rounded-lg bg-stone-50 border border-stone-200 p-3 text-xs text-stone-600">
+                  <div className="flex items-start gap-2 rounded-lg bg-stone-50 border border-stone-200 p-3 text-sm text-stone-600">
                     <AlertTriangle className="h-3.5 w-3.5 flex-shrink-0 mt-0.5" />
                     <span>{t("alerts.noFormulas")}</span>
                   </div>
                 )}
                 {lowMarginProducts.length === 0 && materials.length > 0 && formulas.length > 0 && (
-                  <div className="flex items-center gap-2 rounded-lg bg-emerald-50 border border-emerald-100 p-3 text-xs text-emerald-800">
+                  <div className="flex items-center gap-2 rounded-lg bg-emerald-50 border border-emerald-100 p-3 text-sm text-emerald-800">
                     <TrendingUp className="h-3.5 w-3.5" />
-                    <span>Todo en orden. Tu margen promedio es {formatPct(avgMargin, locale)}.</span>
+                    <span>{t("alerts.allGood", { margin: formatPct(avgMargin, locale) })}</span>
                   </div>
                 )}
               </div>

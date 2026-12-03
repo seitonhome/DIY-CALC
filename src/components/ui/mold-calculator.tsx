@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect, type ReactNode } from "react";
+import { useId, useState, useEffect, type ReactNode } from "react";
 import { calculateVolume } from "@/lib/calculations/geometry";
 
 const SHAPES = [
@@ -130,6 +130,7 @@ interface Props {
 }
 
 export function MoldCalculator({ locale, onVolume }: Props) {
+  const uid = useId();
   const [shape, setShape] = useState("rectangular");
   const [dims, setDims] = useState<Record<string, number>>({});
   const [volume, setVolume] = useState<number | null>(null);
@@ -149,9 +150,10 @@ export function MoldCalculator({ locale, onVolume }: Props) {
   }
 
   const inputStyle = {
-    border: "1px solid var(--border)",
-    borderRadius: 8,
-    padding: "8px 10px",
+    border: "1px solid var(--border-input)",
+    borderRadius: 12,
+    padding: "0 12px",
+    height: 48,
     fontSize: 16,
     color: "var(--ink)",
     background: "white",
@@ -176,8 +178,9 @@ export function MoldCalculator({ locale, onVolume }: Props) {
       {/* Shape selector + diagram */}
       <div style={{ display: "flex", gap: 14, alignItems: "flex-start", marginBottom: 12 }}>
         <div style={{ flex: 1 }}>
-          <label style={labelStyle}>{es ? "Forma del molde" : "Mold shape"}</label>
+          <label htmlFor={`${uid}-shape`} style={labelStyle}>{es ? "Forma del molde" : "Mold shape"}</label>
           <select
+            id={`${uid}-shape`}
             value={shape}
             onChange={e => { setShape(e.target.value); setDims({}); setVolume(null); }}
             style={{ ...inputStyle, cursor: "pointer" }}
@@ -200,9 +203,10 @@ export function MoldCalculator({ locale, onVolume }: Props) {
           const meta = DIM_LABELS[dim];
           return (
             <div key={dim}>
-              <label style={labelStyle}>{es ? meta.es : meta.en}</label>
+              <label htmlFor={`${uid}-${dim}`} style={labelStyle}>{es ? meta.es : meta.en}</label>
               <div style={{ position: "relative" }}>
                 <input
+                  id={`${uid}-${dim}`}
                   type="number"
                   min="0"
                   step="0.1"

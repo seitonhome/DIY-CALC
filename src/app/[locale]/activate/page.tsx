@@ -1,7 +1,6 @@
 "use client";
 import { useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
-import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -9,11 +8,12 @@ import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { CheckCircle, Key } from "lucide-react";
+import { CheckCircle } from "lucide-react";
+import { AuthShell, FormAlert, authLinkClass } from "@/components/layout/auth-shell";
+import { BUY_URL } from "@/lib/links";
 import { authErrorKey } from "@/lib/auth-errors";
 
 // Sales page on the main Seiton site (checkout runs through Hotmart from there).
-const BUY_URL = "https://www.seitonhome.com/diy-calc-pro";
 
 export default function ActivatePage() {
   const t = useTranslations("auth.activate");
@@ -59,28 +59,23 @@ export default function ActivatePage() {
 
   if (success) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-stone-50 p-4">
-        <div className="w-full max-w-md text-center rounded-2xl border border-stone-200 bg-white p-10 shadow-sm">
-          <CheckCircle className="mx-auto h-12 w-12 text-emerald-500 mb-4" />
-          <h2 className="text-xl font-bold text-stone-900 mb-2">{t("success")}</h2>
-          <p className="text-sm text-stone-600">{t("redirecting")}</p>
-        </div>
-      </div>
+      <AuthShell title={t("success")} subtitle={t("redirecting")}>
+        <CheckCircle className="mx-auto h-12 w-12 text-sage" aria-hidden="true" />
+      </AuthShell>
     );
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-stone-50 p-4">
-      <div className="w-full max-w-md">
-        <div className="mb-8 text-center">
-          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-amber-700 text-white">
-            <Key className="h-6 w-6" />
-          </div>
-          <h1 className="text-2xl font-bold text-stone-900">{t("title")}</h1>
-          <p className="mt-1 text-sm text-stone-500">{t("subtitle")}</p>
-        </div>
-
-        <div className="rounded-2xl border border-stone-200 bg-white p-8 shadow-sm">
+    <AuthShell
+      title={t("title")}
+      subtitle={t("subtitle")}
+      footer={
+        <>
+          {t("noCode")}{" "}
+          <a href={BUY_URL} target="_blank" rel="noopener" className={authLinkClass}>{t("buy")}</a>
+        </>
+      }
+    >
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
             <Input
               label={t("code")}
@@ -99,22 +94,13 @@ export default function ActivatePage() {
             />
 
             {error && (
-              <div role="alert" className="rounded-lg bg-red-50 border border-red-100 px-4 py-3 text-sm text-red-700">{error}</div>
+              <FormAlert>{error}</FormAlert>
             )}
 
             <Button type="submit" variant="primary" className="w-full" loading={isSubmitting}>
               {isSubmitting ? t("loading") : t("submit")}
             </Button>
           </form>
-        </div>
-
-        <p className="mt-6 text-center text-sm text-stone-500">
-          {t("noCode")}{" "}
-          <a href={BUY_URL} target="_blank" rel="noopener" className="font-medium text-gold-ink underline underline-offset-2">
-            {t("buy")}
-          </a>
-        </p>
-      </div>
-    </div>
+    </AuthShell>
   );
 }

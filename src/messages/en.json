@@ -386,7 +386,8 @@
       "lowMargin": "You have {count} products with margin below the recommended minimum.",
       "highWaste": "Waste in {product} is affecting your profitability.",
       "noMaterials": "Register your materials to get more accurate costs.",
-      "noFormulas": "Save your first formulas to compare scenarios."
+      "noFormulas": "Save your first formulas to compare scenarios.",
+      "allGood": "All good. Your average margin is {margin}."
     },
     "profitChart": {
       "title": "Profitability by product",
@@ -395,7 +396,6 @@
     "home": {
       "question": "What are you making today?",
       "start": "Start a calculation",
-      "continue": "Pick up {name}",
       "tip": "Tip of the day"
     }
   },
@@ -461,7 +461,9 @@
         "concrete": "e.g. Concrete planter",
         "plaster": "e.g. Plaster figurine",
         "multi": "e.g. Gift set"
-      }
+      },
+      "recipeTitle": "What you need",
+      "stepsTitle": "How to make it, step by step"
     },
     "results": {
       "title": "Calculation Results",
@@ -1232,7 +1234,10 @@
     "licenseRequired": "This feature requires an active license",
     "networkError": "Connection error. Check your internet.",
     "saveError": "Could not save. Please try again.",
-    "loadError": "Could not load data."
+    "loadError": "Could not load data.",
+    "pageTitle": "Something went wrong",
+    "pageBody": "It's not you. Your saved formulas are still there. Try again, and if it keeps happening, write to support.",
+    "retry": "Try again"
   },
   "common": {
     "loading": "Loading...",

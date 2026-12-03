@@ -34,7 +34,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             className={cn(
               // 16 px text: smaller makes iOS Safari zoom in on focus
               "flex h-12 lg:h-11 w-full rounded-xl border border-border-input bg-surface px-3.5 py-2 text-base text-ink tabular-nums placeholder:text-ink-subtle/80",
-              "focus:outline-none focus-visible:outline-none focus:border-gold-ink focus:ring-2 focus:ring-gold/50",
+              "focus:outline-none focus-visible:outline-none focus:border-gold-ink focus:ring-2 focus:ring-gold/50 aria-[invalid=true]:border-danger aria-[invalid=true]:bg-danger-tint/40",
               "disabled:cursor-not-allowed disabled:opacity-50 disabled:bg-stone-50",
               "transition-colors",
               error && "border-danger focus:border-danger focus:ring-red-200",

@@ -484,7 +484,7 @@ export default function CandlesCalculatorPage() {
                       <div className="flex items-center gap-2 mb-1">
                         <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--ink-subtle)" }}>{t("additives.stearicAcid")}</p>
                         {isMoldWax && (
-                          <span style={{ fontSize: 13, fontWeight: 700, background: "var(--gold)", color: "white", borderRadius: 5, padding: "1px 6px" }}>
+                          <span style={{ fontSize: 13, fontWeight: 700, background: "var(--gold)", color: "var(--ink)", borderRadius: 5, padding: "1px 6px" }}>
                             {locale === "es" ? "ESENCIAL" : "ESSENTIAL"}
                           </span>
                         )}
@@ -767,7 +767,7 @@ export default function CandlesCalculatorPage() {
                         : `Melt the wax, add the fragrance at ${wax.fragranceAddTempC} °C and pour at ${wax.pourTempC} °C.${isPillar || wax.needsSecondPour ? " Keep some wax for a second pour: the center sinks as it cools." : ""}`);
                   return (
                     <RecipeCard
-                      title={es ? "Lo que necesitas" : "What you need"}
+                      title={tCommon("recipeTitle")}
                       locale={locale}
                       items={items}
                       note={note}
@@ -776,7 +776,7 @@ export default function CandlesCalculatorPage() {
                 })()}
 
                 <StepGuide
-                  title={locale === "es" ? "Cómo hacerlo, paso a paso" : "How to make it, step by step"}
+                  title={tCommon("stepsTitle")}
                   steps={getCandleSteps(locale, watch("waxType"), watch("waxType") === "moldWax", results)}
                 />
 

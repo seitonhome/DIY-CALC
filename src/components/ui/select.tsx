@@ -25,7 +25,7 @@ const SelectTrigger = React.forwardRef<
         ref={ref}
         className={cn(
           "flex h-12 lg:h-11 w-full items-center justify-between gap-2 rounded-xl border border-border-input bg-surface px-3.5 py-2 text-base text-left text-ink",
-          "focus:outline-none focus-visible:outline-none focus:border-gold-ink focus:ring-2 focus:ring-gold/50",
+          "focus:outline-none focus-visible:outline-none focus:border-gold-ink focus:ring-2 focus:ring-gold/50 aria-[invalid=true]:border-danger aria-[invalid=true]:bg-danger-tint/40",
           "disabled:cursor-not-allowed disabled:opacity-50",
           "transition-all [&>span]:line-clamp-1",
           error && "border-danger",

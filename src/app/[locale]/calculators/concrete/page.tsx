@@ -290,7 +290,7 @@ export default function ConcreteCalculatorPage() {
                   ].map(p => (
                     <button key={p.val} type="button"
                       onClick={() => setValue("waterCementRatio", p.val)}
-                      style={{ fontSize: 13, padding: "4px 10px", border: "1px solid var(--border)", borderRadius: 8, cursor: "pointer", background: watch("waterCementRatio") === p.val ? "var(--gold)" : "white", color: watch("waterCementRatio") === p.val ? "white" : "var(--ink-muted)" }}>
+                      style={{ fontSize: 13, padding: "4px 10px", border: "1px solid var(--border)", borderRadius: 8, cursor: "pointer", background: watch("waterCementRatio") === p.val ? "var(--gold)" : "white", color: watch("waterCementRatio") === p.val ? "var(--ink)" : "var(--ink-muted)" }}>
                       {es ? p.label_es : p.label_en}
                     </button>
                   ))}
@@ -333,11 +333,11 @@ export default function ConcreteCalculatorPage() {
             <div className={calcActionsClass}>
               <Button type="submit" variant="primary" className="flex-1 lg:flex-none lg:min-w-44">
                 <Mountain className="h-4 w-4" />
-                {es ? "Calcular" : "Calculate"}
+                {tCommon("calculate")}
               </Button>
               <Button type="button" variant="outline" onClick={() => { reset(); setResults(null); setMoldVolume(0); }}>
                 <RefreshCw className="h-4 w-4" />
-                {es ? "Reiniciar" : "Reset"}
+                {tCommon("reset")}
               </Button>
             </div>
           </div>
@@ -374,7 +374,7 @@ export default function ConcreteCalculatorPage() {
                 )}
 
                 <RecipeCard
-                  title={es ? "Lo que necesitas" : "What you need"}
+                  title={tCommon("recipeTitle")}
                   locale={locale}
                   items={buildRecipe()}
                   note={es
@@ -383,7 +383,7 @@ export default function ConcreteCalculatorPage() {
                 />
 
                 <StepGuide
-                  title={es ? "Cómo hacerlo, paso a paso" : "How to make it, step by step"}
+                  title={tCommon("stepsTitle")}
                   steps={getConcreteSteps(locale, concreteType, results)}
                 />
 
@@ -394,7 +394,7 @@ export default function ConcreteCalculatorPage() {
                     <Save className="h-4 w-4" />{saveFailed ? tCommon("saveFailed") : saved ? tCommon("saved") : tCommon("save")}
                   </Button>
                   <Button variant="outline" className="flex-1" onClick={() => exportCalculationPDF({ results, productName: watch("productName") || "Concrete", category: "concrete", locale, currency: watch("currency") })}>
-                    <FileDown className="h-4 w-4" />{es ? "PDF" : "PDF"}
+                    <FileDown className="h-4 w-4" />{tCommon("export")}
                   </Button>
                 </div>
               </>

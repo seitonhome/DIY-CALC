@@ -7,6 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "@/i18n/navigation";
+import { AuthShell, FormAlert } from "@/components/layout/auth-shell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { CheckCircle, XCircle } from "lucide-react";
@@ -65,68 +66,45 @@ export default function ResetPasswordPage() {
 
   if (success) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-stone-50 p-4">
-        <div className="w-full max-w-md text-center rounded-2xl border border-stone-200 bg-white p-10 shadow-sm">
-          <CheckCircle className="mx-auto h-12 w-12 text-emerald-500 mb-4" />
-          <h2 className="text-xl font-bold text-stone-900 mb-2">{t("success")}</h2>
-          <p className="text-sm text-stone-500">{t("goToLogin")}...</p>
-        </div>
-      </div>
+      <AuthShell title={t("success")} subtitle={`${t("goToLogin")}...`}>
+        <CheckCircle className="mx-auto h-12 w-12 text-sage" aria-hidden="true" />
+      </AuthShell>
     );
   }
 
   if (!validLink) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-stone-50 p-4">
-        <div className="w-full max-w-md text-center rounded-2xl border border-stone-200 bg-white p-10 shadow-sm">
-          <XCircle className="mx-auto h-12 w-12 text-red-500 mb-4" />
-          <h2 className="text-xl font-bold text-stone-900 mb-2">{t("invalidLink")}</h2>
-          <Button asChild variant="primary" className="mt-6 w-full">
-            <Link href={`/${locale}/forgot-password`}>{t("requestNewLink")}</Link>
-          </Button>
-        </div>
-      </div>
+      <AuthShell title={t("invalidLink")}>
+        <XCircle className="mx-auto mb-5 h-12 w-12 text-danger" aria-hidden="true" />
+        <Button asChild variant="primary" className="w-full">
+          <Link href={`/${locale}/forgot-password`}>{t("requestNewLink")}</Link>
+        </Button>
+      </AuthShell>
     );
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-stone-50 p-4">
-      <div className="w-full max-w-md">
-        <div className="mb-8 text-center">
-          <p className="text-lg font-bold text-stone-900">DIY CALC PRO</p>
-          <p className="text-xs text-stone-400">by Seiton Home</p>
-        </div>
-
-        <div className="rounded-2xl border border-stone-200 bg-white p-8 shadow-sm">
-          <h1 className="text-xl font-bold text-stone-900 mb-1">{t("title")}</h1>
-          <p className="text-sm text-stone-500 mb-6">{t("subtitle")}</p>
-
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-            <Input
-              label={t("password")}
-              type="password"
-              autoComplete="new-password"
-              error={errors.password?.message}
-              {...register("password")}
-            />
-            <Input
-              label={t("confirm")}
-              type="password"
-              autoComplete="new-password"
-              error={errors.confirm?.message}
-              {...register("confirm")}
-            />
-
-            {error && (
-              <div className="rounded-lg bg-red-50 border border-red-100 px-4 py-3 text-sm text-red-600">{error}</div>
-            )}
-
-            <Button type="submit" variant="primary" className="w-full" loading={isSubmitting}>
-              {isSubmitting ? t("loading") : t("submit")}
-            </Button>
-          </form>
-        </div>
-      </div>
-    </div>
+    <AuthShell title={t("title")} subtitle={t("subtitle")}>
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+        <Input
+          label={t("password")}
+          type="password"
+          autoComplete="new-password"
+          error={errors.password?.message}
+          {...register("password")}
+        />
+        <Input
+          label={t("confirm")}
+          type="password"
+          autoComplete="new-password"
+          error={errors.confirm?.message}
+          {...register("confirm")}
+        />
+        {error && <FormAlert>{error}</FormAlert>}
+        <Button type="submit" variant="primary" className="w-full" loading={isSubmitting}>
+          {isSubmitting ? t("loading") : t("submit")}
+        </Button>
+      </form>
+    </AuthShell>
   );
 }

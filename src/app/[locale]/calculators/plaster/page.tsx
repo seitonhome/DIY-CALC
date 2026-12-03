@@ -261,11 +261,11 @@ export default function PlasterCalculatorPage() {
             <div className={calcActionsClass}>
               <Button type="submit" variant="primary" className="flex-1 lg:flex-none lg:min-w-44">
                 <Layers3 className="h-4 w-4" />
-                {es ? "Calcular" : "Calculate"}
+                {tCommon("calculate")}
               </Button>
               <Button type="button" variant="outline" onClick={() => { reset(); setResults(null); setMoldVolume(0); }}>
                 <RefreshCw className="h-4 w-4" />
-                {es ? "Reiniciar" : "Reset"}
+                {tCommon("reset")}
               </Button>
             </div>
           </div>
@@ -300,7 +300,7 @@ export default function PlasterCalculatorPage() {
                 )}
 
                 <RecipeCard
-                  title={es ? "Lo que necesitas" : "What you need"}
+                  title={tCommon("recipeTitle")}
                   locale={locale}
                   items={buildRecipe()}
                   note={es
@@ -309,7 +309,7 @@ export default function PlasterCalculatorPage() {
                 />
 
                 <StepGuide
-                  title={es ? "Cómo hacerlo, paso a paso" : "How to make it, step by step"}
+                  title={tCommon("stepsTitle")}
                   steps={getPlasterSteps(locale, typeProps, results)}
                 />
 
@@ -320,7 +320,7 @@ export default function PlasterCalculatorPage() {
                     <Save className="h-4 w-4" />{saveFailed ? tCommon("saveFailed") : saved ? tCommon("saved") : tCommon("save")}
                   </Button>
                   <Button variant="outline" className="flex-1" onClick={() => exportCalculationPDF({ results, productName: watch("productName") || "Plaster", category: "plaster", locale, currency: watch("currency") })}>
-                    <FileDown className="h-4 w-4" />{es ? "PDF" : "PDF"}
+                    <FileDown className="h-4 w-4" />{tCommon("export")}
                   </Button>
                 </div>
               </>

@@ -392,7 +392,7 @@ export default function SoapCalculatorPage() {
                   </div>
                 )}
                 <StepGuide
-                  title={locale === "es" ? "Cómo hacerlo, paso a paso" : "How to make it, step by step"}
+                  title={tCommon("stepsTitle")}
                   steps={getSoapSteps(locale, soapType, soapData, results)}
                 />
                 <ResultPanel results={results} locale={locale} currency={watch("currency")} />

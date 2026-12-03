@@ -169,7 +169,7 @@ export default function MultiCalculatorPage() {
                   <p className="text-xs text-emerald-800/80 leading-relaxed">{t("whatIsComponent.description")}</p>
                 </div>
               </div>
-              <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-emerald-700/70">{t("examples.title")}</p>
+              <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-emerald-700">{t("examples.title")}</p>
               <div className="mt-1.5 flex flex-wrap gap-2">
                 {(t.raw("examples.items") as string[]).map((ex, i) => (
                   <span key={i} className="inline-flex rounded-full bg-white border border-emerald-200 px-3 py-1 text-xs text-emerald-800">{ex}</span>

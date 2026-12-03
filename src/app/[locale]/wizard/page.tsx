@@ -3,29 +3,20 @@ import { useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { AppLayout } from "@/components/layout/app-layout";
-import { ArrowLeft, Flame, Droplets, Sparkles, Mountain, Layers3, Package } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
+import { MATERIALS, MATERIAL, type MaterialKey } from "@/components/ui/materials";
+import { TechniqueIcon } from "@/components/ui/calculator-shell";
 import { RESIN_TECHNIQUES } from "@/lib/calculations/resin";
 import { CONCRETE_MIX_TYPES } from "@/lib/calculations/concrete";
 import { PLASTER_TYPES } from "@/lib/calculations/plaster";
 import { SOAP_TYPES } from "@/lib/calculations/soap";
 import type { Locale } from "@/types";
 
-const MATERIALS = [
-  { key: "candles", icon: Flame, className: "border-orange-100 bg-orange-50 text-orange-600" },
-  { key: "resin", icon: Droplets, className: "border-sky-100 bg-sky-50 text-sky-600" },
-  { key: "soap", icon: Sparkles, className: "border-pink-100 bg-pink-50 text-pink-600" },
-  { key: "concrete", icon: Mountain, className: "border-stone-200 bg-stone-50 text-stone-600" },
-  { key: "plaster", icon: Layers3, className: "border-violet-100 bg-violet-50 text-violet-600" },
-  { key: "multi", icon: Package, className: "border-emerald-100 bg-emerald-50 text-emerald-600" },
-] as const;
-
-type MaterialKey = (typeof MATERIALS)[number]["key"];
-
 interface ProjectOption {
   value: string;
   label: string;
   description: string;
-  icon?: string;
+  technique?: boolean;
 }
 
 const CANDLE_TYPE_KEYS = [
@@ -51,7 +42,7 @@ export default function WizardPage() {
           value: tech.value,
           label: es ? tech.label_es : tech.label_en,
           description: es ? tech.desc_es : tech.desc_en,
-          icon: tech.icon,
+          technique: true,
         }));
       case "concrete":
         return Object.entries(CONCRETE_MIX_TYPES).map(([value, v]) => ({
@@ -93,70 +84,71 @@ export default function WizardPage() {
     router.push(`/calculators/${material}?type=${value}`);
   }
 
+  const stepLabel = (n: number) => (es ? `Paso ${n} de 2` : `Step ${n} of 2`);
+
   return (
     <AppLayout title={t("title")}>
-      <div className="mb-6">
-        <h1 className="text-xl font-bold text-stone-900">{t("title")}</h1>
-        <p className="text-sm text-stone-500">{t("subtitle")}</p>
+      <div className="mb-6 lg:mb-8">
+        <h1 className="text-[28px] font-semibold leading-[34px] text-ink lg:text-4xl lg:leading-[42px]">{t("title")}</h1>
+        <p className="mt-1.5 text-[15px] text-ink-muted">{t("subtitle")}</p>
       </div>
 
       {!material ? (
-        <div>
-          <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-stone-400">
-            {t("step1Title")}
-          </p>
+        <section aria-labelledby="wizard-step">
+          <p className="text-[13px] font-medium tabular-nums text-ink-subtle">{stepLabel(1)}</p>
+          <h2 id="wizard-step" className="mb-4 text-xl font-semibold text-ink">{t("step1Title")}</h2>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-            {MATERIALS.map(({ key, icon: Icon, className }) => (
+            {MATERIALS.map(({ key, icon: Icon, color }) => (
               <button
                 key={key}
                 type="button"
                 onClick={() => setMaterial(key)}
-                className={`flex flex-col items-start gap-2 rounded-xl border p-4 text-left transition-transform hover:scale-[1.02] ${className}`}
+                className="flex min-h-[104px] flex-col items-start justify-between gap-3 rounded-2xl border border-border/70 border-l-[3px] bg-surface p-4 text-left shadow-[var(--shadow-card)] transition-colors hover:bg-surface-warm"
+                style={{ borderLeftColor: color }}
               >
-                <Icon className="h-6 w-6" />
-                <span className="font-semibold">{tDash(`quickAccess.${key}` as any)}</span>
+                <Icon className="h-7 w-7" style={{ color }} aria-hidden="true" />
+                <span className="font-display text-lg font-semibold text-ink">{tDash(`quickAccess.${key}` as any)}</span>
               </button>
             ))}
           </div>
-        </div>
+        </section>
       ) : (
-        <div>
+        <section aria-labelledby="wizard-step">
           <button
             type="button"
             onClick={() => setMaterial(null)}
-            className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-stone-500 hover:text-stone-900"
+            className="-ml-3 mb-3 inline-flex min-h-11 items-center gap-1.5 rounded-xl px-3 text-sm font-medium text-ink-muted hover:bg-stone-100 hover:text-ink"
           >
-            <ArrowLeft className="h-4 w-4" />
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             {t("back")}
           </button>
 
-          <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-stone-400">
+          <p className="text-[13px] font-medium tabular-nums text-ink-subtle">{stepLabel(2)}</p>
+          <h2 id="wizard-step" className="flex items-center gap-2 text-xl font-semibold text-ink">
+            {(() => { const M = MATERIAL[material]; return <M.icon className="h-5 w-5" style={{ color: M.color }} aria-hidden="true" />; })()}
             {material === "multi" ? t("multiQuestion") : t("step2Title")}
-          </p>
+          </h2>
           {material === "multi" && (
-            <p className="mb-4 text-sm text-stone-500">{t("multiSubtitle")}</p>
+            <p className="mt-1 text-[15px] text-ink-muted">{t("multiSubtitle")}</p>
           )}
 
-          <div
-            className="grid gap-3 mt-4"
-            style={{ gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))" }}
-          >
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {getOptions().map((opt) => (
               <button
                 key={opt.value}
                 type="button"
                 onClick={() => goToCalculator(opt.value)}
-                className="rounded-xl border border-stone-100 bg-white p-4 text-left transition-colors hover:border-amber-300 hover:bg-amber-50/40"
+                className="rounded-2xl border border-border/70 bg-surface p-4 text-left shadow-[var(--shadow-card)] transition-colors hover:border-gold hover:bg-surface-warm"
               >
-                {opt.icon && <div className="mb-1 text-xl">{opt.icon}</div>}
-                <p className="text-sm font-semibold text-stone-900">{opt.label}</p>
+                {opt.technique && <TechniqueIcon technique={opt.value} className="mb-2 h-6 w-6 text-mat-resin" />}
+                <p className="text-base font-semibold text-ink">{opt.label}</p>
                 {opt.description && (
-                  <p className="mt-1 text-xs leading-relaxed text-stone-500">{opt.description}</p>
+                  <p className="mt-1 text-sm leading-[22px] text-ink-muted">{opt.description}</p>
                 )}
               </button>
             ))}
           </div>
-        </div>
+        </section>
       )}
     </AppLayout>
   );

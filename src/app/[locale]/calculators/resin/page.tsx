@@ -314,7 +314,7 @@ export default function ResinCalculatorPage() {
                         {isRec && (
                           <span style={{
                             position: "absolute", top: -9, right: 8,
-                            background: "var(--gold)", color: "white", fontSize: 13, fontWeight: 800,
+                            background: "var(--gold)", color: "var(--ink)", fontSize: 13, fontWeight: 800,
                             padding: "2px 7px", borderRadius: 99, letterSpacing: "0.05em",
                           }}>
                             {es ? "RECOMENDADO" : "RECOMMENDED"}
@@ -457,11 +457,11 @@ export default function ResinCalculatorPage() {
             <div className={calcActionsClass}>
               <Button type="submit" variant="primary" className="flex-1 lg:flex-none lg:min-w-44">
                 <Droplets className="h-4 w-4" />
-                {es ? "Calcular" : "Calculate"}
+                {tCommon("calculate")}
               </Button>
               <Button type="button" variant="outline" onClick={() => { reset(); setResults(null); setMoldVolFromShape(0); }}>
                 <RefreshCw className="h-4 w-4" />
-                {es ? "Reiniciar" : "Reset"}
+                {tCommon("reset")}
               </Button>
             </div>
           </div>
@@ -505,7 +505,7 @@ export default function ResinCalculatorPage() {
 
                 {/* Recipe card — PRIMARY output */}
                 <RecipeCard
-                  title={es ? "Lo que necesitas" : "What you need"}
+                  title={tCommon("recipeTitle")}
                   locale={locale}
                   items={buildRecipe()}
                   note={results.recommendedPours > 1
@@ -536,7 +536,7 @@ export default function ResinCalculatorPage() {
                 </div>
 
                 <StepGuide
-                  title={es ? "Cómo hacerlo, paso a paso" : "How to make it, step by step"}
+                  title={tCommon("stepsTitle")}
                   steps={getResinSteps(locale, typeProps, watch("partAPct"), watch("partBPct"), results)}
                 />
 

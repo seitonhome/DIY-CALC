@@ -386,7 +386,8 @@
       "lowMargin": "Tienes {count} productos con margen por debajo del mínimo recomendado.",
       "highWaste": "La merma en {product} está afectando tu rentabilidad.",
       "noMaterials": "Registra tus materiales para obtener costos más precisos.",
-      "noFormulas": "Guarda tus primeras fórmulas para comparar escenarios."
+      "noFormulas": "Guarda tus primeras fórmulas para comparar escenarios.",
+      "allGood": "Todo en orden. Tu margen promedio es {margin}."
     },
     "profitChart": {
       "title": "Rentabilidad por producto",
@@ -395,7 +396,6 @@
     "home": {
       "question": "¿Qué vas a hacer hoy?",
       "start": "Empezar un cálculo",
-      "continue": "Seguir con {name}",
       "tip": "Consejo del día"
     }
   },
@@ -461,7 +461,9 @@
         "concrete": "Ej.: matera de concreto",
         "plaster": "Ej.: figura de yeso",
         "multi": "Ej.: kit de regalo"
-      }
+      },
+      "recipeTitle": "Lo que necesitas",
+      "stepsTitle": "Cómo hacerlo, paso a paso"
     },
     "results": {
       "title": "Resultados del cálculo",
@@ -1232,7 +1234,10 @@
     "licenseRequired": "Esta función requiere licencia activa",
     "networkError": "Error de conexión. Verifica tu internet.",
     "saveError": "No se pudo guardar. Intenta de nuevo.",
-    "loadError": "No se pudieron cargar los datos."
+    "loadError": "No se pudieron cargar los datos.",
+    "pageTitle": "Algo salió mal",
+    "pageBody": "No es tu culpa. Tus fórmulas guardadas siguen ahí. Intenta de nuevo y, si sigue pasando, escríbenos a soporte.",
+    "retry": "Intentar de nuevo"
   },
   "common": {
     "loading": "Cargando...",
