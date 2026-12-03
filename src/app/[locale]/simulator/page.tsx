@@ -156,11 +156,11 @@ export default function SimulatorPage() {
                     <CardContent className="pt-4">
                       <ResponsiveContainer width="100%" height={160}>
                         <BarChart data={chartData} margin={{ top: 0, right: 0, left: -20, bottom: 0 }}>
-                          <CartesianGrid strokeDasharray="3 3" stroke="#f5f5f4" />
-                          <XAxis dataKey="name" tick={{ fontSize: 9 }} />
-                          <YAxis tick={{ fontSize: 9 }} />
-                          <Tooltip contentStyle={{ borderRadius: 8, fontSize: 11 }} formatter={(v) => fmt(Number(v))} />
-                          <Bar dataKey="price" fill="#d97706" radius={[4, 4, 0, 0]} />
+                          <CartesianGrid strokeDasharray="3 3" stroke="#E3D9CC" />
+                          <XAxis dataKey="name" tick={{ fontSize: 13 }} />
+                          <YAxis tick={{ fontSize: 13 }} />
+                          <Tooltip contentStyle={{ borderRadius: 8, fontSize: 13 }} formatter={(v) => fmt(Number(v))} />
+                          <Bar dataKey="price" fill="#6E5418" radius={[4, 4, 0, 0]} />
                         </BarChart>
                       </ResponsiveContainer>
                     </CardContent>

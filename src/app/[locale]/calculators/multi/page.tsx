@@ -14,10 +14,11 @@ import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@
 import { ResultPanel } from "@/components/ui/result-panel";
 import { StepGuide, type StepGuideStep } from "@/components/ui/step-guide";
 import { TipsRotator } from "@/components/ui/tips-rotator";
+import { CalcHeader, ResultsEmpty, calcActionsClass, resultsColumnClass } from "@/components/ui/calculator-shell";
 import { calculateMulti, type MultiCalculationResult } from "@/lib/calculations/multi";
 import { exportCalculationPDF } from "@/lib/pdf/export";
 import type { MultiInputs, Locale } from "@/types";
-import { Package, Plus, Trash2, Save, FileDown, RefreshCw, Flame, Droplets, Sparkles, Mountain, Layers3, Info, type LucideIcon } from "lucide-react";
+import { Package, Plus, Trash2, Save, FileDown, RefreshCw, Flame, Droplets, Sparkles, Mountain, Layers3, Info, Lightbulb, type LucideIcon } from "lucide-react";
 import { TooltipHelp } from "@/components/ui/tooltip";
 import { saveFormula } from "@/lib/formulas";
 import { getPreferredCurrency } from "@/lib/preferences";
@@ -74,7 +75,7 @@ const TYPE_ICONS: Record<string, LucideIcon> = {
 const TYPE_COLORS: Record<string, string> = {
   candles: "text-orange-500", resin: "text-sky-500", soap: "text-pink-500", concrete: "text-stone-500", plaster: "text-violet-500", multi: "text-emerald-500",
 };
-const CHART_COLORS = ["#92400e","#d97706","#65a30d","#0891b2","#7c3aed","#db2777"];
+const CHART_COLORS = ["#6E5418","#B5652B","#3F7A8C","#A8577A","#6C5F8D","#4F6352"];
 
 export default function MultiCalculatorPage() {
   const t = useTranslations("calculators.multi");
@@ -146,22 +147,16 @@ export default function MultiCalculatorPage() {
 
   return (
     <AppLayout title={t("title")}>
-      <div className="mb-6">
-        <div className="flex items-center gap-2 mb-1">
-          <Package className="h-5 w-5 text-emerald-500" />
-          <h1 className="text-xl font-bold text-stone-900">{t("title")}</h1>
-          <Badge variant="primary">{locale === "es" ? "Diferencial" : "Key feature"}</Badge>
-        </div>
-        <p className="text-sm text-stone-500">{t("subtitle")}</p>
-        <p className="text-xs text-stone-400 mt-1">{t("description")}</p>
-      </div>
+      <CalcHeader material="multi" title={t("title")} subtitle={t("subtitle")}>
+        <p className="mt-1 max-w-[60ch] text-sm text-ink-subtle">{t("description")}</p>
+      </CalcHeader>
 
       <form noValidate onSubmit={handleSubmit(onSubmit, onInvalid)}>
-        <div className="grid gap-6 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-4">
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-start lg:gap-8">
+          <div className="min-w-0 space-y-4 lg:col-span-7">
             <Card>
               <CardContent className="pt-5">
-                <Input label={tCommon("productName")} placeholder={locale === "es" ? "Ej: Set regalo vela + concreto" : "Ex: Gift set candle + concrete"} {...register("productName")} />
+                <Input label={tCommon("productName")} placeholder={tCommon("placeholders.multi")} {...register("productName")} />
               </CardContent>
             </Card>
 
@@ -174,7 +169,7 @@ export default function MultiCalculatorPage() {
                   <p className="text-xs text-emerald-800/80 leading-relaxed">{t("whatIsComponent.description")}</p>
                 </div>
               </div>
-              <p className="mt-3 text-[11px] font-semibold uppercase tracking-wide text-emerald-700/70">{t("examples.title")}</p>
+              <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-emerald-700/70">{t("examples.title")}</p>
               <div className="mt-1.5 flex flex-wrap gap-2">
                 {(t.raw("examples.items") as string[]).map((ex, i) => (
                   <span key={i} className="inline-flex rounded-full bg-white border border-emerald-200 px-3 py-1 text-xs text-emerald-800">{ex}</span>
@@ -225,7 +220,7 @@ export default function MultiCalculatorPage() {
                       </div>
                       {COMPONENT_TIPS[compType] && (
                         <p className="mt-3 text-xs text-stone-500 bg-stone-50 rounded-lg px-3 py-2 leading-relaxed">
-                          💡 {locale === "es" ? COMPONENT_TIPS[compType].hint_es : COMPONENT_TIPS[compType].hint_en}
+                          <Lightbulb className="mr-1 inline h-3.5 w-3.5 align-[-2px] text-gold-ink" aria-hidden="true" />{locale === "es" ? COMPONENT_TIPS[compType].hint_es : COMPONENT_TIPS[compType].hint_en}
                         </p>
                       )}
                     </CardContent>
@@ -254,7 +249,7 @@ export default function MultiCalculatorPage() {
                       <SelectTrigger label={tCommon("currency")}><SelectValue /></SelectTrigger>
                       <SelectContent>
                         {CURRENCIES.map((c) => (
-                          <SelectItem key={c.code} value={c.code}>{c.flag} {c.code} — {locale === "es" ? c.label_es : c.label_en}</SelectItem>
+                          <SelectItem key={c.code} value={c.code}>{c.code} — {locale === "es" ? c.label_es : c.label_en}</SelectItem>
                         ))}
                       </SelectContent>
                     </Select>
@@ -270,8 +265,8 @@ export default function MultiCalculatorPage() {
             </Card>
 
             <FormErrorSummary items={invalidItems} />
-            <div className="flex gap-3">
-              <Button type="submit" variant="primary" className="flex-1 sm:flex-none">
+            <div className={calcActionsClass}>
+              <Button type="submit" variant="primary" className="flex-1 lg:flex-none lg:min-w-44">
                 <Package className="h-4 w-4" />{tCommon("calculate")}
               </Button>
               <Button type="button" variant="outline" onClick={() => { reset(); setResults(null); }}>
@@ -280,8 +275,7 @@ export default function MultiCalculatorPage() {
             </div>
           </div>
 
-          <div ref={resultsRef} className="space-y-4 scroll-mt-20">
-            <TipsRotator locale={locale} category="multi" resultsKey={results} />
+          <div ref={resultsRef} className={resultsColumnClass}>
             {results ? (
               <>
                 {/* Before-you-start checklist, one reminder per unique material in this set */}
@@ -311,8 +305,8 @@ export default function MultiCalculatorPage() {
                         <Pie data={results.components} cx="50%" cy="50%" outerRadius={60} dataKey="adjustedCost">
                           {results.components.map((_c: any, i: number) => <Cell key={i} fill={CHART_COLORS[i % CHART_COLORS.length]} />)}
                         </Pie>
-                        <Tooltip formatter={(v) => formatCurrency(Number(v), currency, locale)} contentStyle={{ borderRadius: 8, fontSize: 11 }} />
-                        <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: 11 }} formatter={(v) => results.components[Number(v)]?.name ?? v} />
+                        <Tooltip formatter={(v) => formatCurrency(Number(v), currency, locale)} contentStyle={{ borderRadius: 8, fontSize: 13 }} />
+                        <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: 13 }} formatter={(v) => results.components[Number(v)]?.name ?? v} />
                       </PieChart>
                     </ResponsiveContainer>
 
@@ -325,7 +319,7 @@ export default function MultiCalculatorPage() {
                           </div>
                           <div className="flex items-center gap-2">
                             <span className="font-medium">{formatCurrency(comp.adjustedCost, currency, locale)}</span>
-                            <Badge variant="default" className="text-[10px]">{comp.costShare.toFixed(1)}%</Badge>
+                            <Badge variant="default" className="text-xs">{comp.costShare.toFixed(1)}%</Badge>
                           </div>
                         </div>
                       ))}
@@ -356,11 +350,9 @@ export default function MultiCalculatorPage() {
                 </div>
               </>
             ) : (
-              <div className="rounded-xl border border-dashed border-stone-200 bg-white py-14 text-center">
-                <Package className="mx-auto h-8 w-8 text-stone-200 mb-3" />
-                <p className="text-sm text-stone-400">{tCommon("noResults")}</p>
-              </div>
+              <ResultsEmpty material="multi" />
             )}
+            <TipsRotator locale={locale} category="multi" resultsKey={results} />
           </div>
         </div>
       </form>

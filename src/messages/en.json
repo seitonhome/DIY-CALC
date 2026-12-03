@@ -260,7 +260,13 @@
       "loading": "Signing in...",
       "emailPlaceholder": "you@email.com",
       "showPassword": "Show password",
-      "hidePassword": "Hide password"
+      "hidePassword": "Hide password",
+      "tagline": "Enter your mold and we'll tell you how many grams to use and how to mix them, step by step.",
+      "bullets": {
+        "materials": "Candles, soap, resin, concrete and plaster",
+        "grams": "Exact grams for your mold",
+        "price": "A selling price that covers your costs"
+      }
     },
     "register": {
       "title": "Create account",
@@ -282,7 +288,10 @@
       "termsRequired": "You need to accept the Terms of Service to create the account.",
       "dataConsent": "I authorize Seiton Home to process my personal data (name and email) to create and manage my account, as set out in the <privacy>Data Processing Policy</privacy> and Colombian Law 1581 of 2012.",
       "dataConsentRequired": "Without your authorization we can't store your data or create the account.",
-      "successHint": "You can now log in with your email and password."
+      "successHint": "You can now log in with your email and password.",
+      "codeHelp": "It's emailed to you when you buy.",
+      "codeHelpQuestion": "Don't have one yet?",
+      "buy": "Buy DIY Calc Pro"
     },
     "activate": {
       "title": "Activate license",
@@ -382,6 +391,12 @@
     "profitChart": {
       "title": "Profitability by product",
       "empty": "Create products to see your profitability chart."
+    },
+    "home": {
+      "question": "What are you making today?",
+      "start": "Start a calculation",
+      "continue": "Pick up {name}",
+      "tip": "Tip of the day"
     }
   },
   "calculators": {
@@ -405,7 +420,7 @@
       "reset": "Reset",
       "save": "Save formula",
       "export": "Export PDF",
-      "saved": "Saved ✓",
+      "saved": "Saved",
       "results": "Results",
       "noResults": "Enter data to see results",
       "productName": "Product name",
@@ -430,7 +445,23 @@
         "field": "A field",
         "hiddenField": "There's an out-of-range value in another tab of the form. Open them and check the numbers in red."
       },
-      "saveFailed": "Not saved. Tap to try again"
+      "saveFailed": "Not saved. Tap to try again",
+      "copyRecipe": "Copy recipe",
+      "copied": "Recipe copied",
+      "copyFailed": "Couldn't copy",
+      "emptyTitle": "Your recipe will show up here",
+      "emptyBody": "Fill in the steps and tap Calculate. You'll see the grams of each ingredient here, and how to make it.",
+      "costsTitle": "Costs and selling price",
+      "costsMore": "See all the numbers",
+      "steps": "Calculation steps",
+      "placeholders": {
+        "candles": "e.g. Lavender candle 200 g",
+        "resin": "e.g. Resin coasters",
+        "soap": "e.g. Oatmeal soap",
+        "concrete": "e.g. Concrete planter",
+        "plaster": "e.g. Plaster figurine",
+        "multi": "e.g. Gift set"
+      }
     },
     "results": {
       "title": "Calculation Results",
@@ -460,7 +491,8 @@
       "tooltipNetMargin": "What you actually earn per unit after ALL costs. Below 20% is risky; above 30% is healthy.",
       "tooltipBreakEvenUnits": "How many units you need to sell to recover what you spent producing them (not counting your profit yet).",
       "tooltipWholesalePrice": "Suggested price if you sell in volume to shops or resellers, with a smaller margin than the retail price.",
-      "priceLoadTooHigh": "Your margin plus fees and taxes take {pct}% of the price. That's why the suggested price comes out about {times} times the cost. Check your target margin or the fees before using this price."
+      "priceLoadTooHigh": "Your margin plus fees and taxes take {pct}% of the price. That's why the suggested price comes out about {times} times the cost. Check your target margin or the fees before using this price.",
+      "breakEvenCount": "{count} units"
     },
     "recommendations": {
       "lowMargin": "Your margin is below the recommended minimum (20%). Review your costs or adjust the price.",
@@ -691,7 +723,7 @@
       },
       "saponification": {
         "title": "Saponification (cold/hot process)",
-        "safetyWarning": "⚠️ SAFETY: Sodium hydroxide (NaOH) and potassium hydroxide (KOH, for liquid soap) are highly corrosive. Always wear gloves and goggles, work in a ventilated area. ALWAYS add lye to water (or to cold milk), NEVER the reverse. Do not breathe the fumes.",
+        "safetyWarning": "Safety: Sodium hydroxide (NaOH) and potassium hydroxide (KOH, for liquid soap) are highly corrosive. Always wear gloves and goggles, work in a ventilated area. ALWAYS add lye to water (or to cold milk), NEVER the reverse. Do not breathe the fumes.",
         "oils": "Oils and butters",
         "addOil": "Add oil",
         "olivePct": "Olive oil (%)",

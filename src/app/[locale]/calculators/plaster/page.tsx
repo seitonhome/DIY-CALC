@@ -15,6 +15,7 @@ import { RecipeCard } from "@/components/ui/recipe-card";
 import { MoldCalculator } from "@/components/ui/mold-calculator";
 import { StepGuide, type StepGuideStep } from "@/components/ui/step-guide";
 import { TipsRotator } from "@/components/ui/tips-rotator";
+import { CalcHeader, ResultsEmpty, calcActionsClass, resultsColumnClass } from "@/components/ui/calculator-shell";
 import { calculatePlaster, PLASTER_TYPES, type PlasterCalculationResult } from "@/lib/calculations/plaster";
 import { exportCalculationPDF } from "@/lib/pdf/export";
 import type { Locale } from "@/types";
@@ -165,21 +166,11 @@ export default function PlasterCalculatorPage() {
 
   return (
     <AppLayout title={es ? "Calculadora de Yeso" : "Plaster Calculator"}>
-      <div className="mb-6 flex items-center gap-2">
-        <Layers3 className="h-5 w-5 text-violet-500" />
-        <div>
-          <h1 className="text-xl font-bold" style={{ color: "#2C2C2C" }}>
-            {es ? "Calculadora de Yeso" : "Plaster Calculator"}
-          </h1>
-          <p className="text-sm" style={{ color: "#9E998F" }}>
-            {es ? "¿Cuánto yeso y agua necesitas? Elige el tipo y el molde." : "How much plaster and water? Choose the type and the mold."}
-          </p>
-        </div>
-      </div>
+      <CalcHeader material="plaster" title={es ? "Calculadora de Yeso" : "Plaster Calculator"} subtitle={es ? "¿Cuánto yeso y agua necesitas? Elige el tipo y el molde." : "How much plaster and water? Choose the type and the mold."} />
 
       <form noValidate onSubmit={handleSubmit(onSubmit, onInvalid)}>
-        <div className="grid gap-6 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-4">
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-start lg:gap-8">
+          <div className="min-w-0 space-y-4 lg:col-span-7">
 
             {/* STEP 1: Plaster type */}
             <Card>
@@ -187,33 +178,33 @@ export default function PlasterCalculatorPage() {
                 <CardTitle className="text-base">{es ? "1. Tipo de yeso" : "1. Plaster type"}</CardTitle>
               </CardHeader>
               <CardContent>
-                <Input label={es ? "Nombre del proyecto" : "Project name"} placeholder={es ? "Ej: Figura decorativa flor" : "E.g: Flower decorative figure"} {...register("productName")} style={{ marginBottom: 16 }} />
+                <Input label={es ? "Nombre del proyecto" : "Project name"} placeholder={tCommon("placeholders.plaster")} {...register("productName")} style={{ marginBottom: 16 }} />
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(210px, 1fr))", gap: 10 }}>
                   {TYPES.map(([key, tp]) => {
                     const active = plasterType === key;
                     return (
                       <label key={key} style={{
-                        border: `2px solid ${active ? "#C9A347" : "#EDE8E1"}`,
+                        border: `2px solid ${active ? "var(--gold)" : "var(--border)"}`,
                         borderRadius: 12, padding: "12px 14px", cursor: "pointer",
-                        background: active ? "#F5F0EA" : "white", transition: "all 0.15s",
+                        background: active ? "var(--bg)" : "white", transition: "all 0.15s",
                       }}>
                         <input type="radio" value={key} {...register("plasterType")} style={{ display: "none" }} />
-                        <p style={{ fontSize: 13, fontWeight: 700, color: active ? "#A8862A" : "#2C2C2C", margin: "0 0 4px" }}>
+                        <p style={{ fontSize: 13, fontWeight: 700, color: active ? "var(--gold-ink)" : "var(--ink)", margin: "0 0 4px" }}>
                           {es ? tp.label_es : tp.label_en}
                         </p>
-                        <p style={{ fontSize: 11, color: "#9E998F", margin: "0 0 6px", lineHeight: 1.4 }}>
+                        <p style={{ fontSize: 13, color: "var(--ink-subtle)", margin: "0 0 6px", lineHeight: 1.4 }}>
                           {es ? tp.use_es : tp.use_en}
                         </p>
                         <div style={{ display: "flex", gap: 8 }}>
-                          <span style={{ fontSize: 10, color: "#A8862A", fontWeight: 600 }}>w:p {tp.wpr}</span>
-                          <span style={{ fontSize: 10, color: "#9E998F" }}>• {tp.cureTimeMin} min</span>
+                          <span style={{ fontSize: 13, color: "var(--gold-ink)", fontWeight: 600 }}>w:p {tp.wpr}</span>
+                          <span style={{ fontSize: 13, color: "var(--ink-subtle)" }}>• {tp.cureTimeMin} min</span>
                         </div>
                       </label>
                     );
                   })}
                 </div>
-                <div style={{ marginTop: 14, background: "#F5F0EA", borderRadius: 10, padding: "10px 14px" }}>
-                  <p style={{ fontSize: 12, color: "#6B6460", margin: 0 }}>
+                <div style={{ marginTop: 14, background: "var(--bg)", borderRadius: 10, padding: "10px 14px" }}>
+                  <p style={{ fontSize: 13, color: "var(--ink-muted)", margin: 0 }}>
                     {es
                       ? `Relación agua:yeso para ${typeProps.label_es}: ${typeProps.wpr} partes de agua por 1 parte de yeso (en peso). Tiempo de fraguado: ~${typeProps.cureTimeMin} min.`
                       : `Water:plaster ratio for ${typeProps.label_en}: ${typeProps.wpr} parts water per 1 part plaster (by weight). Setting time: ~${typeProps.cureTimeMin} min.`}
@@ -228,7 +219,7 @@ export default function PlasterCalculatorPage() {
                 <CardTitle className="text-base">{es ? "2. Dimensiones del molde" : "2. Mold dimensions"}</CardTitle>
               </CardHeader>
               <CardContent>
-                <p style={{ fontSize: 13, color: "#6B6460", marginBottom: 14 }}>
+                <p style={{ fontSize: 13, color: "var(--ink-muted)", marginBottom: 14 }}>
                   {es
                     ? "Mide o calcula el volumen de tu molde. Se añade 15% extra porque el yeso fragua rápido y siempre se necesita un poco más."
                     : "Measure or calculate your mold volume. 15% extra is added because plaster sets fast and you always need a bit more."}
@@ -249,7 +240,7 @@ export default function PlasterCalculatorPage() {
                       <SelectTrigger label={es ? "Moneda" : "Currency"}><SelectValue /></SelectTrigger>
                       <SelectContent>
                         {CURRENCIES.map((c) => (
-                          <SelectItem key={c.code} value={c.code}>{c.flag} {c.code} — {es ? c.label_es : c.label_en}</SelectItem>
+                          <SelectItem key={c.code} value={c.code}>{c.code} — {es ? c.label_es : c.label_en}</SelectItem>
                         ))}
                       </SelectContent>
                     </Select>
@@ -267,8 +258,8 @@ export default function PlasterCalculatorPage() {
             </Card>
 
             <FormErrorSummary items={invalidItems} />
-            <div className="flex gap-3">
-              <Button type="submit" variant="primary" className="flex-1 sm:flex-none">
+            <div className={calcActionsClass}>
+              <Button type="submit" variant="primary" className="flex-1 lg:flex-none lg:min-w-44">
                 <Layers3 className="h-4 w-4" />
                 {es ? "Calcular" : "Calculate"}
               </Button>
@@ -280,18 +271,17 @@ export default function PlasterCalculatorPage() {
           </div>
 
           {/* RIGHT: Results */}
-          <div ref={resultsRef} className="space-y-4 scroll-mt-20">
-            <TipsRotator locale={locale} category="plaster" resultsKey={results} />
+          <div ref={resultsRef} className={resultsColumnClass}>
             {results ? (
               <>
                 {results.warnings?.includes("offWaterRatio") && (
-                  <div style={{ background: "#FFFBEB", border: "1px solid #FDE68A", borderRadius: 12, padding: "12px 16px", display: "flex", gap: 10 }}>
-                    <AlertTriangle size={16} style={{ color: "#B45309", flexShrink: 0, marginTop: 1 }} />
+                  <div style={{ background: "var(--warning-tint)", border: "1px solid var(--color-amber-200)", borderRadius: 12, padding: "12px 16px", display: "flex", gap: 10 }}>
+                    <AlertTriangle size={16} style={{ color: "var(--warning-ink)", flexShrink: 0, marginTop: 1 }} />
                     <div>
-                      <p style={{ fontSize: 13, fontWeight: 700, color: "#92400E", margin: "0 0 2px" }}>
+                      <p style={{ fontSize: 13, fontWeight: 700, color: "var(--warning-ink)", margin: "0 0 2px" }}>
                         {es ? "Relación agua:yeso fuera de rango" : "Water:plaster ratio off"}
                       </p>
-                      <p style={{ fontSize: 12, color: "#92400E", margin: 0 }}>
+                      <p style={{ fontSize: 13, color: "var(--warning-ink)", margin: 0 }}>
                         {es
                           ? `Lo recomendado para ${typeProps.label_es} es ${typeProps.wpr} partes de agua por 1 de yeso. Mucha agua debilita la pieza; muy poca fragua demasiado rápido para trabajarla.`
                           : `The recommended ratio for ${typeProps.label_en} is ${typeProps.wpr} parts water per 1 part plaster. Too much water weakens the piece; too little sets before you can work it.`}
@@ -301,9 +291,9 @@ export default function PlasterCalculatorPage() {
                 )}
 
                 {results.warnings?.includes("noVolume") && (
-                  <div style={{ background: "#FFFBEB", border: "1px solid #FDE68A", borderRadius: 12, padding: "12px 16px", display: "flex", gap: 10 }}>
-                    <AlertTriangle size={16} style={{ color: "#B45309", flexShrink: 0, marginTop: 1 }} />
-                    <p style={{ fontSize: 12, color: "#92400E", margin: 0 }}>
+                  <div style={{ background: "var(--warning-tint)", border: "1px solid var(--color-amber-200)", borderRadius: 12, padding: "12px 16px", display: "flex", gap: 10 }}>
+                    <AlertTriangle size={16} style={{ color: "var(--warning-ink)", flexShrink: 0, marginTop: 1 }} />
+                    <p style={{ fontSize: 13, color: "var(--warning-ink)", margin: 0 }}>
                       {es ? "No ingresaste el volumen del molde, la cantidad de yeso ni el peso final — los resultados de abajo están en cero. Usa la calculadora de volumen o ingresa un valor manual." : "You didn't enter the mold volume, plaster amount, or final weight — the results below are zero. Use the volume calculator or enter a value manually."}
                     </p>
                   </div>
@@ -335,16 +325,9 @@ export default function PlasterCalculatorPage() {
                 </div>
               </>
             ) : (
-              <div style={{ borderRadius: 16, border: "2px dashed #EDE8E1", background: "white", padding: "48px 24px", textAlign: "center" }}>
-                <Layers3 style={{ margin: "0 auto 12px", display: "block", color: "#EDE8E1" }} size={32} />
-                <p style={{ fontSize: 14, fontWeight: 600, color: "#C4BDB5", margin: "0 0 4px" }}>
-                  {es ? "Selecciona el tipo y el molde" : "Select type and mold"}
-                </p>
-                <p style={{ fontSize: 12, color: "#C4BDB5", margin: 0 }}>
-                  {es ? "La receta de materiales aparecerá aquí" : "Materials recipe will appear here"}
-                </p>
-              </div>
+              <ResultsEmpty material="plaster" />
             )}
+            <TipsRotator locale={locale} category="plaster" resultsKey={results} />
           </div>
         </div>
       </form>

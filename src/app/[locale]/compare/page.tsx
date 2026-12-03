@@ -95,7 +95,7 @@ export default function ComparePage() {
   const bestNetMargin = hasResults ? Math.max(...results.map(r => r.netMargin)) : 0;
   const bestProfit = hasResults ? Math.max(...results.map(r => r.profitPerUnit)) : 0;
 
-  const COLORS = ["#d97706","#0891b2","#65a30d","#7c3aed","#db2777"];
+  const COLORS = ["#6E5418","#3F7A8C","#4F6352","#6C5F8D","#A8577A"];
 
   const chartData = hasResults ? [
     { metric: locale === "es" ? "Costo" : "Cost", ...Object.fromEntries(results.map(r => [r.name, r.costPerUnit])) },
@@ -207,7 +207,7 @@ export default function ComparePage() {
                           return (
                             <td key={i} className={`py-2.5 text-right font-medium ${isBest ? "text-emerald-600" : "text-stone-900"}`}>
                               {fmt(val)}
-                              {isBest && <span className="ml-1 text-emerald-500">★</span>}
+                              {isBest && <Trophy className="ml-1 inline h-3.5 w-3.5 text-sage" aria-hidden="true" />}
                             </td>
                           );
                         })}
@@ -225,11 +225,11 @@ export default function ComparePage() {
             <CardContent>
               <ResponsiveContainer width="100%" height={220}>
                 <BarChart data={chartData} margin={{ top: 0, right: 0, left: -20, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#f5f5f4" />
-                  <XAxis dataKey="metric" tick={{ fontSize: 10 }} />
-                  <YAxis tick={{ fontSize: 10 }} />
-                  <Tooltip contentStyle={{ borderRadius: 8, fontSize: 11 }} formatter={(v) => formatCurrency(Number(v), "USD", locale)} />
-                  <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: 11 }} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E3D9CC" />
+                  <XAxis dataKey="metric" tick={{ fontSize: 13 }} />
+                  <YAxis tick={{ fontSize: 13 }} />
+                  <Tooltip contentStyle={{ borderRadius: 8, fontSize: 13 }} formatter={(v) => formatCurrency(Number(v), "USD", locale)} />
+                  <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: 13 }} />
                   {results.map((r, i) => (
                     <Bar key={r.name} dataKey={r.name} fill={COLORS[i % COLORS.length]} radius={[4, 4, 0, 0]} />
                   ))}

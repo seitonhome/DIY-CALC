@@ -1,5 +1,8 @@
 "use client";
-import { CheckSquare } from "lucide-react";
+import { useState } from "react";
+import { useTranslations } from "next-intl";
+import { Check, ClipboardList, Copy } from "lucide-react";
+import { cn } from "@/lib/utils/cn";
 
 export interface RecipeItem {
   label: string;
@@ -16,75 +19,67 @@ interface RecipeCardProps {
   locale?: string;
 }
 
-export function RecipeCard({ title, items, note, locale }: RecipeCardProps) {
+/**
+ * "What you need": the reason people open the app. The grams are the biggest
+ * numbers on the screen (24 px, gold-ink, tabular) so they read at arm's length.
+ */
+export function RecipeCard({ title, items, note }: RecipeCardProps) {
+  const t = useTranslations("calculators.common");
+  const [copyState, setCopyState] = useState<"idle" | "ok" | "fail">("idle");
+
+  async function copy() {
+    const lines = items.filter((i) => !i.separator).map((i) => `${i.label}: ${i.amount}${i.sub ? ` (${i.sub})` : ""}`);
+    try {
+      await navigator.clipboard.writeText([title, ...lines, note ?? ""].filter(Boolean).join("\n"));
+      setCopyState("ok");
+    } catch {
+      setCopyState("fail");
+    }
+    setTimeout(() => setCopyState("idle"), 2500);
+  }
+
   return (
-    <div style={{
-      background: "white",
-      border: "1.5px solid #C9A347",
-      borderRadius: 16,
-      overflow: "hidden",
-    }}>
-      {/* Header */}
-      <div style={{
-        background: "#C9A347",
-        padding: "10px 16px",
-        display: "flex",
-        alignItems: "center",
-        gap: 8,
-      }}>
-        <CheckSquare size={16} style={{ color: "white", flexShrink: 0 }} />
-        <p style={{ fontSize: 13, fontWeight: 700, color: "white", margin: 0 }}>{title}</p>
+    <section aria-label={title} className="animate-rise overflow-hidden rounded-2xl border border-gold/50 bg-surface-warm shadow-[var(--shadow-card)]">
+      <div className="flex items-center justify-between gap-3 bg-gold-tint px-4 py-3 sm:px-5">
+        <h2 className="flex items-center gap-2 text-xl font-semibold leading-7 text-ink">
+          <ClipboardList className="h-5 w-5 flex-shrink-0 text-gold-ink" aria-hidden="true" />
+          {title}
+        </h2>
+        <button
+          type="button"
+          onClick={copy}
+          className="-mr-2 inline-flex min-h-11 items-center gap-1.5 rounded-xl px-3 text-sm font-medium text-gold-ink hover:bg-white/60"
+        >
+          {copyState === "ok" ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
+          <span aria-live="polite">{copyState === "ok" ? t("copied") : copyState === "fail" ? t("copyFailed") : t("copyRecipe")}</span>
+        </button>
       </div>
 
-      {/* Items */}
-      <div style={{ padding: "12px 16px", display: "flex", flexDirection: "column", gap: 0 }}>
+      <ul className="px-4 py-2 sm:px-5">
         {items.map((item, i) => {
-          if (item.separator) {
-            return <div key={i} style={{ height: 1, background: "#EDE8E1", margin: "8px 0" }} />;
-          }
+          if (item.separator) return <li key={i} aria-hidden="true" className="my-1 h-px bg-border" />;
           return (
-            <div key={i} style={{
-              display: "flex",
-              alignItems: "baseline",
-              justifyContent: "space-between",
-              padding: "5px 0",
-              borderBottom: i < items.length - 1 && !items[i + 1]?.separator ? "1px dotted #EDE8E1" : "none",
-            }}>
-              <div>
-                <span style={{
-                  fontSize: 13,
-                  color: item.highlight ? "#2C2C2C" : "#5a534e",
-                  fontWeight: item.highlight ? 700 : 400,
-                }}>
-                  {item.label}
-                </span>
-                {item.sub && (
-                  <span style={{ fontSize: 11, color: "#A8862A", marginLeft: 6 }}>{item.sub}</span>
+            <li key={i} className="flex min-h-12 items-baseline justify-between gap-4 py-2.5">
+              <span className={cn("text-base leading-6", item.highlight ? "font-semibold text-ink" : "text-ink-muted")}>
+                {item.label}
+                {item.sub && <span className="ml-2 text-sm font-medium tabular-nums text-ink-subtle">{item.sub}</span>}
+              </span>
+              <span
+                className={cn(
+                  "flex-shrink-0 text-right tabular-nums",
+                  item.highlight ? "text-2xl font-bold leading-7 text-gold-ink" : "text-lg font-semibold text-ink"
                 )}
-              </div>
-              <span style={{
-                fontSize: 13,
-                fontWeight: item.highlight ? 800 : 600,
-                color: item.highlight ? "#A8862A" : "#2C2C2C",
-                marginLeft: 12,
-                flexShrink: 0,
-              }}>
+              >
                 {item.amount}
               </span>
-            </div>
+            </li>
           );
         })}
-      </div>
+      </ul>
 
       {note && (
-        <div style={{
-          background: "#F5F0EA",
-          padding: "8px 16px",
-          borderTop: "1px solid #EDE8E1",
-        }}>
-          <p style={{ fontSize: 11, color: "#9E998F", margin: 0 }}>{note}</p>
-        </div>
+        <p className="border-t border-border bg-surface px-4 py-3 text-sm leading-5 text-ink-muted sm:px-5">{note}</p>
       )}
-    </div>
+    </section>
   );
 }

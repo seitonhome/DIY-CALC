@@ -110,7 +110,7 @@ export default function ActivatePage() {
 
         <p className="mt-6 text-center text-sm text-stone-500">
           {t("noCode")}{" "}
-          <a href={BUY_URL} target="_blank" rel="noopener" className="font-medium text-[#8A6A1A] underline underline-offset-2">
+          <a href={BUY_URL} target="_blank" rel="noopener" className="font-medium text-gold-ink underline underline-offset-2">
             {t("buy")}
           </a>
         </p>

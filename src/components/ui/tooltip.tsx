@@ -31,8 +31,8 @@ export function TooltipHelp({ text, className }: { text: string; className?: str
     <TooltipProvider>
       <Tooltip>
         <TooltipTrigger asChild>
-          <button type="button" className={cn("inline-flex text-stone-400 hover:text-amber-600 transition-colors", className)}>
-            <HelpCircle className="h-3.5 w-3.5" />
+          <button type="button" aria-label={text} className={cn("-m-1.5 inline-flex p-1.5 text-ink-subtle hover:text-gold-ink transition-colors", className)}>
+            <HelpCircle className="h-4 w-4" aria-hidden="true" />
           </button>
         </TooltipTrigger>
         <TooltipContent>

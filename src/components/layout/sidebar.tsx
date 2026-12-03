@@ -6,33 +6,25 @@ import { usePathname } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { cn } from "@/lib/utils/cn";
 import {
-  LayoutDashboard, Flame, Droplets, Sparkles, Mountain, Layers3,
-  Package, Cylinder, BookMarked, BarChart3, GitCompare, GraduationCap,
-  LifeBuoy, Settings, Shield, ChevronLeft, Menu
+  LayoutDashboard, Package, Cylinder, BookMarked, BarChart3, GitCompare, GraduationCap,
+  LifeBuoy, Settings, Shield, X, type LucideIcon,
 } from "lucide-react";
 import { useAppStore } from "@/store";
 import { createClient } from "@/lib/supabase/client";
 import { LanguageSwitcher } from "./language-switcher";
-import { TipsRotator } from "@/components/ui/tips-rotator";
+import { MATERIALS } from "@/components/ui/materials";
 
-const NAV_SECTIONS = [
+type NavItem = { href: string; icon: LucideIcon; labelKey: string; color?: string };
+
+const NAV_SECTIONS: { key: string; labelKey?: string; items: NavItem[] }[] = [
   {
     key: "main",
-    items: [
-      { href: "/dashboard", icon: LayoutDashboard, labelKey: "dashboard" },
-    ],
+    items: [{ href: "/dashboard", icon: LayoutDashboard, labelKey: "dashboard" }],
   },
   {
     key: "calculators",
     labelKey: "calculators",
-    items: [
-      { href: "/calculators/candles", icon: Flame, labelKey: "candles" },
-      { href: "/calculators/resin", icon: Droplets, labelKey: "resin" },
-      { href: "/calculators/soap", icon: Sparkles, labelKey: "soap" },
-      { href: "/calculators/concrete", icon: Mountain, labelKey: "concrete" },
-      { href: "/calculators/plaster", icon: Layers3, labelKey: "plaster" },
-      { href: "/calculators/multi", icon: Package, labelKey: "multi" },
-    ],
+    items: MATERIALS.map((m) => ({ href: `/calculators/${m.key}`, icon: m.icon, labelKey: m.key, color: m.color })),
   },
   {
     key: "library",
@@ -54,14 +46,16 @@ const NAV_SECTIONS = [
   },
   {
     key: "bottom",
-    items: [
-      { href: "/settings", icon: Settings, labelKey: "settings" },
-    ],
+    items: [{ href: "/settings", icon: Settings, labelKey: "settings" }],
   },
 ];
 
-const ADMIN_ITEM = { href: "/admin", icon: Shield, labelKey: "admin" };
+const ADMIN_ITEM: NavItem = { href: "/admin", icon: Shield, labelKey: "admin" };
 
+/**
+ * Phones and tablets: off-canvas drawer opened from the header.
+ * Desktop (lg+): always expanded at 240 px with text labels.
+ */
 export function Sidebar() {
   const locale = useLocale();
   const pathname = usePathname();
@@ -102,13 +96,11 @@ export function Sidebar() {
   }
 
   const isActive = (href: string) => pathname.includes(href);
-  // On phones the menu is a drawer: close it after navigating or with Escape.
-  const closeOnMobile = () => {
-    if (window.matchMedia("(max-width: 1023px)").matches) setSidebarOpen(false);
-  };
+  // Close the drawer after navigating or with Escape (no-op on desktop, where it is always shown).
+  const close = () => setSidebarOpen(false);
   useEffect(() => {
     if (!sidebarOpen) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") closeOnMobile(); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -116,107 +108,82 @@ export function Sidebar() {
 
   return (
     <>
-      {/* Mobile overlay */}
       {sidebarOpen && (
-        <div
-          className="fixed inset-0 z-30 bg-black/20 backdrop-blur-sm lg:hidden"
-          aria-hidden="true"
-          onClick={() => setSidebarOpen(false)}
-        />
+        <div className="fixed inset-0 z-30 bg-ink/30 lg:hidden" aria-hidden="true" onClick={close} />
       )}
 
       <aside
         className={cn(
-          "fixed left-0 top-0 z-40 flex h-full flex-col bg-white border-r transition-all duration-200",
-          // Phones: off-canvas drawer, so a collapsed rail never covers the content.
-          // Desktop: in the flow, 64 px rail or 240 px open.
-          sidebarOpen ? "w-60 translate-x-0" : "w-60 -translate-x-full lg:w-16",
-          "lg:sticky lg:translate-x-0"
+          "fixed left-0 top-0 z-40 flex h-dvh w-[264px] flex-col border-r border-border bg-surface max-lg:transition-transform max-lg:duration-200 max-lg:ease-[var(--ease)]",
+          sidebarOpen ? "translate-x-0 shadow-[var(--shadow-pop)]" : "-translate-x-full invisible lg:visible",
+          "lg:sticky lg:w-60 lg:flex-shrink-0 lg:translate-x-0 lg:shadow-none"
         )}
-        style={{ borderColor: "#EDE8E1" }}
       >
-        {/* Logo area */}
-        <div
-          className={cn("flex items-center p-4", sidebarOpen ? "justify-between" : "justify-center")}
-          style={{ borderBottom: "1px solid #EDE8E1" }}
-        >
-          {sidebarOpen && (
-            <div className="flex items-center gap-2.5">
-              <Image src="/DIY.png" alt="DIY Calc Pro" width={34} height={34} style={{ borderRadius: 10 }} />
-              <div>
-                <p className="text-sm font-bold leading-none" style={{ color: "#2C2C2C", fontFamily: "Georgia, serif" }}>DIY Calc Pro</p>
-                <p className="text-[10px] leading-none mt-0.5" style={{ color: "#C9A347" }}>by Seiton Home</p>
-              </div>
-            </div>
-          )}
-          {!sidebarOpen && (
-            <Image src="/DIY.png" alt="DIY Calc Pro" width={28} height={28} style={{ borderRadius: 8 }} />
-          )}
+        <div className="flex h-16 items-center justify-between gap-2 border-b border-border px-4">
+          <Link href={`/${locale}/dashboard`} onClick={close} className="flex items-center gap-2.5 rounded-lg">
+            <Image src="/DIY.png" alt="" width={36} height={36} className="rounded-[10px]" />
+            <span>
+              <span className="block font-display text-[17px] font-semibold leading-5 text-ink">DIY Calc Pro</span>
+              <span className="block text-xs leading-4 text-ink-subtle">by Seiton Home</span>
+            </span>
+          </Link>
           <button
             type="button"
-            onClick={() => setSidebarOpen(!sidebarOpen)}
-            aria-label={sidebarOpen ? t("closeMenu") : t("openMenu")}
-            aria-expanded={sidebarOpen}
-            className="rounded-lg p-2.5 -m-1 transition-colors"
-            style={{ color: "#6B6460" }}
+            onClick={close}
+            aria-label={t("closeMenu")}
+            className="-mr-2 flex h-11 w-11 items-center justify-center rounded-xl text-ink-muted hover:bg-stone-100 lg:hidden"
           >
-            {sidebarOpen ? <ChevronLeft className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
 
-        {/* Navigation */}
-        <nav aria-label={t("mainMenu")} className="flex-1 overflow-y-auto py-4 px-2">
+        <nav aria-label={t("mainMenu")} className="flex-1 overflow-y-auto px-3 py-4">
           {NAV_SECTIONS.map((section) => (
             <div key={section.key} className="mb-4">
-              {section.labelKey && sidebarOpen && (
-                <p className="mb-1 px-2 text-[10px] font-semibold uppercase tracking-widest" style={{ color: "#C4BDB5" }}>
+              {section.labelKey && (
+                <p className="mb-1 px-3 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                   {t(section.labelKey as any)}
                 </p>
               )}
-              {(section.key === "bottom" && isAdmin ? [...section.items, ADMIN_ITEM] : section.items).map((item) => {
-                const active = isActive(item.href);
-                return (
-                  <Link
-                    key={item.href}
-                    href={`/${locale}${item.href}`}
-                    onClick={closeOnMobile}
-                    aria-current={active ? "page" : undefined}
-                    aria-label={!sidebarOpen ? getLabel(item.href) : undefined}
-                    className={cn(
-                      "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all",
-                      !sidebarOpen && "justify-center px-2"
-                    )}
-                    style={active
-                      ? { background: "#F5F0EA", color: "#A8862A" }
-                      : { color: "#6B6460" }
-                    }
-                    title={!sidebarOpen ? getLabel(item.href) : undefined}
-                  >
-                    <item.icon
-                      className="h-4 w-4 flex-shrink-0"
-                      style={{ color: active ? "#C9A347" : undefined }}
-                    />
-                    {sidebarOpen && <span className="truncate">{getLabel(item.href)}</span>}
-                  </Link>
-                );
-              })}
+              <ul>
+                {(section.key === "bottom" && isAdmin ? [...section.items, ADMIN_ITEM] : section.items).map((item) => {
+                  const active = isActive(item.href);
+                  return (
+                    <li key={item.href}>
+                      <Link
+                        href={`/${locale}${item.href}`}
+                        onClick={close}
+                        aria-current={active ? "page" : undefined}
+                        className={cn(
+                          "relative flex min-h-11 items-center gap-3 rounded-xl px-3 text-[15px] font-medium transition-colors",
+                          active ? "bg-gold-tint text-ink" : "text-ink-muted hover:bg-stone-50 hover:text-ink"
+                        )}
+                      >
+                        {active && (
+                          <span
+                            aria-hidden="true"
+                            className="absolute inset-y-2 left-0 w-[3px] rounded-full"
+                            style={{ background: item.color ?? "var(--gold)" }}
+                          />
+                        )}
+                        <item.icon
+                          className="h-[18px] w-[18px] flex-shrink-0"
+                          style={{ color: item.color ?? (active ? "var(--gold-ink)" : undefined) }}
+                          aria-hidden="true"
+                        />
+                        <span className="truncate">{getLabel(item.href)}</span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
           ))}
         </nav>
 
-        {/* Tips rotator — only when expanded */}
-        {sidebarOpen && (
-          <div className="px-3 pb-2 pt-1">
-            <TipsRotator locale={locale} intervalMs={9000} compact />
-          </div>
-        )}
-
-        {/* Bottom: language switcher */}
-        {sidebarOpen && (
-          <div className="p-3" style={{ borderTop: "1px solid #EDE8E1" }}>
-            <LanguageSwitcher />
-          </div>
-        )}
+        <div className="border-t border-border p-3">
+          <LanguageSwitcher />
+        </div>
       </aside>
     </>
   );

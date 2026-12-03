@@ -135,8 +135,8 @@ export default function RegisterPage() {
             />
 
             {([
-              ["agreeToTerms", t.rich("termsConsent", { terms: (c) => <Link href={`/${locale}/terms`} target="_blank" className="font-medium text-[#8A6A1A] underline underline-offset-2">{c}</Link> })],
-              ["dataConsent", t.rich("dataConsent", { privacy: (c) => <Link href={`/${locale}/privacy`} target="_blank" className="font-medium text-[#8A6A1A] underline underline-offset-2">{c}</Link> })],
+              ["agreeToTerms", t.rich("termsConsent", { terms: (c) => <Link href={`/${locale}/terms`} target="_blank" className="font-medium text-gold-ink underline underline-offset-2">{c}</Link> })],
+              ["dataConsent", t.rich("dataConsent", { privacy: (c) => <Link href={`/${locale}/privacy`} target="_blank" className="font-medium text-gold-ink underline underline-offset-2">{c}</Link> })],
             ] as const).map(([name, text]) => (
               <div key={name}>
                 <div className="flex items-start gap-2.5">

@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils/cn";
 import { costLabel, formatCurrency, formatPct } from "@/lib/utils/format";
 import type { CalculationResults, Locale } from "@/types";
-import { TrendingUp, TrendingDown, AlertTriangle, CheckCircle, Shield, Info } from "lucide-react";
+import { TrendingUp, TrendingDown, AlertTriangle, CheckCircle, Info, ChevronDown, Wallet } from "lucide-react";
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer, Legend } from "recharts";
 import { TooltipHelp } from "@/components/ui/tooltip";
 import { PRICE_LOAD_WARNING } from "@/lib/calculations/core";
@@ -20,14 +20,15 @@ interface ResultPanelProps {
 export function ResultPanel({ results, locale, currency = "USD", className, hideCostDistribution }: ResultPanelProps) {
   const t = useTranslations("calculators.results");
   const tRec = useTranslations("calculators.recommendations");
+  const tCommon = useTranslations("calculators.common");
 
   const isHealthy = results.netMargin >= 20;
   const isDanger = results.netMargin < 0;
 
   const riskColors = {
-    low: "text-emerald-600 bg-emerald-50 border-emerald-100",
-    medium: "text-amber-600 bg-amber-50 border-amber-100",
-    high: "text-red-600 bg-red-50 border-red-100",
+    low: "text-sage bg-sage-tint border-emerald-200",
+    medium: "text-warning-ink bg-warning-tint border-amber-200",
+    high: "text-danger bg-danger-tint border-red-200",
   };
 
   const riskIcons = {
@@ -48,107 +49,110 @@ export function ResultPanel({ results, locale, currency = "USD", className, hide
   );
 
   return (
-    <div className={cn("space-y-4", className)}>
+    <section aria-label={tCommon("costsTitle")} className={cn("animate-rise space-y-4 rounded-2xl border border-border/70 bg-surface p-4 shadow-[var(--shadow-card)] sm:p-5", className)}>
+      <h2 className="flex items-center gap-2 text-xl font-semibold leading-7 text-ink">
+        <Wallet className="h-5 w-5 text-gold-ink" aria-hidden="true" />
+        {tCommon("costsTitle")}
+      </h2>
+
       {/* Missing-costs hint */}
       {costsIncomplete && (
-        <div className="flex items-start gap-2 rounded-lg bg-sky-50 border border-sky-100 px-4 py-3 text-sm text-sky-800">
-          <Info className="h-4 w-4 flex-shrink-0 mt-0.5" />
+        <div className="flex items-start gap-2 rounded-xl border border-border bg-surface-warm px-4 py-3 text-sm text-ink-muted">
+          <Info className="h-4 w-4 flex-shrink-0 mt-0.5 text-gold-ink" aria-hidden="true" />
           <span>{t("costsIncomplete")}</span>
         </div>
       )}
 
       {/* Margin + fees too high: the suggested price explodes (core.ts divides by 1 - load) */}
       {(results.priceLoadPct ?? 0) >= PRICE_LOAD_WARNING && (
-        <div role="alert" className="flex items-start gap-2 rounded-lg bg-amber-50 border border-amber-200 px-4 py-3 text-sm text-amber-900">
+        <div role="alert" className="flex items-start gap-2 rounded-xl border border-amber-200 bg-warning-tint px-4 py-3 text-sm text-warning-ink">
           <AlertTriangle className="h-4 w-4 flex-shrink-0 mt-0.5" aria-hidden="true" />
           <span>{t("priceLoadTooHigh", { pct: Math.round((results.priceLoadPct ?? 0) * 100), times: Math.round(1 / Math.max(1 - (results.priceLoadPct ?? 0), 0.01)) })}</span>
         </div>
       )}
 
-      {/* Main metrics */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        <MetricBox
-          label={t("costPerUnit")}
-          value={fmt(results.costPerUnit)}
-          accent="default"
-        />
-        <MetricBox
-          label={t("suggestedPrice")}
-          value={fmt(results.suggestedPrice)}
-          accent="gold"
-        />
-        <MetricBox
-          label={labelWithTip(t("wholesalePrice"), t("tooltipWholesalePrice"))}
-          value={fmt(results.wholesalePrice)}
-          accent="default"
-        />
-        <MetricBox
-          label={labelWithTip(t("grossMargin"), t("tooltipGrossMargin"))}
-          value={fmtPct(results.grossMargin)}
-          accent={results.grossMargin >= 30 ? "success" : "warning"}
-        />
+      {/* The three numbers people act on */}
+      <div className="grid grid-cols-2 gap-3">
+        <MetricBox label={t("suggestedPrice")} value={fmt(results.suggestedPrice)} accent="gold" wide />
+        <MetricBox label={t("costPerUnit")} value={fmt(results.costPerUnit)} />
         <MetricBox
           label={labelWithTip(t("netMargin"), t("tooltipNetMargin"))}
           value={fmtPct(results.netMargin)}
           accent={isHealthy ? "success" : isDanger ? "danger" : "warning"}
-          icon={isHealthy ? <TrendingUp className="h-4 w-4" /> : <TrendingDown className="h-4 w-4" />}
-        />
-        <MetricBox
-          label={t("profitPerUnit")}
-          value={fmt(results.profitPerUnit)}
-          accent={results.profitPerUnit >= 0 ? "success" : "danger"}
+          icon={isHealthy ? <TrendingUp className="h-4 w-4" aria-hidden="true" /> : <TrendingDown className="h-4 w-4" aria-hidden="true" />}
         />
       </div>
 
-      {/* Secondary metrics */}
-      <div className="grid grid-cols-2 gap-3">
-        <MetricBox label={t("totalProductionCost")} value={fmt(results.totalProductionCost)} />
-        <MetricBox label={t("profitPerBatch")} value={fmt(results.profitPerBatch)} />
-        <MetricBox label={labelWithTip(t("breakEvenUnits"), t("tooltipBreakEvenUnits"))} value={`${results.breakEvenUnits} uds.`} />
-        <MetricBox label={t("productionTime")} value={`${results.productionTimeMinutes} min`} />
-      </div>
+      <details className="group rounded-xl border border-border">
+        <summary className="flex min-h-12 items-center justify-between gap-2 px-4 text-sm font-semibold text-ink">
+          {tCommon("costsMore")}
+          <ChevronDown className="h-4 w-4 text-ink-muted transition-transform group-open:rotate-180" aria-hidden="true" />
+        </summary>
+        <div className="space-y-3 border-t border-border p-3">
+          <div className="grid grid-cols-2 gap-3">
+            <MetricBox
+              label={labelWithTip(t("wholesalePrice"), t("tooltipWholesalePrice"))}
+              value={fmt(results.wholesalePrice)}
+            />
+            <MetricBox
+              label={labelWithTip(t("grossMargin"), t("tooltipGrossMargin"))}
+              value={fmtPct(results.grossMargin)}
+              accent={results.grossMargin >= 30 ? "success" : "warning"}
+            />
+            <MetricBox
+              label={t("profitPerUnit")}
+              value={fmt(results.profitPerUnit)}
+              accent={results.profitPerUnit >= 0 ? "success" : "danger"}
+            />
+            <MetricBox label={t("totalProductionCost")} value={fmt(results.totalProductionCost)} />
+            <MetricBox label={t("profitPerBatch")} value={fmt(results.profitPerBatch)} />
+            <MetricBox label={labelWithTip(t("breakEvenUnits"), t("tooltipBreakEvenUnits"))} value={t("breakEvenCount", { count: results.breakEvenUnits })} />
+            <MetricBox label={t("productionTime")} value={`${results.productionTimeMinutes} min`} />
+          </div>
 
-      {/* Risk level */}
-      <div className={cn("flex items-center gap-2 rounded-lg border px-4 py-3 text-sm font-medium", riskColors[results.riskLevel])}>
-        {riskIcons[results.riskLevel]}
-        <span>{t("riskLevel")}: {t(`risk${results.riskLevel.charAt(0).toUpperCase() + results.riskLevel.slice(1)}` as any)}</span>
-      </div>
+          {/* Risk level */}
+          <div className={cn("flex items-center gap-2 rounded-xl border px-4 py-3 text-sm font-medium", riskColors[results.riskLevel])}>
+            {riskIcons[results.riskLevel]}
+            <span>{t("riskLevel")}: {t(`risk${results.riskLevel.charAt(0).toUpperCase() + results.riskLevel.slice(1)}` as any)}</span>
+          </div>
 
-      {/* Recommendation */}
-      <div className="rounded-lg bg-stone-50 border border-stone-100 px-4 py-3">
-        <p className="text-xs font-semibold text-stone-500 uppercase tracking-wider mb-1">{t("recommendation")}</p>
-        <p className="text-sm text-stone-700">{tRec(results.recommendation as any)}</p>
-      </div>
+          {/* Recommendation */}
+          <div className="rounded-xl border border-border bg-surface-warm px-4 py-3">
+            <p className="text-sm font-semibold text-ink mb-1">{t("recommendation")}</p>
+            <p className="text-sm text-ink-muted">{tRec(results.recommendation as any)}</p>
+          </div>
 
-      {/* Cost distribution chart */}
-      {!hideCostDistribution && results.costDistribution.length > 0 && (
-        <div className="rounded-xl border border-stone-100 bg-white p-4">
-          <p className="text-sm font-semibold text-stone-700 mb-3">{t("costDistribution")}</p>
-          <ResponsiveContainer width="100%" height={200}>
-            <PieChart>
-              <Pie
-                data={results.costDistribution.map((i) => ({ ...i, name: costLabel(i.name, locale) }))}
-                cx="50%"
-                cy="50%"
-                innerRadius={55}
-                outerRadius={80}
-                paddingAngle={3}
-                dataKey="cost"
-              >
-                {results.costDistribution.map((entry, index) => (
-                  <Cell key={index} fill={entry.color ?? "#92400e"} />
-                ))}
-              </Pie>
-              <Tooltip
-                formatter={(value) => [fmt(Number(value)), ""]}
-                contentStyle={{ borderRadius: 8, border: "1px solid #e7e5e4", fontSize: 12 }}
-              />
-              <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: 12 }} />
-            </PieChart>
-          </ResponsiveContainer>
+          {/* Cost distribution chart */}
+          {!hideCostDistribution && results.costDistribution.length > 0 && (
+            <div className="rounded-xl border border-border bg-surface p-4">
+              <p className="text-sm font-semibold text-ink mb-3">{t("costDistribution")}</p>
+              <ResponsiveContainer width="100%" height={200}>
+                <PieChart>
+                  <Pie
+                    data={results.costDistribution.map((i) => ({ ...i, name: costLabel(i.name, locale) }))}
+                    cx="50%"
+                    cy="50%"
+                    innerRadius={55}
+                    outerRadius={80}
+                    paddingAngle={3}
+                    dataKey="cost"
+                  >
+                    {results.costDistribution.map((entry, index) => (
+                      <Cell key={index} fill={entry.color ?? "#6E5418"} />
+                    ))}
+                  </Pie>
+                  <Tooltip
+                    formatter={(value) => [fmt(Number(value)), ""]}
+                    contentStyle={{ borderRadius: 8, border: "1px solid var(--border)", fontSize: 13 }}
+                  />
+                  <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: 13 }} />
+                </PieChart>
+              </ResponsiveContainer>
+            </div>
+          )}
         </div>
-      )}
-    </div>
+      </details>
+    </section>
   );
 }
 
@@ -157,11 +161,12 @@ export function ResultPanel({ results, locale, currency = "USD", className, hide
 type MetricAccent = "default" | "gold" | "success" | "warning" | "danger";
 
 const metricAccentStyles: Record<MetricAccent, string> = {
-  default: "bg-stone-50 border-stone-100",
-  gold: "bg-gradient-to-br from-amber-50 to-orange-50 border-amber-100",
-  success: "bg-emerald-50 border-emerald-100",
-  warning: "bg-amber-50 border-amber-100",
-  danger: "bg-red-50 border-red-100",
+  default: "bg-surface-warm border-border",
+  // Suggested price: a gold rule, not a gradient.
+  gold: "bg-surface-warm border-border border-l-[3px] border-l-gold",
+  success: "bg-sage-tint border-emerald-200 [&_.metric-value]:text-sage",
+  warning: "bg-warning-tint border-amber-200 [&_.metric-value]:text-warning-ink",
+  danger: "bg-danger-tint border-red-200 [&_.metric-value]:text-danger",
 };
 
 function MetricBox({
@@ -169,18 +174,20 @@ function MetricBox({
   value,
   accent = "default",
   icon,
+  wide,
 }: {
   label: React.ReactNode;
   value: string;
   accent?: MetricAccent;
   icon?: React.ReactNode;
+  wide?: boolean;
 }) {
   return (
-    <div className={cn("rounded-lg border p-3", metricAccentStyles[accent])}>
-      <p className={cn("text-xs font-medium text-stone-500", typeof label === "string" && "truncate")}>{label}</p>
-      <div className="mt-1 flex items-center gap-1">
+    <div className={cn("min-w-0 rounded-xl border p-3", wide && "col-span-2", metricAccentStyles[accent])}>
+      <p className={cn("text-[13px] font-medium leading-[18px] text-ink-muted", typeof label === "string" && "truncate")}>{label}</p>
+      <div className="metric-value mt-1 flex items-center gap-1 text-ink">
         {icon}
-        <p className="text-base font-bold text-stone-900 truncate">{value}</p>
+        <p className={cn("truncate font-bold tabular-nums", wide ? "text-[28px] leading-8 text-gold-ink" : "text-lg leading-7")}>{value}</p>
       </div>
     </div>
   );

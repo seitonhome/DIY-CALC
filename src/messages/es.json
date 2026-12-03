@@ -260,7 +260,13 @@
       "loading": "Iniciando sesión...",
       "emailPlaceholder": "tu@correo.com",
       "showPassword": "Mostrar contraseña",
-      "hidePassword": "Ocultar contraseña"
+      "hidePassword": "Ocultar contraseña",
+      "tagline": "Pones tu molde y te decimos cuántos gramos usar y cómo mezclarlos, paso a paso.",
+      "bullets": {
+        "materials": "Velas, jabón, resina, concreto y yeso",
+        "grams": "Los gramos exactos para tu molde",
+        "price": "Un precio de venta que cubre tus costos"
+      }
     },
     "register": {
       "title": "Crear cuenta",
@@ -282,7 +288,10 @@
       "termsRequired": "Para crear la cuenta tienes que aceptar los Términos de servicio.",
       "dataConsent": "Autorizo a Seiton Home a tratar mis datos personales (nombre y correo) para crear y administrar mi cuenta, según la <privacy>Política de tratamiento de datos</privacy> y la Ley 1581 de 2012.",
       "dataConsentRequired": "Sin tu autorización no podemos guardar tus datos ni crear la cuenta.",
-      "successHint": "Ya puedes entrar con tu correo y tu contraseña."
+      "successHint": "Ya puedes entrar con tu correo y tu contraseña.",
+      "codeHelp": "Te llega al correo cuando compras.",
+      "codeHelpQuestion": "¿Aún no lo tienes?",
+      "buy": "Compra DIY Calc Pro"
     },
     "activate": {
       "title": "Activar licencia",
@@ -382,6 +391,12 @@
     "profitChart": {
       "title": "Rentabilidad por producto",
       "empty": "Crea productos para ver tu gráfico de rentabilidad."
+    },
+    "home": {
+      "question": "¿Qué vas a hacer hoy?",
+      "start": "Empezar un cálculo",
+      "continue": "Seguir con {name}",
+      "tip": "Consejo del día"
     }
   },
   "calculators": {
@@ -405,7 +420,7 @@
       "reset": "Reiniciar",
       "save": "Guardar fórmula",
       "export": "Exportar PDF",
-      "saved": "Guardado ✓",
+      "saved": "Guardado",
       "results": "Resultados",
       "noResults": "Ingresa los datos para ver los resultados",
       "productName": "Nombre del producto",
@@ -430,7 +445,23 @@
         "field": "Un campo",
         "hiddenField": "Hay un dato fuera de rango en otra pestaña del formulario. Ábrelas y revisa los números en rojo."
       },
-      "saveFailed": "No se guardó. Toca para reintentar"
+      "saveFailed": "No se guardó. Toca para reintentar",
+      "copyRecipe": "Copiar receta",
+      "copied": "Receta copiada",
+      "copyFailed": "No se pudo copiar",
+      "emptyTitle": "Tu receta aparece aquí",
+      "emptyBody": "Llena los pasos y toca Calcular: aquí verás los gramos de cada cosa y cómo hacerlo.",
+      "costsTitle": "Costos y precio de venta",
+      "costsMore": "Ver todos los números",
+      "steps": "Pasos del cálculo",
+      "placeholders": {
+        "candles": "Ej.: vela de lavanda 200 g",
+        "resin": "Ej.: posavasos de resina",
+        "soap": "Ej.: jabón de avena",
+        "concrete": "Ej.: matera de concreto",
+        "plaster": "Ej.: figura de yeso",
+        "multi": "Ej.: kit de regalo"
+      }
     },
     "results": {
       "title": "Resultados del cálculo",
@@ -460,7 +491,8 @@
       "tooltipNetMargin": "Lo que realmente ganas por unidad después de TODOS los costos. Debajo de 20% es riesgoso; arriba de 30% es saludable.",
       "tooltipBreakEvenUnits": "Cuántas unidades necesitas vender para recuperar lo que gastaste en producirlas (sin contar aún tu ganancia).",
       "tooltipWholesalePrice": "Precio sugerido si vendes por volumen a tiendas o revendedores, con un margen menor que el precio al público.",
-      "priceLoadTooHigh": "Tu margen más las comisiones e impuestos se llevan el {pct} % del precio. Por eso el precio sugerido sale unas {times} veces más alto que el costo. Revisa el margen deseado o las comisiones antes de usar este precio."
+      "priceLoadTooHigh": "Tu margen más las comisiones e impuestos se llevan el {pct} % del precio. Por eso el precio sugerido sale unas {times} veces más alto que el costo. Revisa el margen deseado o las comisiones antes de usar este precio.",
+      "breakEvenCount": "{count} unidades"
     },
     "recommendations": {
       "lowMargin": "Tu margen está por debajo del mínimo recomendado (20%). Revisa tus costos o ajusta el precio.",
@@ -691,7 +723,7 @@
       },
       "saponification": {
         "title": "Saponificación (cold/hot process)",
-        "safetyWarning": "⚠️ SEGURIDAD: La sosa cáustica (NaOH) y la sosa potásica (KOH para jabón líquido) son materiales altamente corrosivos. Usa guantes y gafas, trabaja en área ventilada. SIEMPRE agrega la sosa al agua (o a la leche fría), NUNCA al revés. No respires los vapores.",
+        "safetyWarning": "Seguridad: La sosa cáustica (NaOH) y la sosa potásica (KOH para jabón líquido) son materiales altamente corrosivos. Usa guantes y gafas, trabaja en área ventilada. SIEMPRE agrega la sosa al agua (o a la leche fría), NUNCA al revés. No respires los vapores.",
         "oils": "Aceites y mantecas",
         "addOil": "Agregar aceite",
         "olivePct": "Aceite de oliva (%)",

@@ -142,7 +142,7 @@ export function MaterialsClient({ materials: initialMaterials, userId }: Props) 
               <div className="flex items-start justify-between mb-3">
                 <div>
                   <p className="font-semibold text-stone-900 text-sm">{m.name}</p>
-                  <Badge variant="default" className="mt-1 text-[10px]">{t(`categories.${m.category}` as any)}</Badge>
+                  <Badge variant="default" className="mt-1 text-xs">{t(`categories.${m.category}` as any)}</Badge>
                 </div>
                 <div className="flex gap-1">
                   <button onClick={() => handleEdit(m)} className="p-1.5 rounded text-stone-400 hover:text-amber-700 hover:bg-amber-50 transition-colors"><Pencil className="h-3.5 w-3.5" /></button>

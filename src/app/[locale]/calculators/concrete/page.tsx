@@ -15,6 +15,7 @@ import { RecipeCard } from "@/components/ui/recipe-card";
 import { MoldCalculator } from "@/components/ui/mold-calculator";
 import { StepGuide, type StepGuideStep } from "@/components/ui/step-guide";
 import { TipsRotator } from "@/components/ui/tips-rotator";
+import { CalcHeader, ResultsEmpty, calcActionsClass, resultsColumnClass } from "@/components/ui/calculator-shell";
 import { calculateConcrete, CONCRETE_MIX_TYPES, type ConcreteCalculationResult } from "@/lib/calculations/concrete";
 import { exportCalculationPDF } from "@/lib/pdf/export";
 import type { Locale } from "@/types";
@@ -202,21 +203,11 @@ export default function ConcreteCalculatorPage() {
 
   return (
     <AppLayout title={es ? "Calculadora de Concreto" : "Concrete Calculator"}>
-      <div className="mb-6 flex items-center gap-2">
-        <Mountain className="h-5 w-5 text-stone-500" />
-        <div>
-          <h1 className="text-xl font-bold" style={{ color: "#2C2C2C" }}>
-            {es ? "Calculadora de Concreto Decorativo" : "Decorative Concrete Calculator"}
-          </h1>
-          <p className="text-sm" style={{ color: "#9E998F" }}>
-            {es ? "¿Cuánto cemento y arena necesitas? Elige el molde y la mezcla." : "How much cement and sand do you need? Choose the mold and mix."}
-          </p>
-        </div>
-      </div>
+      <CalcHeader material="concrete" title={es ? "Calculadora de Concreto Decorativo" : "Decorative Concrete Calculator"} subtitle={es ? "¿Cuánto cemento y arena necesitas? Elige el molde y la mezcla." : "How much cement and sand do you need? Choose the mold and mix."} />
 
       <form noValidate onSubmit={handleSubmit(onSubmit, onInvalid)}>
-        <div className="grid gap-6 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-4">
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-start lg:gap-8">
+          <div className="min-w-0 space-y-4 lg:col-span-7">
 
             {/* STEP 1: Mix type */}
             <Card>
@@ -224,24 +215,24 @@ export default function ConcreteCalculatorPage() {
                 <CardTitle className="text-base">{es ? "1. Tipo de mezcla" : "1. Mix type"}</CardTitle>
               </CardHeader>
               <CardContent>
-                <Input label={es ? "Nombre del proyecto" : "Project name"} placeholder={es ? "Ej: Maceta cilíndrica grande" : "E.g: Large cylindrical planter"} {...register("productName")} style={{ marginBottom: 16 }} />
+                <Input label={es ? "Nombre del proyecto" : "Project name"} placeholder={tCommon("placeholders.concrete")} {...register("productName")} style={{ marginBottom: 16 }} />
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 10 }}>
                   {MIX_TYPES.map(([key, mx]) => {
                     const active = concreteType === key;
                     return (
                       <label key={key} style={{
-                        border: `2px solid ${active ? "#C9A347" : "#EDE8E1"}`,
+                        border: `2px solid ${active ? "var(--gold)" : "var(--border)"}`,
                         borderRadius: 12, padding: "12px 14px", cursor: "pointer",
-                        background: active ? "#F5F0EA" : "white", transition: "all 0.15s",
+                        background: active ? "var(--bg)" : "white", transition: "all 0.15s",
                       }}>
                         <input type="radio" value={key} {...register("concreteType")} style={{ display: "none" }} />
-                        <p style={{ fontSize: 13, fontWeight: 700, color: active ? "#A8862A" : "#2C2C2C", margin: "0 0 4px" }}>
+                        <p style={{ fontSize: 13, fontWeight: 700, color: active ? "var(--gold-ink)" : "var(--ink)", margin: "0 0 4px" }}>
                           {es ? mx.label_es : mx.label_en}
                         </p>
-                        <p style={{ fontSize: 11, color: "#9E998F", margin: "0 0 6px", lineHeight: 1.4 }}>
+                        <p style={{ fontSize: 13, color: "var(--ink-subtle)", margin: "0 0 6px", lineHeight: 1.4 }}>
                           {es ? mx.use_es : mx.use_en}
                         </p>
-                        <p style={{ fontSize: 11, color: "#A8862A", margin: 0, fontWeight: 600 }}>
+                        <p style={{ fontSize: 13, color: "var(--gold-ink)", margin: 0, fontWeight: 600 }}>
                           {es ? "Densidad:" : "Density:"} {mx.densityGml} g/ml
                         </p>
                       </label>
@@ -250,15 +241,15 @@ export default function ConcreteCalculatorPage() {
                 </div>
                 {/* Show ratio info */}
                 {mix && (
-                  <div style={{ marginTop: 14, background: "#F5F0EA", borderRadius: 10, padding: "10px 14px", display: "flex", gap: 16, flexWrap: "wrap" }}>
-                    <span style={{ fontSize: 12, color: "#6B6460" }}>
+                  <div style={{ marginTop: 14, background: "var(--bg)", borderRadius: 10, padding: "10px 14px", display: "flex", gap: 16, flexWrap: "wrap" }}>
+                    <span style={{ fontSize: 13, color: "var(--ink-muted)" }}>
                       <strong>{es ? "Cemento:" : "Cement:"}</strong> {mix.cementPct}%
                     </span>
-                    <span style={{ fontSize: 12, color: "#6B6460" }}>
+                    <span style={{ fontSize: 13, color: "var(--ink-muted)" }}>
                       <strong>{es ? "Arena:" : "Sand:"}</strong> {mix.sandPct}%
                     </span>
-                    {mix.aggregatePct > 0 && <span style={{ fontSize: 12, color: "#6B6460" }}><strong>{es ? "Grava:" : "Gravel:"}</strong> {mix.aggregatePct}%</span>}
-                    {mix.glassFiberPct > 0 && <span style={{ fontSize: 12, color: "#A8862A" }}><strong>GFRC:</strong> +{mix.glassFiberPct}% {es ? "fibra" : "fiber"}</span>}
+                    {mix.aggregatePct > 0 && <span style={{ fontSize: 13, color: "var(--ink-muted)" }}><strong>{es ? "Grava:" : "Gravel:"}</strong> {mix.aggregatePct}%</span>}
+                    {mix.glassFiberPct > 0 && <span style={{ fontSize: 13, color: "var(--gold-ink)" }}><strong>GFRC:</strong> +{mix.glassFiberPct}% {es ? "fibra" : "fiber"}</span>}
                   </div>
                 )}
               </CardContent>
@@ -270,7 +261,7 @@ export default function ConcreteCalculatorPage() {
                 <CardTitle className="text-base">{es ? "2. Dimensiones del molde" : "2. Mold dimensions"}</CardTitle>
               </CardHeader>
               <CardContent>
-                <p style={{ fontSize: 13, color: "#6B6460", marginBottom: 14 }}>
+                <p style={{ fontSize: 13, color: "var(--ink-muted)", marginBottom: 14 }}>
                   {es
                     ? "Mide o calcula el volumen de tu molde. El concreto incluye 15% extra por desperdicio y rebosamiento."
                     : "Measure or calculate your mold volume. Concrete includes 15% extra for waste and overflow."}
@@ -299,7 +290,7 @@ export default function ConcreteCalculatorPage() {
                   ].map(p => (
                     <button key={p.val} type="button"
                       onClick={() => setValue("waterCementRatio", p.val)}
-                      style={{ fontSize: 11, padding: "4px 10px", border: "1px solid #EDE8E1", borderRadius: 8, cursor: "pointer", background: watch("waterCementRatio") === p.val ? "#C9A347" : "white", color: watch("waterCementRatio") === p.val ? "white" : "#6B6460" }}>
+                      style={{ fontSize: 13, padding: "4px 10px", border: "1px solid var(--border)", borderRadius: 8, cursor: "pointer", background: watch("waterCementRatio") === p.val ? "var(--gold)" : "white", color: watch("waterCementRatio") === p.val ? "white" : "var(--ink-muted)" }}>
                       {es ? p.label_es : p.label_en}
                     </button>
                   ))}
@@ -319,7 +310,7 @@ export default function ConcreteCalculatorPage() {
                       <SelectTrigger label={es ? "Moneda" : "Currency"}><SelectValue /></SelectTrigger>
                       <SelectContent>
                         {CURRENCIES.map((c) => (
-                          <SelectItem key={c.code} value={c.code}>{c.flag} {c.code} — {es ? c.label_es : c.label_en}</SelectItem>
+                          <SelectItem key={c.code} value={c.code}>{c.code} — {es ? c.label_es : c.label_en}</SelectItem>
                         ))}
                       </SelectContent>
                     </Select>
@@ -339,8 +330,8 @@ export default function ConcreteCalculatorPage() {
             </Card>
 
             <FormErrorSummary items={invalidItems} />
-            <div className="flex gap-3">
-              <Button type="submit" variant="primary" className="flex-1 sm:flex-none">
+            <div className={calcActionsClass}>
+              <Button type="submit" variant="primary" className="flex-1 lg:flex-none lg:min-w-44">
                 <Mountain className="h-4 w-4" />
                 {es ? "Calcular" : "Calculate"}
               </Button>
@@ -352,32 +343,31 @@ export default function ConcreteCalculatorPage() {
           </div>
 
           {/* RIGHT: Results */}
-          <div ref={resultsRef} className="space-y-4 scroll-mt-20">
-            <TipsRotator locale={locale} category="concrete" resultsKey={results} />
+          <div ref={resultsRef} className={resultsColumnClass}>
             {results ? (
               <>
                 {results.warnings?.includes("tooMuchWater") && (
-                  <div style={{ background: "#FEF2F2", border: "1px solid #FCA5A5", borderRadius: 12, padding: "12px 16px", display: "flex", gap: 10 }}>
-                    <AlertTriangle size={16} style={{ color: "#DC2626", flexShrink: 0 }} />
-                    <p style={{ fontSize: 12, color: "#991B1B", margin: 0 }}>
+                  <div style={{ background: "var(--danger-tint)", border: "1px solid var(--color-red-200)", borderRadius: 12, padding: "12px 16px", display: "flex", gap: 10 }}>
+                    <AlertTriangle size={16} style={{ color: "var(--danger)", flexShrink: 0 }} />
+                    <p style={{ fontSize: 13, color: "var(--danger)", margin: 0 }}>
                       {es ? "Relación agua/cemento muy alta (>0.65). El concreto quedará débil y poroso." : "Water/cement ratio too high (>0.65). Concrete will be weak and porous."}
                     </p>
                   </div>
                 )}
 
                 {results.warnings?.includes("tooLittleWater") && (
-                  <div style={{ background: "#FFFBEB", border: "1px solid #FDE68A", borderRadius: 12, padding: "12px 16px", display: "flex", gap: 10 }}>
-                    <AlertTriangle size={16} style={{ color: "#B45309", flexShrink: 0 }} />
-                    <p style={{ fontSize: 12, color: "#92400E", margin: 0 }}>
+                  <div style={{ background: "var(--warning-tint)", border: "1px solid var(--color-amber-200)", borderRadius: 12, padding: "12px 16px", display: "flex", gap: 10 }}>
+                    <AlertTriangle size={16} style={{ color: "var(--warning-ink)", flexShrink: 0 }} />
+                    <p style={{ fontSize: 13, color: "var(--warning-ink)", margin: 0 }}>
                       {es ? "Relación agua/cemento muy baja (<0.30). La mezcla fraguará demasiado rápido para trabajarla bien." : "Water/cement ratio too low (<0.30). The mix will set too fast to work with properly."}
                     </p>
                   </div>
                 )}
 
                 {results.warnings?.includes("noVolume") && (
-                  <div style={{ background: "#FFFBEB", border: "1px solid #FDE68A", borderRadius: 12, padding: "12px 16px", display: "flex", gap: 10 }}>
-                    <AlertTriangle size={16} style={{ color: "#B45309", flexShrink: 0 }} />
-                    <p style={{ fontSize: 12, color: "#92400E", margin: 0 }}>
+                  <div style={{ background: "var(--warning-tint)", border: "1px solid var(--color-amber-200)", borderRadius: 12, padding: "12px 16px", display: "flex", gap: 10 }}>
+                    <AlertTriangle size={16} style={{ color: "var(--warning-ink)", flexShrink: 0 }} />
+                    <p style={{ fontSize: 13, color: "var(--warning-ink)", margin: 0 }}>
                       {es ? "No ingresaste el volumen del molde ni la cantidad de mezcla seca — los resultados de abajo están en cero. Usa la calculadora de volumen o ingresa un valor manual." : "You didn't enter the mold volume or the dry mix amount — the results below are zero. Use the volume calculator or enter a value manually."}
                     </p>
                   </div>
@@ -409,16 +399,9 @@ export default function ConcreteCalculatorPage() {
                 </div>
               </>
             ) : (
-              <div style={{ borderRadius: 16, border: "2px dashed #EDE8E1", background: "white", padding: "48px 24px", textAlign: "center" }}>
-                <Mountain style={{ margin: "0 auto 12px", display: "block", color: "#EDE8E1" }} size={32} />
-                <p style={{ fontSize: 14, fontWeight: 600, color: "#C4BDB5", margin: "0 0 4px" }}>
-                  {es ? "Selecciona la mezcla y el molde" : "Select mix type and mold"}
-                </p>
-                <p style={{ fontSize: 12, color: "#C4BDB5", margin: 0 }}>
-                  {es ? "La receta de materiales aparecerá aquí" : "Materials recipe will appear here"}
-                </p>
-              </div>
+              <ResultsEmpty material="concrete" />
             )}
+            <TipsRotator locale={locale} category="concrete" resultsKey={results} />
           </div>
         </div>
       </form>

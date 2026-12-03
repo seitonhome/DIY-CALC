@@ -1,30 +1,17 @@
 "use client";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { TIPS, type Tip } from "@/lib/tips";
-import {
-  ChevronLeft, ChevronRight, Shuffle, Flame, Droplets, Sparkles,
-  Mountain, Layers3, Package, Lightbulb, type LucideIcon,
-} from "lucide-react";
+import { ChevronLeft, ChevronRight, Shuffle, Lightbulb, type LucideIcon } from "lucide-react";
+import { MATERIALS } from "./materials";
 
 type PageCategory = "candles" | "resin" | "soap" | "concrete" | "plaster" | "multi";
 
-interface Theme {
-  accent: string;
-  soft: string;
-  border: string;
-  icon: LucideIcon;
-}
+// Material accent on the icon only; the card itself stays neutral ("Taller sereno").
+const THEME: Record<PageCategory, { color: string; icon: LucideIcon }> = Object.fromEntries(
+  MATERIALS.map((m) => [m.key, { color: m.color, icon: m.icon }])
+) as Record<PageCategory, { color: string; icon: LucideIcon }>;
 
-const THEME: Record<PageCategory, Theme> = {
-  candles:  { accent: "#EA580C", soft: "#FFF4EC", border: "#FED7AA", icon: Flame },
-  resin:    { accent: "#0284C7", soft: "#EFF9FF", border: "#BAE6FD", icon: Droplets },
-  soap:     { accent: "#DB2777", soft: "#FDF1F7", border: "#FBCFE8", icon: Sparkles },
-  concrete: { accent: "#78716C", soft: "#F7F6F5", border: "#E7E5E4", icon: Mountain },
-  plaster:  { accent: "#7C3AED", soft: "#F6F3FF", border: "#DDD6FE", icon: Layers3 },
-  multi:    { accent: "#059669", soft: "#ECFDF5", border: "#A7F3D0", icon: Package },
-};
-
-const GENERAL_THEME: Theme = { accent: "#C9A347", soft: "#FFF9EE", border: "#EDE0C0", icon: Lightbulb };
+const GENERAL_THEME = { color: "var(--gold-ink)", icon: Lightbulb };
 
 interface Props {
   locale: string;
@@ -41,8 +28,10 @@ interface Props {
    * rather than just a passive background timer.
    */
   resultsKey?: unknown;
-  /** Tighter layout for narrow spots like the sidebar. */
+  /** Tighter layout for narrow spots. */
   compact?: boolean;
+  /** Card label; defaults to "Consejo" / "Tip". */
+  title?: string;
 }
 
 /**
@@ -51,7 +40,7 @@ interface Props {
  * (src/lib/tips.ts), pre-shuffled per mount so tips don't repeat until the
  * whole pool has been seen once.
  */
-export function TipsRotator({ locale, category, intervalMs = 11000, resultsKey, compact = false }: Props) {
+export function TipsRotator({ locale, category, intervalMs = 11000, resultsKey, compact = false, title }: Props) {
   const es = locale === "es";
   const theme = category ? THEME[category] : GENERAL_THEME;
   const Icon = theme.icon;
@@ -99,9 +88,12 @@ export function TipsRotator({ locale, category, intervalMs = 11000, resultsKey, 
     }, 220);
   }, [pool.length]);
 
-  // Idle auto-rotation.
+  // Idle auto-rotation, paused while the user is typing in a field.
   useEffect(() => {
-    const id = setInterval(() => advance(1), intervalMs);
+    const id = setInterval(() => {
+      if (document.activeElement?.matches("input, select, textarea, [role=combobox]")) return;
+      advance(1);
+    }, intervalMs);
     return () => clearInterval(id);
   }, [advance, intervalMs]);
 
@@ -124,69 +116,33 @@ export function TipsRotator({ locale, category, intervalMs = 11000, resultsKey, 
   if (!tip) return null;
   const text = es ? tip.es : tip.en;
 
+  const navBtn = "flex h-11 w-11 items-center justify-center rounded-xl text-ink-muted transition-colors hover:bg-stone-100 hover:text-ink";
   return (
-    <div className="overflow-hidden rounded-2xl shadow-sm" style={{ border: `1.5px solid ${theme.border}` }}>
-      {/* Header */}
-      <div className={compact ? "flex items-center gap-1.5 px-2.5 py-1.5" : "flex items-center gap-2 px-4 py-2.5"} style={{ background: theme.accent }}>
-        <span className="relative flex h-2 w-2 flex-shrink-0">
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-60" />
-          <span className="relative inline-flex h-2 w-2 rounded-full bg-white" />
-        </span>
-        <Icon className="h-3.5 w-3.5 flex-shrink-0 text-white" />
-        <p className="m-0 text-[11px] font-bold uppercase tracking-wide text-white">
-          {es ? "Consejo" : "Tip"}
-        </p>
-        {!compact && (
-          <span className="ml-auto text-[10px] font-semibold text-white/75">
-            {idx + 1}/{pool.length}
-          </span>
-        )}
-        <button
-          type="button"
-          onClick={shuffleToNew}
-          className={compact ? "flex items-center justify-center rounded-full p-0.5 text-white/80 transition hover:bg-white/20 hover:text-white" : "ml-1 flex items-center justify-center rounded-full p-1 text-white/80 transition hover:bg-white/20 hover:text-white"}
-          aria-label={es ? "Otro consejo" : "Another tip"}
-          title={es ? "Otro consejo" : "Another tip"}
-        >
-          <Shuffle className="h-3 w-3" />
-        </button>
+    <aside aria-label={title ?? (es ? "Consejo" : "Tip")} className="rounded-2xl border border-border/70 bg-surface p-4 shadow-[var(--shadow-card)]">
+      <div className="flex items-center gap-2">
+        <Icon className="h-[18px] w-[18px] flex-shrink-0" style={{ color: theme.color }} aria-hidden="true" />
+        <p className="text-sm font-semibold text-ink">{title ?? (es ? "Consejo" : "Tip")}</p>
+        {!compact && <span className="ml-auto text-[13px] tabular-nums text-ink-subtle">{idx + 1}/{pool.length}</span>}
       </div>
-
-      {/* Body */}
-      <div style={{ background: theme.soft }} className={compact ? "px-2.5 py-2" : "px-4 py-3.5"}>
-        <div
-          className="flex items-start gap-3 transition-all duration-200"
-          style={{
-            opacity: visible ? 1 : 0,
-            transform: visible ? "translateY(0)" : "translateY(6px)",
-            minHeight: compact ? 36 : 50,
-          }}
-        >
-          <span className={compact ? "flex-shrink-0 select-none text-lg leading-none" : "flex-shrink-0 select-none text-2xl leading-none"}>{tip.emoji}</span>
-          <p className={compact ? "m-0 text-[11px] leading-relaxed text-stone-700" : "m-0 text-[13px] leading-relaxed text-stone-700"}>{text}</p>
+      <p
+        className="mt-2 min-h-[66px] text-[15px] leading-[22px] text-ink-muted transition-opacity duration-200"
+        style={{ opacity: visible ? 1 : 0 }}
+      >
+        {text}
+      </p>
+      {!compact && (
+        <div className="-mb-2 -mr-2 mt-1 flex items-center justify-end">
+          <button type="button" onClick={() => advance(-1)} aria-label={es ? "Consejo anterior" : "Previous tip"} className={navBtn}>
+            <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+          </button>
+          <button type="button" onClick={shuffleToNew} aria-label={es ? "Otro consejo" : "Another tip"} className={navBtn}>
+            <Shuffle className="h-4 w-4" aria-hidden="true" />
+          </button>
+          <button type="button" onClick={() => advance(1)} aria-label={es ? "Consejo siguiente" : "Next tip"} className={navBtn}>
+            <ChevronRight className="h-4 w-4" aria-hidden="true" />
+          </button>
         </div>
-
-        {!compact && (
-          <div className="mt-3 flex items-center justify-end gap-1">
-            <button
-              type="button"
-              onClick={() => advance(-1)}
-              aria-label={es ? "Anterior" : "Previous"}
-              className="flex items-center justify-center rounded-full p-1 text-stone-400 transition hover:bg-white hover:text-stone-600"
-            >
-              <ChevronLeft className="h-3.5 w-3.5" />
-            </button>
-            <button
-              type="button"
-              onClick={() => advance(1)}
-              aria-label={es ? "Siguiente" : "Next"}
-              className="flex items-center justify-center rounded-full p-1 text-stone-400 transition hover:bg-white hover:text-stone-600"
-            >
-              <ChevronRight className="h-3.5 w-3.5" />
-            </button>
-          </div>
-        )}
-      </div>
-    </div>
+      )}
+    </aside>
   );
 }

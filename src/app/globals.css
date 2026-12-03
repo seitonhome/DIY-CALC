@@ -1,24 +1,190 @@
 @import "tailwindcss";
 
+/*
+ * "Taller sereno" design tokens (auditoría 2026-12-02, diseno.md §4).
+ * Cream and paper for the background, ink for reading, gold only for the main
+ * action and the key recipe number, sage for "all good", terracotta for safety.
+ */
 :root {
-  --background: #F5F0EA;
-  --foreground: #2C2C2C;
+  --bg: #F5F0EA;
+  --surface: #FFFFFF;
+  --surface-warm: #FBF8F3;
+  --ink: #1F1D1A;
+  --ink-muted: #6B6460;   /* 5.12:1 on --bg */
+  --ink-subtle: #756A61;  /* notes and hints, >= 4.5:1 on --surface-warm */
+  --gold: #C9A347;        /* background only, with --ink text (7.06:1) */
+  --gold-hover: #B8923A;
+  --gold-ink: #6E5418;    /* gold text: 6.73:1 on --surface-warm */
+  --gold-tint: #F3EAD6;
+  --sage: #4F6352;
+  --sage-tint: #EEF2EE;
+  --danger: #A03A2C;
+  --danger-tint: #F7EFEE;
+  --warning-ink: #8A5A12;
+  --warning-tint: #FDF4E3;
+  --border: #E3D9CC;
+  --border-input: #958A7C; /* 3.38:1, WCAG 1.4.11 */
 
-  --brand-gold:       #C9A347;
-  --brand-gold-dark:  #A8862A;
-  --brand-sage:       #7A8E7C;
-  --brand-cream-dark: #EDE8E1;
+  /* One color per material: icon and 3 px rule only, never text. */
+  --mat-candles: #B5652B;
+  --mat-resin: #3F7A8C;
+  --mat-soap: #A8577A;
+  --mat-concrete: #77706A;
+  --mat-plaster: #6C5F8D;
+  --mat-multi: #4F6352;
+
+  --shadow-card: 0 1px 2px rgba(31, 29, 26, .04), 0 4px 16px rgba(31, 29, 26, .05);
+  --shadow-pop: 0 8px 32px rgba(31, 29, 26, .12);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+
+  /* legacy names still used by a few components */
+  --background: var(--bg);
+  --foreground: var(--ink);
 }
 
 @theme inline {
-  --color-background:  var(--background);
-  --color-foreground:  var(--foreground);
-  --color-gold:        var(--brand-gold);
-  --color-gold-dark:   var(--brand-gold-dark);
-  --color-sage:        var(--brand-sage);
-  --color-cream-dark:  var(--brand-cream-dark);
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-warm: var(--surface-warm);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-subtle: var(--ink-subtle);
+  --color-gold: var(--gold);
+  --color-gold-hover: var(--gold-hover);
+  --color-gold-ink: var(--gold-ink);
+  --color-gold-tint: var(--gold-tint);
+  --color-sage: var(--sage);
+  --color-sage-tint: var(--sage-tint);
+  --color-danger: var(--danger);
+  --color-danger-tint: var(--danger-tint);
+  --color-warning-ink: var(--warning-ink);
+  --color-warning-tint: var(--warning-tint);
+  --color-border: var(--border);
+  --color-border-input: var(--border-input);
+  --color-mat-candles: var(--mat-candles);
+  --color-mat-resin: var(--mat-resin);
+  --color-mat-soap: var(--mat-soap);
+  --color-mat-concrete: var(--mat-concrete);
+  --color-mat-plaster: var(--mat-plaster);
+  --color-mat-multi: var(--mat-multi);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-fraunces);
+  --radius-card: 16px;
+  --shadow-card: var(--shadow-card);
+  --shadow-pop: var(--shadow-pop);
+}
+
+/*
+ * The app was built with Tailwind's stock palettes (stone, amber, sky, pink...).
+ * Rather than rewrite ~500 class names, those ramps are retuned here to the brand
+ * family, with the 600+ steps checked for AA contrast on their own 50 step.
+ */
+@theme {
+  --color-stone-50: #FBF8F3;
+  --color-stone-100: #F3EDE5;
+  --color-stone-200: #E3D9CC;
+  --color-stone-300: #C9BFB2;
+  --color-stone-400: #756A61;
+  --color-stone-500: #6B6460;
+  --color-stone-600: #57504B;
+  --color-stone-700: #3F3A36;
+  --color-stone-800: #2C2925;
+  --color-stone-900: #1F1D1A;
+  --color-stone-950: #151412;
+
+  --color-amber-50: #FBF6EA;
+  --color-amber-100: #F3EAD6;
+  --color-amber-200: #E8D6AC;
+  --color-amber-300: #D9BE7A;
+  --color-amber-400: #CFAE5C;
+  --color-amber-500: #C9A347;
+  --color-amber-600: #8A6A1A;
+  --color-amber-700: #6E5418;
+  --color-amber-800: #5A4413;
+  --color-amber-900: #47360F;
+
+  --color-yellow-50: #FBF6EA;
+  --color-yellow-100: #F3EAD6;
+  --color-yellow-200: #E8D6AC;
+  --color-yellow-600: #8A6A1A;
+  --color-yellow-700: #6E5418;
+  --color-yellow-800: #5A4413;
+
+  --color-orange-50: #F9F3EE;
+  --color-orange-100: #F3E6DD;
+  --color-orange-200: #E7CEBB;
+  --color-orange-300: #D6AA8A;
+  --color-orange-400: #C48455;
+  --color-orange-500: #B5652B;
+  --color-orange-600: #975728;
+  --color-orange-700: #794824;
+  --color-orange-800: #5E3B21;
+  --color-orange-900: #49311F;
+
+  --color-sky-50: #F0F4F6;
+  --color-sky-100: #E0EAED;
+  --color-sky-200: #C2D4DA;
+  --color-sky-300: #95B6C0;
+  --color-sky-400: #6595A3;
+  --color-sky-500: #3F7A8C;
+  --color-sky-600: #396775;
+  --color-sky-700: #32555E;
+  --color-sky-800: #2C444A;
+  --color-sky-900: #28373A;
+
+  --color-pink-50: #F8F2F4;
+  --color-pink-100: #F1E4EA;
+  --color-pink-200: #E3C9D4;
+  --color-pink-300: #CFA3B6;
+  --color-pink-400: #B97995;
+  --color-pink-500: #A8577A;
+  --color-pink-600: #8D4B67;
+  --color-pink-700: #714054;
+  --color-pink-800: #593542;
+  --color-pink-900: #452D35;
+
+  --color-violet-50: #F3F2F6;
+  --color-violet-100: #E7E5ED;
+  --color-violet-200: #D0CCDB;
+  --color-violet-300: #AEA7C0;
+  --color-violet-400: #897FA4;
+  --color-violet-500: #6C5F8D;
+  --color-violet-600: #5D5276;
+  --color-violet-700: #4D455F;
+  --color-violet-800: #3F394A;
+  --color-violet-900: #352F3A;
+
+  --color-emerald-50: #F1F3F1;
+  --color-emerald-100: #E3E6E3;
+  --color-emerald-200: #C7CDC8;
+  --color-emerald-300: #9EA9A0;
+  --color-emerald-400: #728275;
+  --color-emerald-500: #4F6352;
+  --color-emerald-600: #455547;
+  --color-emerald-700: #3C473C;
+  --color-emerald-800: #333A32;
+  --color-emerald-900: #2C312A;
+  --color-green-50: #F1F3F1;
+  --color-green-100: #E3E6E3;
+  --color-green-200: #C7CDC8;
+  --color-green-500: #4F6352;
+  --color-green-600: #455547;
+  --color-green-700: #3C473C;
+  --color-green-800: #333A32;
+
+  --color-red-50: #F7EFEE;
+  --color-red-100: #F0DFDD;
+  --color-red-200: #E1C0BB;
+  --color-red-300: #CB938B;
+  --color-red-400: #B36156;
+  --color-red-500: #A03A2C;
+  --color-red-600: #863428;
+  --color-red-700: #6C2E25;
+  --color-red-800: #552922;
+  --color-red-900: #43251F;
 }
 
 * {
@@ -31,27 +197,72 @@ html {
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+/* Fraunces only for page and section titles; Geist for the interface. */
+h1, h2 {
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-optical-sizing: auto;
+  letter-spacing: -0.01em;
+}
+
+/* Visible focus on any background. */
+:where(a, button, input, select, textarea, [role="tab"], [role="checkbox"], [role="combobox"], summary):focus-visible {
+  outline: 2px solid var(--gold-ink);
+  outline-offset: 2px;
 }
 
 /* Custom scrollbar */
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #d6d3d1; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #a8a29e; }
+::-webkit-scrollbar-thumb { background: var(--color-stone-300); border-radius: 3px; }
 
-/* Smooth transitions for interactive elements */
 @layer utilities {
-  .transition-smooth { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+  .transition-smooth { transition: all 0.2s var(--ease); }
+  .scrollbar-none { scrollbar-width: none; }
+  .scrollbar-none::-webkit-scrollbar { display: none; }
 }
 
-/* Gold accent line */
-.accent-line {
-  background: linear-gradient(90deg, #A8862A, #C9A347, #A8862A);
+/* Result appears: fade + 8 px rise, 200 ms. */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-rise { animation: rise-in 200ms var(--ease) both; }
+
+/* Numbered calculator steps (tabs) */
+.step-tabs { counter-reset: step; }
+.step-tabs [role="tab"] { counter-increment: step; }
+.step-tabs [role="tab"]::before {
+  content: counter(step);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.375rem;
+  height: 1.375rem;
+  margin-right: 0.5rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background: var(--color-stone-100);
+  color: var(--ink-muted);
+}
+.step-tabs [role="tab"][data-state="active"]::before {
+  background: var(--gold);
+  color: var(--ink);
 }
 
-/* Hero background gradient */
-.hero-gradient {
-  background: linear-gradient(180deg, #FDFBF8 0%, #F5F0EA 100%);
+details > summary { list-style: none; cursor: pointer; }
+details > summary::-webkit-details-marker { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

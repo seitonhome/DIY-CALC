@@ -17,6 +17,7 @@ import { RecipeCard } from "@/components/ui/recipe-card";
 import { Badge } from "@/components/ui/badge";
 import { StepGuide, type StepGuideStep } from "@/components/ui/step-guide";
 import { TipsRotator } from "@/components/ui/tips-rotator";
+import { CalcHeader, ResultsEmpty, calcActionsClass, resultsColumnClass } from "@/components/ui/calculator-shell";
 import { calculateCandles, WAX_TYPES, type CandleCalculationResult } from "@/lib/calculations/candles";
 import { calculateVolume } from "@/lib/calculations/geometry";
 import { exportCalculationPDF } from "@/lib/pdf/export";
@@ -221,31 +222,25 @@ export default function CandlesCalculatorPage() {
 
   return (
     <AppLayout title={t("title")}>
-      <div className="mb-6">
-        <div className="flex items-center gap-2 mb-1">
-          <Flame className="h-5 w-5 text-orange-500" />
-          <h1 className="text-xl font-bold text-stone-900">{t("title")}</h1>
-        </div>
-        <p className="text-sm text-stone-500">{t("subtitle")}</p>
-      </div>
+      <CalcHeader material="candles" title={t("title")} subtitle={t("subtitle")} />
 
       <form noValidate onSubmit={handleSubmit(onSubmit, onInvalid)}>
-        <div className="grid gap-6 lg:grid-cols-3">
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-start lg:gap-8">
           {/* LEFT: inputs */}
-          <div className="lg:col-span-2 space-y-4">
+          <div className="min-w-0 space-y-4 lg:col-span-7">
             {/* Product name */}
             <Card>
               <CardContent className="pt-5">
                 <Input
                   label={tCommon("productName")}
-                  placeholder="Ej: Vela Lavanda 200g"
+                  placeholder={tCommon("placeholders.candles")}
                   {...register("productName")}
                 />
               </CardContent>
             </Card>
 
             <Tabs defaultValue="mold">
-              <TabsList className="flex-wrap h-auto">
+              <TabsList aria-label={tCommon("steps")}>
                 <TabsTrigger value="mold">{locale === "es" ? "Molde" : "Mold"}</TabsTrigger>
                 <TabsTrigger value="wax">{locale === "es" ? "Cera" : "Wax"}</TabsTrigger>
                 <TabsTrigger value="fragrance">{locale === "es" ? "Fragancia" : "Fragrance"}</TabsTrigger>
@@ -383,16 +378,16 @@ export default function CandlesCalculatorPage() {
                         isEs ? `Agregar FO a: ${wd.fragranceAddTempC} °C` : `Add FO at: ${wd.fragranceAddTempC} °C`,
                         isEs ? `Fragancia máx: ${wd.maxFragrancePct}%` : `Max fragrance: ${wd.maxFragrancePct}%`,
                         isEs ? `Densidad: ${wd.density} g/ml` : `Density: ${wd.density} g/ml`,
-                        wd.needsSecondPour ? (isEs ? "⚠ Necesita 2ª colada" : "⚠ Needs 2nd pour") : (isEs ? "✓ Sin 2ª colada" : "✓ No 2nd pour"),
+                        wd.needsSecondPour ? (isEs ? "Necesita 2ª colada" : "Needs 2nd pour") : (isEs ? "Sin 2ª colada" : "No 2nd pour"),
                         isEs ? (wd.containerType === "container" ? "Para contenedor" : wd.containerType === "pillar" ? "Para pilar/molde" : "Contenedor o pilar") : (wd.containerType === "container" ? "Container" : wd.containerType === "pillar" ? "Pillar/mold" : "Container or pillar"),
                       ];
                       return (
-                        <div style={{ background: "#FEF9EC", border: "1.5px solid #C9A34766", borderRadius: 12, padding: "14px 16px" }}>
-                          <p style={{ fontSize: 12, fontWeight: 700, color: "#A8862A", margin: "0 0 5px" }}>🕯️ {isEs ? wd.label_es : wd.label_en}</p>
-                          <p style={{ fontSize: 12, color: "#6B6460", margin: "0 0 10px", lineHeight: 1.5 }}>{isEs ? wd.desc_es : wd.desc_en}</p>
+                        <div style={{ background: "var(--surface-warm)", border: "1.5px solid color-mix(in srgb, var(--gold) 40%, transparent)", borderRadius: 12, padding: "14px 16px" }}>
+                          <p style={{ fontSize: 13, fontWeight: 700, color: "var(--gold-ink)", margin: "0 0 5px" }}>{isEs ? wd.label_es : wd.label_en}</p>
+                          <p style={{ fontSize: 13, color: "var(--ink-muted)", margin: "0 0 10px", lineHeight: 1.5 }}>{isEs ? wd.desc_es : wd.desc_en}</p>
                           <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
                             {tags.map((tag, i) => (
-                              <span key={i} style={{ fontSize: 10, fontWeight: 600, background: "#F5F0EA", color: "#A8862A", borderRadius: 6, padding: "2px 8px", border: "1px solid #EDE8E1" }}>
+                              <span key={i} style={{ fontSize: 13, fontWeight: 600, background: "var(--bg)", color: "var(--gold-ink)", borderRadius: 6, padding: "2px 8px", border: "1px solid var(--border)" }}>
                                 {tag}
                               </span>
                             ))}
@@ -477,7 +472,7 @@ export default function CandlesCalculatorPage() {
 
                     {/* Colorant */}
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-wider mb-2" style={{ color: "#C4BDB5" }}>{t("colorant.title")}</p>
+                      <p className="text-xs font-semibold uppercase tracking-wider mb-2" style={{ color: "var(--ink-subtle)" }}>{t("colorant.title")}</p>
                       <div className="grid gap-3 sm:grid-cols-2">
                         <Input label={t("colorant.amount")} type="number" min="0" step="0.1" {...register("colorantAmount")} suffix="g" hint={t("colorant.tooltipAmount")} />
                         <Input label={t("colorant.costPerUnit")} type="number" min="0" step="0.01" {...register("colorantCostPerUnit")} prefix="$" />
@@ -487,14 +482,14 @@ export default function CandlesCalculatorPage() {
                     {/* Stearic acid / Estearina */}
                     <div>
                       <div className="flex items-center gap-2 mb-1">
-                        <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "#C4BDB5" }}>{t("additives.stearicAcid")}</p>
+                        <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--ink-subtle)" }}>{t("additives.stearicAcid")}</p>
                         {isMoldWax && (
-                          <span style={{ fontSize: 10, fontWeight: 700, background: "#C9A347", color: "white", borderRadius: 5, padding: "1px 6px" }}>
+                          <span style={{ fontSize: 13, fontWeight: 700, background: "var(--gold)", color: "white", borderRadius: 5, padding: "1px 6px" }}>
                             {locale === "es" ? "ESENCIAL" : "ESSENTIAL"}
                           </span>
                         )}
                       </div>
-                      <p className="text-xs mb-3" style={{ color: "#9E998F" }}>{t("additives.stearicHint")}</p>
+                      <p className="text-xs mb-3" style={{ color: "var(--ink-subtle)" }}>{t("additives.stearicHint")}</p>
                       <div className="grid gap-3 sm:grid-cols-3 mb-3">
                         <Input
                           label={t("additives.stearicPct")}
@@ -516,18 +511,18 @@ export default function CandlesCalculatorPage() {
                         const isGood = !isNone && !isLow && !isHigh;
                         return (
                           <div className="flex items-start gap-2 rounded-lg p-3 text-sm" style={{
-                            background: isHigh ? "#FEF2F2" : isLow || isNone ? "#FEFCE8" : "#F0FDF4",
-                            border: `1px solid ${isHigh ? "#FCA5A5" : isLow || isNone ? "#FDE68A" : "#BBF7D0"}`,
+                            background: isHigh ? "var(--danger-tint)" : isLow || isNone ? "var(--warning-tint)" : "var(--sage-tint)",
+                            border: `1px solid ${isHigh ? "var(--color-red-200)" : isLow || isNone ? "var(--color-amber-200)" : "var(--color-emerald-200)"}`,
                           }}>
-                            <AlertTriangle className="h-4 w-4 flex-shrink-0 mt-0.5" style={{ color: isHigh ? "#DC2626" : isLow || isNone ? "#D97706" : "#16A34A" }} />
+                            <AlertTriangle className="h-4 w-4 flex-shrink-0 mt-0.5" style={{ color: isHigh ? "var(--danger)" : isLow || isNone ? "var(--warning-ink)" : "var(--sage)" }} />
                             <div>
-                              <p className="font-semibold" style={{ color: isHigh ? "#991B1B" : isLow || isNone ? "#92400E" : "#15803D" }}>
+                              <p className="font-semibold" style={{ color: isHigh ? "var(--danger)" : isLow || isNone ? "var(--warning-ink)" : "var(--sage)" }}>
                                 {pct.toFixed(1)}% {locale === "es" ? "del peso de cera" : "of wax weight"}
-                                {isGood && (locale === "es" ? " ✓ rango ideal" : " ✓ ideal range")}
+                                {isGood && (locale === "es" ? " · rango ideal" : " · ideal range")}
                               </p>
-                              {isNone && <p className="text-xs mt-0.5" style={{ color: "#92400E" }}>{t("additives.stearicWarnNone")}</p>}
-                              {isLow && <p className="text-xs mt-0.5" style={{ color: "#92400E" }}>{t("additives.stearicWarnLow")}</p>}
-                              {isHigh && <p className="text-xs mt-0.5" style={{ color: "#991B1B" }}>{t("additives.stearicWarnHigh")}</p>}
+                              {isNone && <p className="text-xs mt-0.5" style={{ color: "var(--warning-ink)" }}>{t("additives.stearicWarnNone")}</p>}
+                              {isLow && <p className="text-xs mt-0.5" style={{ color: "var(--warning-ink)" }}>{t("additives.stearicWarnLow")}</p>}
+                              {isHigh && <p className="text-xs mt-0.5" style={{ color: "var(--danger)" }}>{t("additives.stearicWarnHigh")}</p>}
                             </div>
                           </div>
                         );
@@ -537,14 +532,14 @@ export default function CandlesCalculatorPage() {
                     {/* Vybar */}
                     <div>
                       <div className="flex items-center gap-2 mb-1">
-                        <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "#C4BDB5" }}>{t("additives.vybar")}</p>
-                        <span className="text-[10px] font-medium px-1.5 py-0.5 rounded" style={{ background: "#F5F0EA", color: "#A8862A" }}>
+                        <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--ink-subtle)" }}>{t("additives.vybar")}</p>
+                        <span className="text-xs font-medium px-1.5 py-0.5 rounded" style={{ background: "var(--bg)", color: "var(--gold-ink)" }}>
                           {locale === "es" ? "Para velas de molde" : "For molded candles"}
                         </span>
                       </div>
 
                       {/* Type selector with description */}
-                      <div className="rounded-xl p-4 mb-3 space-y-3" style={{ background: "#F5F0EA", border: "1px solid #EDE8E1" }}>
+                      <div className="rounded-xl p-4 mb-3 space-y-3" style={{ background: "var(--bg)", border: "1px solid var(--border)" }}>
                         <Controller
                           control={control}
                           name="vybarType"
@@ -560,10 +555,10 @@ export default function CandlesCalculatorPage() {
                             </Select>
                           )}
                         />
-                        <p className="text-xs" style={{ color: "#9E998F" }}>
+                        <p className="text-xs" style={{ color: "var(--ink-subtle)" }}>
                           {vybarType === "103" ? t("additives.vybar103Desc") : t("additives.vybar260Desc")}
                         </p>
-                        <p className="text-xs font-medium" style={{ color: "#A8862A" }}>{t("additives.vybarHint")}</p>
+                        <p className="text-xs font-medium" style={{ color: "var(--gold-ink)" }}>{t("additives.vybarHint")}</p>
                       </div>
 
                       <div className="grid gap-3 sm:grid-cols-2 mb-3">
@@ -579,17 +574,17 @@ export default function CandlesCalculatorPage() {
                         const isGood = !isHigh && !isLow;
                         return (
                           <div className={`flex items-start gap-2 rounded-lg p-3 text-sm`} style={{
-                            background: isHigh ? "#FEF2F2" : isLow ? "#FEFCE8" : "#F0FDF4",
-                            border: `1px solid ${isHigh ? "#FCA5A5" : isLow ? "#FDE68A" : "#BBF7D0"}`,
+                            background: isHigh ? "var(--danger-tint)" : isLow ? "var(--warning-tint)" : "var(--sage-tint)",
+                            border: `1px solid ${isHigh ? "var(--color-red-200)" : isLow ? "var(--color-amber-200)" : "var(--color-emerald-200)"}`,
                           }}>
-                            <AlertTriangle className="h-4 w-4 flex-shrink-0 mt-0.5" style={{ color: isHigh ? "#DC2626" : isLow ? "#D97706" : "#16A34A" }} />
+                            <AlertTriangle className="h-4 w-4 flex-shrink-0 mt-0.5" style={{ color: isHigh ? "var(--danger)" : isLow ? "var(--warning-ink)" : "var(--sage)" }} />
                             <div>
-                              <p className="font-semibold" style={{ color: isHigh ? "#991B1B" : isLow ? "#92400E" : "#15803D" }}>
+                              <p className="font-semibold" style={{ color: isHigh ? "var(--danger)" : isLow ? "var(--warning-ink)" : "var(--sage)" }}>
                                 {pct.toFixed(2)}% {locale === "es" ? "del peso de cera" : "of wax weight"}
-                                {isGood && (locale === "es" ? " ✓ rango ideal" : " ✓ ideal range")}
+                                {isGood && (locale === "es" ? " · rango ideal" : " · ideal range")}
                               </p>
-                              {isHigh && <p className="text-xs mt-0.5" style={{ color: "#991B1B" }}>{t("additives.vybarWarnHigh")}</p>}
-                              {isLow && <p className="text-xs mt-0.5" style={{ color: "#92400E" }}>{t("additives.vybarWarnLow")}</p>}
+                              {isHigh && <p className="text-xs mt-0.5" style={{ color: "var(--danger)" }}>{t("additives.vybarWarnHigh")}</p>}
+                              {isLow && <p className="text-xs mt-0.5" style={{ color: "var(--warning-ink)" }}>{t("additives.vybarWarnLow")}</p>}
                             </div>
                           </div>
                         );
@@ -598,8 +593,8 @@ export default function CandlesCalculatorPage() {
 
                     {/* UV Inhibitor */}
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-wider mb-1" style={{ color: "#C4BDB5" }}>{t("additives.uvInhibitor")}</p>
-                      <p className="text-xs mb-3" style={{ color: "#9E998F" }}>{t("additives.uvHint")}</p>
+                      <p className="text-xs font-semibold uppercase tracking-wider mb-1" style={{ color: "var(--ink-subtle)" }}>{t("additives.uvInhibitor")}</p>
+                      <p className="text-xs mb-3" style={{ color: "var(--ink-subtle)" }}>{t("additives.uvHint")}</p>
                       <div className="grid gap-3 sm:grid-cols-2">
                         <Input label={tCommon("weightUnit")} type="number" min="0" step="0.01" {...register("uvInhibitorAmount")} suffix="g" />
                         <Input label={t("additives.costPerKg")} type="number" min="0" step="0.01" {...register("uvInhibitorCost")} prefix="$" suffix="/kg" />
@@ -608,7 +603,7 @@ export default function CandlesCalculatorPage() {
 
                     {/* Wick */}
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-wider mb-2" style={{ color: "#C4BDB5" }}>{t("wick.title")}</p>
+                      <p className="text-xs font-semibold uppercase tracking-wider mb-2" style={{ color: "var(--ink-subtle)" }}>{t("wick.title")}</p>
                       <div className="grid gap-3 sm:grid-cols-2">
                         <Controller
                           control={control}
@@ -673,7 +668,7 @@ export default function CandlesCalculatorPage() {
                           <SelectTrigger label={tCommon("currency")}><SelectValue /></SelectTrigger>
                           <SelectContent>
                             {CURRENCIES.map((c) => (
-                              <SelectItem key={c.code} value={c.code}>{c.flag} {c.code} — {locale === "es" ? c.label_es : c.label_en}</SelectItem>
+                              <SelectItem key={c.code} value={c.code}>{c.code} — {locale === "es" ? c.label_es : c.label_en}</SelectItem>
                             ))}
                           </SelectContent>
                         </Select>
@@ -715,8 +710,8 @@ export default function CandlesCalculatorPage() {
 
             {/* Action buttons */}
             <FormErrorSummary items={invalidItems} />
-            <div className="flex gap-3 flex-wrap">
-              <Button type="submit" variant="primary" loading={isSubmitting} className="flex-1 sm:flex-none">
+            <div className={calcActionsClass}>
+              <Button type="submit" variant="primary" loading={isSubmitting} className="flex-1 lg:flex-none lg:min-w-44">
                 <Flame className="h-4 w-4" />
                 {tCommon("calculate")}
               </Button>
@@ -728,18 +723,19 @@ export default function CandlesCalculatorPage() {
           </div>
 
           {/* RIGHT: results */}
-          <div ref={resultsRef} className="space-y-4 scroll-mt-20">
-            <TipsRotator locale={locale} category="candles" resultsKey={results} />
+          <div ref={resultsRef} className={resultsColumnClass}>
             {results ? (
               <>
                 {/* Recipe card — PRIMARY */}
                 {(() => {
                   const es = locale === "es";
                   const isMW = watch("waxType") === "moldWax";
+                  const wax = WAX_TYPES[watch("waxType")] ?? WAX_TYPES.soy;
                   const isPillar = isMW || watch("candleType") === "molded" || watch("candleType") === "pillar";
                   const waxLabel = isMW
                     ? (es ? "Cera de molde (parafina)" : "Mold wax (paraffin)")
-                    : (es ? `Cera (${watch("waxType")})` : `Wax (${watch("waxType")})`);
+                    // Plain family name from the catalog ("Cera de soja"), never the internal key.
+                    : (es ? wax.label_es : wax.label_en).split(" — ")[0];
                   const items: any[] = [
                     { label: es ? "Volumen del molde" : "Mold volume", amount: `${results.totalVolumeML.toFixed(0)} ml` },
                     { separator: true },
@@ -762,11 +758,13 @@ export default function CandlesCalculatorPage() {
                       highlight: false,
                     });
                   }
-                  const note = isPillar
+                  const note = isMW
                     ? (es
                         ? "Cera de molde: vierte a 75–80°C. Espera a que solidifique completamente (12–24h). Vierte la 2ª capa para rellenar el hundimiento central. Usa desmoldante antes de verter."
                         : "Mold wax: pour at 75–80°C. Wait until fully solid (12–24h). Pour 2nd layer to fill center sinkhole. Use mold release before pouring.")
-                    : (es ? "Derrite la cera, añade fragancia a 75°C, colorante y aditivos. Vierte a 65-70°C." : "Melt wax, add fragrance at 75°C, colorant and additives. Pour at 65-70°C.");
+                    : (es
+                        ? `Derrite la cera, agrega la fragancia a ${wax.fragranceAddTempC} °C y vierte a ${wax.pourTempC} °C.${isPillar || wax.needsSecondPour ? " Guarda un poco de cera para la segunda vertida: el centro se hunde al enfriar." : ""}`
+                        : `Melt the wax, add the fragrance at ${wax.fragranceAddTempC} °C and pour at ${wax.pourTempC} °C.${isPillar || wax.needsSecondPour ? " Keep some wax for a second pour: the center sinks as it cools." : ""}`);
                   return (
                     <RecipeCard
                       title={es ? "Lo que necesitas" : "What you need"}
@@ -797,11 +795,9 @@ export default function CandlesCalculatorPage() {
                 </div>
               </>
             ) : (
-              <div className="rounded-xl border border-dashed border-stone-200 bg-white py-14 text-center">
-                <Flame className="mx-auto h-8 w-8 text-stone-200 mb-3" />
-                <p className="text-sm text-stone-400">{tCommon("noResults")}</p>
-              </div>
+              <ResultsEmpty material="candles" />
             )}
+            <TipsRotator locale={locale} category="candles" resultsKey={results} />
           </div>
         </div>
       </form>

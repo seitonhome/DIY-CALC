@@ -18,13 +18,13 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className="w-full">
         {label && (
-          <label htmlFor={inputId} className="mb-1.5 block text-sm font-medium text-stone-700">
+          <label htmlFor={inputId} className="mb-1.5 block text-sm font-medium text-ink">
             {label}
           </label>
         )}
         <div className="relative flex items-center">
           {prefix && (
-            <span className="absolute left-3 text-sm text-stone-400 pointer-events-none">{prefix}</span>
+            <span className="absolute left-3 text-sm text-ink-subtle pointer-events-none">{prefix}</span>
           )}
           <input
             id={inputId}
@@ -33,24 +33,24 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             aria-describedby={error ? errorId : hint ? hintId : undefined}
             className={cn(
               // 16 px text: smaller makes iOS Safari zoom in on focus
-              "flex h-10 w-full rounded-lg border border-stone-200 bg-white px-3 py-2 text-base text-stone-900 placeholder:text-stone-400",
-              "focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent",
+              "flex h-12 lg:h-11 w-full rounded-xl border border-border-input bg-surface px-3.5 py-2 text-base text-ink tabular-nums placeholder:text-ink-subtle/80",
+              "focus:outline-none focus-visible:outline-none focus:border-gold-ink focus:ring-2 focus:ring-gold/50",
               "disabled:cursor-not-allowed disabled:opacity-50 disabled:bg-stone-50",
-              "transition-all",
-              error && "border-red-400 focus:ring-red-400",
+              "transition-colors",
+              error && "border-danger focus:border-danger focus:ring-red-200",
               prefix && "pl-8",
-              suffix && "pr-8",
+              suffix && "pr-10",
               className
             )}
             ref={ref}
             {...props}
           />
           {suffix && (
-            <span className="absolute right-3 text-sm text-stone-400 pointer-events-none">{suffix}</span>
+            <span className="absolute right-3.5 text-sm text-ink-subtle pointer-events-none">{suffix}</span>
           )}
         </div>
-        {hint && !error && <p id={hintId} className="mt-1 text-xs text-stone-500">{hint}</p>}
-        {error && <p id={errorId} role="alert" className="mt-1 text-xs text-red-600">{error}</p>}
+        {hint && !error && <p id={hintId} className="mt-1.5 text-[13px] leading-[18px] text-ink-subtle">{hint}</p>}
+        {error && <p id={errorId} role="alert" className="mt-1.5 text-[13px] leading-[18px] text-danger">{error}</p>}
       </div>
     );
   }

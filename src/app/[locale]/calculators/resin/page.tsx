@@ -15,10 +15,11 @@ import { RecipeCard } from "@/components/ui/recipe-card";
 import { MoldCalculator } from "@/components/ui/mold-calculator";
 import { StepGuide, type StepGuideStep } from "@/components/ui/step-guide";
 import { TipsRotator } from "@/components/ui/tips-rotator";
+import { CalcHeader, ResultsEmpty, TechniqueIcon, calcActionsClass, resultsColumnClass } from "@/components/ui/calculator-shell";
 import { calculateResin, RESIN_TYPES, RESIN_TECHNIQUES as TECHNIQUES, type ResinCalculationResult } from "@/lib/calculations/resin";
 import { exportCalculationPDF } from "@/lib/pdf/export";
 import type { Locale } from "@/types";
-import { Droplets, Save, FileDown, RefreshCw, AlertTriangle, Info, ShieldAlert, Scale, Beaker, Flame, Clock } from "lucide-react";
+import { Droplets, Save, FileDown, RefreshCw, AlertTriangle, Info, Lightbulb, ShieldAlert, Scale, Beaker, Flame, Clock } from "lucide-react";
 import { saveFormula } from "@/lib/formulas";
 import { getPreferredCurrency } from "@/lib/preferences";
 import { CURRENCIES } from "@/lib/currencies";
@@ -215,51 +216,43 @@ export default function ResinCalculatorPage() {
     return items;
   }
 
-  const sectionLabel = { fontSize: 11, fontWeight: 700, color: "#C4BDB5", textTransform: "uppercase" as const, letterSpacing: "0.08em", marginBottom: 8 };
+  const sectionLabel = { fontSize: 13, fontWeight: 700, color: "var(--ink-subtle)", textTransform: "uppercase" as const, letterSpacing: "0.08em", marginBottom: 8 };
 
   return (
     <AppLayout title={es ? "Calculadora de Resina" : "Resin Calculator"}>
-      <div className="mb-6 flex items-center gap-2">
-        <Droplets className="h-5 w-5 text-sky-500" />
-        <div>
-          <h1 className="text-xl font-bold" style={{ color: "#2C2C2C" }}>{es ? "Calculadora de Resina Epóxica" : "Epoxy Resin Calculator"}</h1>
-          <p className="text-sm" style={{ color: "#9E998F" }}>
-            {es ? "¿Cuánta resina necesitas? Elige tu técnica y calcula." : "How much resin do you need? Choose your technique and calculate."}
-          </p>
-        </div>
-      </div>
+      <CalcHeader material="resin" title={es ? "Calculadora de Resina Epóxica" : "Epoxy Resin Calculator"} subtitle={es ? "¿Cuánta resina necesitas? Elige tu técnica y calcula." : "How much resin do you need? Choose your technique and calculate."} />
 
       <form noValidate onSubmit={handleSubmit(onSubmit, onInvalid)}>
-        <div className="grid gap-6 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-4">
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-start lg:gap-8">
+          <div className="min-w-0 space-y-4 lg:col-span-7">
 
             {/* STEP 1: Technique */}
             <Card>
               <CardHeader>
-                <CardTitle className="text-base" style={{ color: "#2C2C2C" }}>
+                <CardTitle className="text-base" style={{ color: "var(--ink)" }}>
                   {es ? "1. ¿Qué quieres hacer?" : "1. What are you making?"}
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <Input label={es ? "Nombre del proyecto" : "Project name"} placeholder={es ? "Ej: Mesa río nogal" : "E.g. Walnut river table"} {...register("productName")} />
+                <Input label={es ? "Nombre del proyecto" : "Project name"} placeholder={tCommon("placeholders.resin")} {...register("productName")} />
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))", gap: 10, marginTop: 14 }}>
                   {TECHNIQUES.map(tech => {
                     const active = resinCategory === tech.value;
                     return (
                       <label key={tech.value} style={{
-                        border: `2px solid ${active ? "#C9A347" : "#EDE8E1"}`,
+                        border: `2px solid ${active ? "var(--gold)" : "var(--border)"}`,
                         borderRadius: 12,
                         padding: "12px 14px",
                         cursor: "pointer",
-                        background: active ? "#F5F0EA" : "white",
+                        background: active ? "var(--bg)" : "white",
                         transition: "all 0.15s",
                       }}>
                         <input type="radio" value={tech.value} {...register("resinCategory")} style={{ display: "none" }} />
-                        <div style={{ fontSize: 22, marginBottom: 6 }}>{tech.icon}</div>
-                        <p style={{ fontSize: 13, fontWeight: 700, color: active ? "#A8862A" : "#2C2C2C", margin: "0 0 4px" }}>
+                        <TechniqueIcon technique={tech.value} className="mb-1.5 h-6 w-6 text-mat-resin" />
+                        <p style={{ fontSize: 13, fontWeight: 700, color: active ? "var(--gold-ink)" : "var(--ink)", margin: "0 0 4px" }}>
                           {es ? tech.label_es : tech.label_en}
                         </p>
-                        <p style={{ fontSize: 11, color: "#9E998F", margin: 0, lineHeight: 1.4 }}>
+                        <p style={{ fontSize: 13, color: "var(--ink-subtle)", margin: 0, lineHeight: 1.4 }}>
                           {es ? tech.desc_es : tech.desc_en}
                         </p>
                       </label>
@@ -271,22 +264,22 @@ export default function ResinCalculatorPage() {
 
             {/* Recommendation card */}
             <div style={{
-              borderRadius: 14, border: "2px solid #C9A34755", background: "linear-gradient(135deg, #F5F0EA 0%, #FFF9EE 100%)",
+              borderRadius: 14, border: "2px solid color-mix(in srgb, var(--gold) 33%, transparent)", background: "linear-gradient(135deg, var(--bg) 0%, var(--surface-warm) 100%)",
               padding: "16px 20px", display: "flex", gap: 14, alignItems: "flex-start",
             }}>
-              <div style={{ fontSize: 28, flexShrink: 0 }}>💡</div>
+              <Lightbulb className="h-6 w-6 flex-shrink-0 text-gold-ink" aria-hidden="true" />
               <div style={{ flex: 1 }}>
-                <p style={{ fontSize: 12, fontWeight: 700, color: "#A8862A", margin: "0 0 4px", textTransform: "uppercase", letterSpacing: "0.06em" }}>
+                <p style={{ fontSize: 13, fontWeight: 700, color: "var(--gold-ink)", margin: "0 0 4px", textTransform: "uppercase", letterSpacing: "0.06em" }}>
                   {es ? `Para "${technique.label_es}" te recomendamos:` : `For "${technique.label_en}" we recommend:`}
                 </p>
-                <p style={{ fontSize: 15, fontWeight: 800, color: "#2C2C2C", margin: "0 0 6px" }}>
+                <p style={{ fontSize: 15, fontWeight: 800, color: "var(--ink)", margin: "0 0 6px" }}>
                   {es ? RESIN_TYPES[technique.recommendedResin]?.label_es : RESIN_TYPES[technique.recommendedResin]?.label_en}
                 </p>
-                <p style={{ fontSize: 12, color: "#6B6460", margin: 0, lineHeight: 1.5 }}>
+                <p style={{ fontSize: 13, color: "var(--ink-muted)", margin: 0, lineHeight: 1.5 }}>
                   {es ? technique.reason_es : technique.reason_en}
                 </p>
                 {technique.altResin && (
-                  <p style={{ fontSize: 11, color: "#9E998F", margin: "8px 0 0", fontStyle: "italic" }}>
+                  <p style={{ fontSize: 13, color: "var(--ink-subtle)", margin: "8px 0 0", fontStyle: "italic" }}>
                     {es ? `Alternativa: ${technique.altReason_es}` : `Alternative: ${technique.altReason_en}`}
                   </p>
                 )}
@@ -296,7 +289,7 @@ export default function ResinCalculatorPage() {
             {/* STEP 2: Resin type */}
             <Card>
               <CardHeader>
-                <CardTitle className="text-base" style={{ color: "#2C2C2C" }}>
+                <CardTitle className="text-base" style={{ color: "var(--ink)" }}>
                   {es ? "2. Tipo de resina" : "2. Resin type"}
                 </CardTitle>
               </CardHeader>
@@ -307,9 +300,9 @@ export default function ResinCalculatorPage() {
                     const isRec = technique.recommendedResin === key;
                     return (
                       <label key={key} style={{
-                        border: `2px solid ${active ? "#C9A347" : isRec ? "#C9A34744" : "#EDE8E1"}`,
+                        border: `2px solid ${active ? "var(--gold)" : isRec ? "color-mix(in srgb, var(--gold) 27%, transparent)" : "var(--border)"}`,
                         borderRadius: 10, padding: "10px 12px", cursor: "pointer",
-                        background: active ? "#F5F0EA" : "white", transition: "all 0.15s",
+                        background: active ? "var(--bg)" : "white", transition: "all 0.15s",
                         position: "relative",
                       }}>
                         <input
@@ -321,20 +314,20 @@ export default function ResinCalculatorPage() {
                         {isRec && (
                           <span style={{
                             position: "absolute", top: -9, right: 8,
-                            background: "#C9A347", color: "white", fontSize: 9, fontWeight: 800,
+                            background: "var(--gold)", color: "white", fontSize: 13, fontWeight: 800,
                             padding: "2px 7px", borderRadius: 99, letterSpacing: "0.05em",
                           }}>
-                            ★ {es ? "RECOMENDADO" : "RECOMMENDED"}
+                            {es ? "RECOMENDADO" : "RECOMMENDED"}
                           </span>
                         )}
-                        <p style={{ fontSize: 12, fontWeight: 700, color: active ? "#A8862A" : "#2C2C2C", margin: "0 0 4px" }}>
+                        <p style={{ fontSize: 13, fontWeight: 700, color: active ? "var(--gold-ink)" : "var(--ink)", margin: "0 0 4px" }}>
                           {es ? props.label_es : props.label_en}
                         </p>
                         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                          <span style={{ fontSize: 10, color: "#9E998F" }}>Max {props.maxPourMm} mm</span>
-                          <span style={{ fontSize: 10, color: "#9E998F" }}>•</span>
-                          <span style={{ fontSize: 10, color: "#9E998F" }}>{props.density} g/ml</span>
-                          {!isUV && <span style={{ fontSize: 10, color: "#9E998F" }}>• {props.defaultRatioA}:{props.defaultRatioB}</span>}
+                          <span style={{ fontSize: 13, color: "var(--ink-subtle)" }}>Max {props.maxPourMm} mm</span>
+                          <span style={{ fontSize: 13, color: "var(--ink-subtle)" }}>•</span>
+                          <span style={{ fontSize: 13, color: "var(--ink-subtle)" }}>{props.density} g/ml</span>
+                          {!isUV && <span style={{ fontSize: 13, color: "var(--ink-subtle)" }}>• {props.defaultRatioA}:{props.defaultRatioB}</span>}
                         </div>
                       </label>
                     );
@@ -350,10 +343,10 @@ export default function ResinCalculatorPage() {
                       <Input label={es ? "Parte B %" : "Part B %"} type="number" min="0" max="100" {...register("partBPct")} suffix="%" hint={es ? "Cuánto endurecedor (parte B). A+B debe sumar 100%" : "How much hardener (part B). A+B should add up to 100%"} />
                       <Input label={es ? "Densidad g/ml" : "Density g/ml"} type="number" min="0" step="0.01" {...register("densityGml")} suffix="g/ml" hint={es ? "Densidad típica de resina epóxica: 1.1 g/ml" : "Typical epoxy resin density: 1.1 g/ml"} />
                     </div>
-                    <p style={{ fontSize: 11, color: "#9E998F", marginTop: 6 }}>
+                    <p style={{ fontSize: 13, color: "var(--ink-subtle)", marginTop: 6 }}>
                       {es
-                        ? "⚠️ Siempre revisa la ficha técnica de tu resina — el ratio puede ser en volumen o en peso."
-                        : "⚠️ Always check your resin's data sheet — ratio may be by volume or by weight."}
+                        ? "Siempre revisa la ficha técnica de tu resina — el ratio puede ser en volumen o en peso."
+                        : "Always check your resin's data sheet — ratio may be by volume or by weight."}
                     </p>
                   </div>
                 )}
@@ -363,14 +356,14 @@ export default function ResinCalculatorPage() {
             {/* STEP 3: Volume */}
             <Card>
               <CardHeader>
-                <CardTitle className="text-base" style={{ color: "#2C2C2C" }}>
+                <CardTitle className="text-base" style={{ color: "var(--ink)" }}>
                   {es ? "3. Dimensiones del proyecto" : "3. Project dimensions"}
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 {!isCoating ? (
                   <>
-                    <p style={{ fontSize: 13, color: "#6B6460" }}>
+                    <p style={{ fontSize: 13, color: "var(--ink-muted)" }}>
                       {es
                         ? "Calcula el volumen de tu molde, o ingrésalo directamente si ya lo sabes."
                         : "Calculate your mold volume, or enter it directly if you already know it."}
@@ -389,7 +382,7 @@ export default function ResinCalculatorPage() {
                   </>
                 ) : (
                   <>
-                    <p style={{ fontSize: 13, color: "#6B6460" }}>
+                    <p style={{ fontSize: 13, color: "var(--ink-muted)" }}>
                       {es
                         ? "Para capa sellante: ingresa el área de la superficie y el grosor deseado."
                         : "For coating: enter the surface area and desired thickness."}
@@ -409,9 +402,9 @@ export default function ResinCalculatorPage() {
                 )}
                 <Input label={es ? "Merma por mezcla %" : "Mix waste %"} type="number" min="0" max="30" {...register("mixLossPct")} suffix="%" hint={es ? "Lo que queda en el recipiente al mezclar" : "Amount left in mixing container"} />
                 {results?.warnings?.includes("highWaste") && (
-                  <div style={{ background: "#FFFBEB", border: "1px solid #FDE68A", borderRadius: 12, padding: "12px 16px", display: "flex", gap: 10 }}>
-                    <AlertTriangle size={16} style={{ color: "#B45309", flexShrink: 0 }} />
-                    <p style={{ fontSize: 12, color: "#92400E", margin: 0 }}>
+                  <div style={{ background: "var(--warning-tint)", border: "1px solid var(--color-amber-200)", borderRadius: 12, padding: "12px 16px", display: "flex", gap: 10 }}>
+                    <AlertTriangle size={16} style={{ color: "var(--warning-ink)", flexShrink: 0 }} />
+                    <p style={{ fontSize: 13, color: "var(--warning-ink)", margin: 0 }}>
                       {es ? "Merma muy alta (>15%). Revisa tu técnica de mezcla y vaciado — estás perdiendo mucha resina." : "Waste too high (>15%). Check your mixing and pouring technique — you're losing a lot of resin."}
                     </p>
                   </div>
@@ -422,7 +415,7 @@ export default function ResinCalculatorPage() {
             {/* STEP 4: Costs (optional) */}
             <Card>
               <CardHeader>
-                <CardTitle className="text-base" style={{ color: "#2C2C2C" }}>
+                <CardTitle className="text-base" style={{ color: "var(--ink)" }}>
                   {es ? "4. Costos (opcional)" : "4. Costs (optional)"}
                 </CardTitle>
               </CardHeader>
@@ -448,7 +441,7 @@ export default function ResinCalculatorPage() {
                       <SelectTrigger label={es ? "Moneda" : "Currency"}><SelectValue /></SelectTrigger>
                       <SelectContent>
                         {CURRENCIES.map((c) => (
-                          <SelectItem key={c.code} value={c.code}>{c.flag} {c.code} — {es ? c.label_es : c.label_en}</SelectItem>
+                          <SelectItem key={c.code} value={c.code}>{c.code} — {es ? c.label_es : c.label_en}</SelectItem>
                         ))}
                       </SelectContent>
                     </Select>
@@ -461,8 +454,8 @@ export default function ResinCalculatorPage() {
             </Card>
 
             <FormErrorSummary items={invalidItems} />
-            <div className="flex gap-3">
-              <Button type="submit" variant="primary" className="flex-1 sm:flex-none">
+            <div className={calcActionsClass}>
+              <Button type="submit" variant="primary" className="flex-1 lg:flex-none lg:min-w-44">
                 <Droplets className="h-4 w-4" />
                 {es ? "Calcular" : "Calculate"}
               </Button>
@@ -474,19 +467,18 @@ export default function ResinCalculatorPage() {
           </div>
 
           {/* RIGHT: Results */}
-          <div ref={resultsRef} className="space-y-4 scroll-mt-20">
-            <TipsRotator locale={locale} category="resin" resultsKey={results} />
+          <div ref={resultsRef} className={resultsColumnClass}>
             {results ? (
               <>
                 {/* Warnings */}
                 {results.warnings?.includes("tooDeep") && (
-                  <div style={{ background: "#FEF2F2", border: "1px solid #FCA5A5", borderRadius: 12, padding: "12px 16px", display: "flex", gap: 10 }}>
-                    <AlertTriangle size={16} style={{ color: "#DC2626", flexShrink: 0, marginTop: 1 }} />
+                  <div style={{ background: "var(--danger-tint)", border: "1px solid var(--color-red-200)", borderRadius: 12, padding: "12px 16px", display: "flex", gap: 10 }}>
+                    <AlertTriangle size={16} style={{ color: "var(--danger)", flexShrink: 0, marginTop: 1 }} />
                     <div>
-                      <p style={{ fontSize: 13, fontWeight: 700, color: "#991B1B", margin: "0 0 2px" }}>
+                      <p style={{ fontSize: 13, fontWeight: 700, color: "var(--danger)", margin: "0 0 2px" }}>
                         {es ? "Profundidad excede el límite" : "Depth exceeds pour limit"}
                       </p>
-                      <p style={{ fontSize: 12, color: "#991B1B", margin: 0 }}>
+                      <p style={{ fontSize: 13, color: "var(--danger)", margin: 0 }}>
                         {es
                           ? `Esta resina permite máx. ${typeProps.maxPourMm} mm por colada. Divide en ${results.recommendedPours} coladas de ${results.resinPerLayerMl.toFixed(0)} ml cada una.`
                           : `This resin allows max. ${typeProps.maxPourMm} mm per pour. Split into ${results.recommendedPours} pours of ${results.resinPerLayerMl.toFixed(0)} ml each.`}
@@ -496,13 +488,13 @@ export default function ResinCalculatorPage() {
                 )}
 
                 {results.warnings?.includes("offRatio") && (
-                  <div style={{ background: "#FFFBEB", border: "1px solid #FDE68A", borderRadius: 12, padding: "12px 16px", display: "flex", gap: 10 }}>
-                    <AlertTriangle size={16} style={{ color: "#B45309", flexShrink: 0, marginTop: 1 }} />
+                  <div style={{ background: "var(--warning-tint)", border: "1px solid var(--color-amber-200)", borderRadius: 12, padding: "12px 16px", display: "flex", gap: 10 }}>
+                    <AlertTriangle size={16} style={{ color: "var(--warning-ink)", flexShrink: 0, marginTop: 1 }} />
                     <div>
-                      <p style={{ fontSize: 13, fontWeight: 700, color: "#92400E", margin: "0 0 2px" }}>
+                      <p style={{ fontSize: 13, fontWeight: 700, color: "var(--warning-ink)", margin: "0 0 2px" }}>
                         {es ? "Mezcla fuera de proporción" : "Mix ratio off"}
                       </p>
-                      <p style={{ fontSize: 12, color: "#92400E", margin: 0 }}>
+                      <p style={{ fontSize: 13, color: "var(--warning-ink)", margin: 0 }}>
                         {es
                           ? `La proporción recomendada para esta resina es ${typeProps.defaultRatioA}:${typeProps.defaultRatioB} (A:B). Fuera de esa proporción puede quedar pegajosa y no curar bien.`
                           : `The recommended ratio for this resin is ${typeProps.defaultRatioA}:${typeProps.defaultRatioB} (A:B). Off that ratio it may stay tacky and never fully cure.`}
@@ -522,10 +514,10 @@ export default function ResinCalculatorPage() {
                 />
 
                 {/* Cure time info */}
-                <div style={{ background: "white", border: "1px solid #EDE8E1", borderRadius: 12, padding: "12px 16px" }}>
+                <div style={{ background: "white", border: "1px solid var(--border)", borderRadius: 12, padding: "12px 16px" }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
-                    <Info size={14} style={{ color: "#C9A347" }} />
-                    <p style={{ fontSize: 12, fontWeight: 700, color: "#2C2C2C", margin: 0 }}>
+                    <Info size={14} style={{ color: "var(--gold-ink)" }} />
+                    <p style={{ fontSize: 13, fontWeight: 700, color: "var(--ink)", margin: 0 }}>
                       {es ? "Información del proceso" : "Process info"}
                     </p>
                   </div>
@@ -535,9 +527,9 @@ export default function ResinCalculatorPage() {
                       { label: es ? "Densidad resina" : "Resin density", value: `${results.density} g/ml` },
                       { label: es ? "Coladas necesarias" : "Pours needed", value: `${results.recommendedPours}` },
                     ].map(({ label, value }) => (
-                      <div key={label} style={{ display: "flex", justifyContent: "space-between", fontSize: 12 }}>
-                        <span style={{ color: "#9E998F" }}>{label}</span>
-                        <span style={{ fontWeight: 600, color: "#2C2C2C" }}>{value}</span>
+                      <div key={label} style={{ display: "flex", justifyContent: "space-between", fontSize: 13 }}>
+                        <span style={{ color: "var(--ink-subtle)" }}>{label}</span>
+                        <span style={{ fontWeight: 600, color: "var(--ink)" }}>{value}</span>
                       </div>
                     ))}
                   </div>
@@ -561,16 +553,9 @@ export default function ResinCalculatorPage() {
                 </div>
               </>
             ) : (
-              <div style={{ borderRadius: 16, border: "2px dashed #EDE8E1", background: "white", padding: "48px 24px", textAlign: "center" }}>
-                <Droplets style={{ margin: "0 auto 12px", display: "block", color: "#EDE8E1" }} size={32} />
-                <p style={{ fontSize: 14, fontWeight: 600, color: "#C4BDB5", margin: "0 0 4px" }}>
-                  {es ? "Configura tu proyecto y calcula" : "Set up your project and calculate"}
-                </p>
-                <p style={{ fontSize: 12, color: "#C4BDB5", margin: 0 }}>
-                  {es ? "La receta de materiales aparecerá aquí" : "Materials recipe will appear here"}
-                </p>
-              </div>
+              <ResultsEmpty material="resin" />
             )}
+            <TipsRotator locale={locale} category="resin" resultsKey={results} />
           </div>
         </div>
       </form>

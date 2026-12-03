@@ -13,7 +13,7 @@ export default async function PrivacyPage() {
   const es = locale === "es";
 
   return (
-    <div style={{ minHeight: "100vh", background: "#F5F0EA" }}>
+    <div style={{ minHeight: "100vh", background: "var(--bg)" }}>
       <div className="mx-auto max-w-3xl px-5 py-10">
         {/* Header */}
         <div className="mb-8 flex items-center justify-between">

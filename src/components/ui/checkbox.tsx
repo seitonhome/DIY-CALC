@@ -11,11 +11,12 @@ const Checkbox = React.forwardRef<
   <CheckboxPrimitive.Root
     ref={ref}
     className={cn(
-      "flex h-5 w-5 flex-shrink-0 items-center justify-center rounded border border-stone-300 bg-white",
-      "focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-1",
-      "data-[state=checked]:border-amber-700 data-[state=checked]:bg-amber-700",
+      // 22 px box; the 44 px hit area comes from the <label> that wraps or follows it.
+      "relative flex h-[22px] w-[22px] flex-shrink-0 items-center justify-center rounded-md border-2 border-border-input bg-surface",
+      "after:absolute after:-inset-[11px] after:content-['']",
+      "data-[state=checked]:border-gold-ink data-[state=checked]:bg-gold-ink",
       "disabled:cursor-not-allowed disabled:opacity-50",
-      error && "border-red-400",
+      error && "border-danger",
       className
     )}
     {...props}

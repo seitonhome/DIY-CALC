@@ -1,11 +1,12 @@
 import type { LucideIcon } from "lucide-react";
+import { ListOrdered } from "lucide-react";
 import { cn } from "@/lib/utils/cn";
 
 export interface StepGuideStep {
   icon: LucideIcon;
   title: string;
   description: string;
-  /** Use for safety-critical steps (e.g. lye handling) — renders the badge in red instead of amber. */
+  /** Use for safety-critical steps (e.g. lye handling) — renders the badge in red instead of gold. */
   critical?: boolean;
 }
 
@@ -24,37 +25,38 @@ export function StepGuide({ title, steps, className }: StepGuideProps) {
   if (steps.length === 0) return null;
 
   return (
-    <div className={cn("rounded-xl border border-stone-200 bg-white p-5", className)}>
-      <p className="text-sm font-bold text-stone-900 mb-4">{title}</p>
-      <div>
+    <section aria-label={title} className={cn("animate-rise rounded-2xl border border-border/70 bg-surface p-4 shadow-[var(--shadow-card)] sm:p-5", className)}>
+      <h2 className="mb-4 flex items-center gap-2 text-xl font-semibold leading-7 text-ink">
+        <ListOrdered className="h-5 w-5 text-gold-ink" aria-hidden="true" />
+        {title}
+      </h2>
+      <ol>
         {steps.map((step, i) => {
           const Icon = step.icon;
           const isLast = i === steps.length - 1;
           return (
-            <div key={i} className="flex gap-3 relative">
+            <li key={i} className="relative flex gap-3">
               {!isLast && (
-                <div className="absolute left-[19px] top-10 bottom-0 w-px bg-stone-200" aria-hidden="true" />
+                <div className="absolute left-[19px] top-10 bottom-0 w-px bg-border" aria-hidden="true" />
               )}
               <div
                 className={cn(
-                  "relative z-10 flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full border-2",
-                  step.critical
-                    ? "bg-red-50 border-red-300 text-red-600"
-                    : "bg-amber-50 border-amber-300 text-amber-700"
+                  "relative z-10 flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full border",
+                  step.critical ? "border-red-200 bg-danger-tint text-danger" : "border-amber-200 bg-gold-tint text-gold-ink"
                 )}
               >
-                <Icon className="h-5 w-5" />
+                <Icon className="h-5 w-5" aria-hidden="true" />
               </div>
-              <div className={cn("flex-1 min-w-0", isLast ? "pb-1" : "pb-6")}>
-                <p className="text-sm font-semibold text-stone-900">
-                  {i + 1}. {step.title}
+              <div className={cn("min-w-0 flex-1 pt-1.5", isLast ? "pb-1" : "pb-6")}>
+                <p className={cn("text-base font-semibold leading-6", step.critical ? "text-danger" : "text-ink")}>
+                  <span className="tabular-nums">{i + 1}.</span> {step.title}
                 </p>
-                <p className="text-xs text-stone-500 mt-0.5 leading-relaxed">{step.description}</p>
+                <p className="mt-1 text-sm leading-[22px] text-ink-muted">{step.description}</p>
               </div>
-            </div>
+            </li>
           );
         })}
-      </div>
-    </div>
+      </ol>
+    </section>
   );
 }

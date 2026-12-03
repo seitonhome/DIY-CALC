@@ -13,7 +13,7 @@ export default async function TermsPage() {
   const es = locale === "es";
 
   return (
-    <div style={{ minHeight: "100vh", background: "#F5F0EA" }}>
+    <div style={{ minHeight: "100vh", background: "var(--bg)" }}>
       <div className="mx-auto max-w-3xl px-5 py-10">
         {/* Header */}
         <div className="mb-8 flex items-center justify-between">
@@ -69,7 +69,7 @@ export default async function TermsPage() {
             </section>
 
             <section
-              style={{ background: "#FEF2F2", border: "1px solid #FCA5A5", borderRadius: 12, padding: "16px 18px" }}
+              style={{ background: "var(--danger-tint)", border: "1px solid var(--color-red-200)", borderRadius: 12, padding: "16px 18px" }}
             >
               <h2 className="flex items-center gap-2 text-base font-semibold text-red-800 mb-2">
                 <AlertTriangle className="h-4 w-4 flex-shrink-0" />

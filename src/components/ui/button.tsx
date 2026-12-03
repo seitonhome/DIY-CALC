@@ -5,25 +5,27 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils/cn";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-[15px] font-semibold transition-colors duration-150 disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
-        default: "bg-[#2C2C2C] text-white hover:bg-[#3d3d3d] active:scale-[0.98]",
-        // Ink text on gold: white on #C9A347 was 2.4:1, this is ~7:1 (WCAG AA).
-        primary: "bg-[#C9A347] text-[#1F1D1A] hover:bg-[#B8923A] active:scale-[0.98] shadow-sm",
-        outline: "border border-[#EDE8E1] bg-white text-[#2C2C2C] hover:bg-[#F5F0EA] active:scale-[0.98]",
-        ghost: "text-[#6B6460] hover:bg-[#F5F0EA] active:scale-[0.98]",
-        destructive: "bg-red-600 text-white hover:bg-red-700 active:scale-[0.98]",
-        success: "bg-emerald-600 text-white hover:bg-emerald-700 active:scale-[0.98]",
-        link: "text-[#8A6A1A] underline-offset-4 hover:underline p-0 h-auto",
+        // "secondary": solid ink, for the second action when it needs weight.
+        default: "bg-ink text-white hover:bg-stone-800",
+        // The one gold action per screen. Ink on gold = 7.06:1 (white was 2.38:1).
+        primary: "bg-gold text-ink hover:bg-gold-hover shadow-sm",
+        outline: "border border-border-input bg-surface text-ink hover:bg-stone-50",
+        ghost: "text-ink-muted hover:bg-stone-100 hover:text-ink",
+        destructive: "bg-danger text-white hover:bg-red-600",
+        success: "bg-sage text-white hover:bg-emerald-600",
+        link: "text-gold-ink underline underline-offset-4 decoration-gold/60 hover:decoration-gold-ink p-0 h-auto",
       },
       size: {
-        default: "h-10 px-5 py-2",
-        sm: "h-8 px-3 text-xs",
+        // 48 px on phones, 44 px from lg up; sm never below 40 px.
+        default: "h-12 px-5 lg:h-11",
+        sm: "h-10 px-3.5 text-sm",
         lg: "h-12 px-8 text-base",
         xl: "h-14 px-10 text-lg",
-        icon: "h-10 w-10",
+        icon: "h-11 w-11",
       },
     },
     defaultVariants: {

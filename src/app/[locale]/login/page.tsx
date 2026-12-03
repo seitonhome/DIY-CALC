@@ -53,7 +53,7 @@ export default function LoginPage() {
   }
 
   return (
-    <div style={{ minHeight: "100vh", background: "#F5F0EA", display: "flex", alignItems: "center", justifyContent: "center", padding: "1rem", fontFamily: "system-ui, sans-serif" }}>
+    <div style={{ minHeight: "100vh", background: "var(--bg)", display: "flex", alignItems: "center", justifyContent: "center", padding: "1rem", fontFamily: "system-ui, sans-serif" }}>
       <div style={{ width: "100%", maxWidth: 420 }}>
 
         {/* Logo */}
@@ -61,10 +61,10 @@ export default function LoginPage() {
           <div style={{ display: "flex", justifyContent: "center", marginBottom: 16 }}>
             <Image src="/DIY.png" alt="DIY Calc Pro" width={216} height={216} style={{ borderRadius: 40 }} />
           </div>
-          <h1 style={{ fontSize: 22, fontWeight: 800, color: "#2C2C2C", margin: "0 0 4px", fontFamily: "Georgia, serif" }}>
+          <h1 style={{ fontSize: 22, fontWeight: 800, color: "var(--ink)", margin: "0 0 4px", fontFamily: "Georgia, serif" }}>
             DIY Calc Pro
           </h1>
-          <p style={{ fontSize: 13, color: "#6B6460", margin: 0 }}>{t("subtitle")}</p>
+          <p style={{ fontSize: 13, color: "var(--ink-muted)", margin: 0 }}>{t("subtitle")}</p>
         </div>
 
         {/* Card */}
@@ -96,15 +96,15 @@ export default function LoginPage() {
                 aria-label={showPass ? t("hidePassword") : t("showPassword")}
                 aria-pressed={showPass}
                 aria-controls="login-password"
-                className="focus-visible:outline-2 focus-visible:outline-[#8A6A1A]"
-                style={{ position: "absolute", right: 0, top: 26, width: 44, height: 44, display: "flex", alignItems: "center", justifyContent: "center", background: "none", border: "none", borderRadius: 10, cursor: "pointer", color: "#6B6460" }}
+                className="focus-visible:outline-2 focus-visible:outline-gold-ink"
+                style={{ position: "absolute", right: 0, top: 26, width: 44, height: 44, display: "flex", alignItems: "center", justifyContent: "center", background: "none", border: "none", borderRadius: 10, cursor: "pointer", color: "var(--ink-muted)" }}
               >
                 {showPass ? <EyeOff size={18} aria-hidden="true" /> : <Eye size={18} aria-hidden="true" />}
               </button>
             </div>
 
             <div style={{ textAlign: "right", marginTop: -8 }}>
-              <Link href={`/${locale}/forgot-password`} style={{ fontSize: 13, color: "#8A6A1A", textDecoration: "none", display: "inline-block", padding: "4px 0" }}>
+              <Link href={`/${locale}/forgot-password`} style={{ fontSize: 13, color: "var(--gold-ink)", textDecoration: "none", display: "inline-block", padding: "4px 0" }}>
                 {t("forgot")}
               </Link>
             </div>
@@ -112,7 +112,7 @@ export default function LoginPage() {
             <Turnstile key={captchaKey} onToken={setCaptchaToken} locale={locale} />
 
             {error && (
-              <div role="alert" style={{ background: "#FEF2F2", border: "1px solid #FCA5A5", borderRadius: 10, padding: "10px 14px", fontSize: 13, color: "#991B1B" }}>
+              <div role="alert" style={{ background: "var(--danger-tint)", border: "1px solid var(--color-red-200)", borderRadius: 10, padding: "10px 14px", fontSize: 13, color: "var(--danger)" }}>
                 {error}
               </div>
             )}
@@ -121,7 +121,7 @@ export default function LoginPage() {
               type="submit"
               disabled={isSubmitting}
               style={{
-                width: "100%", padding: "13px", background: "#C9A347", color: "#1F1D1A",
+                width: "100%", padding: "13px", background: "var(--gold)", color: "var(--ink)",
                 border: "none", borderRadius: 10, fontSize: 14, fontWeight: 700,
                 cursor: isSubmitting ? "not-allowed" : "pointer", opacity: isSubmitting ? 0.7 : 1,
                 boxShadow: "0 4px 16px #C9A34755"
@@ -133,9 +133,9 @@ export default function LoginPage() {
 
         </div>
 
-        <p style={{ marginTop: 20, textAlign: "center", fontSize: 13, color: "#6B6460" }}>
+        <p style={{ marginTop: 20, textAlign: "center", fontSize: 13, color: "var(--ink-muted)" }}>
           {t("noAccount")}{" "}
-          <Link href={`/${locale}/register`} style={{ fontWeight: 600, color: "#8A6A1A", textDecoration: "none", display: "inline-block", padding: "4px 0" }}>
+          <Link href={`/${locale}/register`} style={{ fontWeight: 600, color: "var(--gold-ink)", textDecoration: "none", display: "inline-block", padding: "4px 0" }}>
             {t("register")}
           </Link>
         </p>

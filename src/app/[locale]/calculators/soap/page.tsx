@@ -14,6 +14,7 @@ import { ResultPanel } from "@/components/ui/result-panel";
 import { TooltipHelp } from "@/components/ui/tooltip";
 import { StepGuide, type StepGuideStep } from "@/components/ui/step-guide";
 import { TipsRotator } from "@/components/ui/tips-rotator";
+import { CalcHeader, ResultsEmpty, calcActionsClass, resultsColumnClass } from "@/components/ui/calculator-shell";
 import { calculateSoap, SOAP_TYPES, OIL_PROPERTIES, type SoapCalculationResult } from "@/lib/calculations/soap";
 import { exportCalculationPDF } from "@/lib/pdf/export";
 import type { SoapInputs, CalculationResults, Locale } from "@/types";
@@ -172,20 +173,14 @@ export default function SoapCalculatorPage() {
 
   return (
     <AppLayout title={t("title")}>
-      <div className="mb-6">
-        <div className="flex items-center gap-2 mb-1">
-          <Sparkles className="h-5 w-5 text-pink-500" />
-          <h1 className="text-xl font-bold text-stone-900">{t("title")}</h1>
-        </div>
-        <p className="text-sm text-stone-500">{t("subtitle")}</p>
-      </div>
+      <CalcHeader material="soap" title={t("title")} subtitle={t("subtitle")} />
 
       <form noValidate onSubmit={handleSubmit(onSubmit, onInvalid)}>
-        <div className="grid gap-6 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-4">
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-start lg:gap-8">
+          <div className="min-w-0 space-y-4 lg:col-span-7">
             <Card>
               <CardContent className="pt-5 space-y-4">
-                <Input label={tCommon("productName")} placeholder="Ej: Jabón lavanda" {...register("productName")} />
+                <Input label={tCommon("productName")} placeholder={tCommon("placeholders.soap")} {...register("productName")} />
                 <div className="grid gap-4 sm:grid-cols-2">
                   <Controller control={control} name="soapType" render={({ field }) => (
                     <Select onValueChange={field.onChange} value={field.value}>
@@ -201,17 +196,17 @@ export default function SoapCalculatorPage() {
                 </div>
 
                 {/* Soap type info card */}
-                <div style={{ borderRadius: 12, border: "2px solid #C9A34744", background: "linear-gradient(135deg, #F5F0EA 0%, #FFF9EE 100%)", padding: "14px 18px", display: "flex", gap: 12 }}>
-                  <span style={{ fontSize: 24, flexShrink: 0 }}>🧼</span>
+                <div style={{ borderRadius: 12, border: "2px solid color-mix(in srgb, var(--gold) 27%, transparent)", background: "linear-gradient(135deg, var(--bg) 0%, var(--surface-warm) 100%)", padding: "14px 18px", display: "flex", gap: 12 }}>
+                  <Sparkles className="h-6 w-6 flex-shrink-0 text-mat-soap" aria-hidden="true" />
                   <div>
-                    <p style={{ fontSize: 12, fontWeight: 700, color: "#A8862A", margin: "0 0 4px" }}>
+                    <p style={{ fontSize: 13, fontWeight: 700, color: "var(--gold-ink)", margin: "0 0 4px" }}>
                       {locale === "es" ? soapData.label_es : soapData.label_en}
                     </p>
-                    <p style={{ fontSize: 12, color: "#6B6460", margin: "0 0 6px", lineHeight: 1.5 }}>
+                    <p style={{ fontSize: 13, color: "var(--ink-muted)", margin: "0 0 6px", lineHeight: 1.5 }}>
                       {locale === "es" ? soapData.desc_es : soapData.desc_en}
                     </p>
                     {soapData.curingDays > 0 && (
-                      <p style={{ fontSize: 11, color: "#9E998F", margin: 0 }}>
+                      <p style={{ fontSize: 13, color: "var(--ink-subtle)", margin: 0 }}>
                         ⏱ {locale === "es" ? `Curado: ${soapData.curingDays} días` : `Curing: ${soapData.curingDays} days`}
                         {" · "}
                         {locale === "es" ? `Fragancia máx: ${soapData.maxFragrancePct}%` : `Max fragrance: ${soapData.maxFragrancePct}%`}
@@ -237,7 +232,7 @@ export default function SoapCalculatorPage() {
                     {[
                       { field: "olivePct",      label_es: "Aceite de oliva",       label_en: "Olive oil",        hint_es: "Suavidad — 30–70%", hint_en: "Softness — 30–70%" },
                       { field: "coconutPct",    label_es: "Aceite de coco",        label_en: "Coconut oil",      hint_es: "Espuma — 20–35%",   hint_en: "Lather — 20–35%" },
-                      { field: "castorPct",     label_es: "Aceite de ricino ★",    label_en: "Castor oil ★",     hint_es: "Espuma cremosa — 5–15%", hint_en: "Creamy lather — 5–15%" },
+                      { field: "castorPct",     label_es: "Aceite de ricino",    label_en: "Castor oil",     hint_es: "Espuma cremosa — 5–15%", hint_en: "Creamy lather — 5–15%" },
                       { field: "palmPct",       label_es: "Aceite de palma",       label_en: "Palm oil",         hint_es: "Dureza — 15–30%",   hint_en: "Hardness — 15–30%" },
                       { field: "sheaPct",       label_es: "Manteca de karité",     label_en: "Shea butter",      hint_es: "Acondicionador — 5–15%", hint_en: "Conditioning — 5–15%" },
                       { field: "cocoaPct",      label_es: "Manteca de cacao",      label_en: "Cocoa butter",     hint_es: "Dureza — 5–15%",    hint_en: "Hardness — 5–15%" },
@@ -264,9 +259,9 @@ export default function SoapCalculatorPage() {
                     const total = (watch("olivePct")||0)+(watch("coconutPct")||0)+(watch("palmPct")||0)+(watch("sheaPct")||0)+(watch("cocoaPct")||0)+(watch("castorPct")||0)+(watch("lardPct")||0)+(watch("tallowPct")||0)+(watch("sunflowerPct")||0)+(watch("avocadoPct")||0)+(watch("riceBranPct")||0)+(watch("sweetAlmondPct")||0)+(watch("otherOilsPct")||0);
                     const ok = total >= 99 && total <= 101;
                     return (
-                      <div style={{ borderRadius: 8, padding: "8px 12px", background: ok ? "#ECFDF5" : "#FEF2F2", border: `1px solid ${ok ? "#A7F3D0" : "#FCA5A5"}`, fontSize: 12, color: ok ? "#065F46" : "#991B1B", fontWeight: 600 }}>
+                      <div style={{ borderRadius: 8, padding: "8px 12px", background: ok ? "var(--sage-tint)" : "var(--danger-tint)", border: `1px solid ${ok ? "var(--color-emerald-200)" : "var(--color-red-200)"}`, fontSize: 13, color: ok ? "var(--sage)" : "var(--danger)", fontWeight: 600 }}>
                         {locale === "es" ? `Total aceites: ${total}%` : `Total oils: ${total}%`}
-                        {" — "}{ok ? (locale === "es" ? "✓ correcto" : "✓ correct") : (locale === "es" ? "⚠ debe sumar 100%" : "⚠ must sum to 100%")}
+                        {" — "}{ok ? (locale === "es" ? "correcto" : "correct") : (locale === "es" ? "debe sumar 100%" : "must sum to 100%")}
                       </div>
                     );
                   })()}
@@ -357,7 +352,7 @@ export default function SoapCalculatorPage() {
                       <SelectTrigger label={tCommon("currency")}><SelectValue /></SelectTrigger>
                       <SelectContent>
                         {CURRENCIES.map((c) => (
-                          <SelectItem key={c.code} value={c.code}>{c.flag} {c.code} — {locale === "es" ? c.label_es : c.label_en}</SelectItem>
+                          <SelectItem key={c.code} value={c.code}>{c.code} — {locale === "es" ? c.label_es : c.label_en}</SelectItem>
                         ))}
                       </SelectContent>
                     </Select>
@@ -373,8 +368,8 @@ export default function SoapCalculatorPage() {
             </Card>
 
             <FormErrorSummary items={invalidItems} />
-            <div className="flex gap-3">
-              <Button type="submit" variant="primary" className="flex-1 sm:flex-none">
+            <div className={calcActionsClass}>
+              <Button type="submit" variant="primary" className="flex-1 lg:flex-none lg:min-w-44">
                 <Sparkles className="h-4 w-4" />{tCommon("calculate")}
               </Button>
               <Button type="button" variant="outline" onClick={() => { reset(); setResults(null); }}>
@@ -383,8 +378,7 @@ export default function SoapCalculatorPage() {
             </div>
           </div>
 
-          <div ref={resultsRef} className="space-y-4 scroll-mt-20">
-            <TipsRotator locale={locale} category="soap" resultsKey={results} />
+          <div ref={resultsRef} className={resultsColumnClass}>
             {results ? (
               <>
                 {results.warnings?.includes("highFragrance") && (
@@ -412,11 +406,9 @@ export default function SoapCalculatorPage() {
                 </div>
               </>
             ) : (
-              <div className="rounded-xl border border-dashed border-stone-200 bg-white py-14 text-center">
-                <Sparkles className="mx-auto h-8 w-8 text-stone-200 mb-3" />
-                <p className="text-sm text-stone-400">{tCommon("noResults")}</p>
-              </div>
+              <ResultsEmpty material="soap" />
             )}
+            <TipsRotator locale={locale} category="soap" resultsKey={results} />
           </div>
         </div>
       </form>

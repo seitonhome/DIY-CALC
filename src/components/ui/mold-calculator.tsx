@@ -149,27 +149,27 @@ export function MoldCalculator({ locale, onVolume }: Props) {
   }
 
   const inputStyle = {
-    border: "1px solid #EDE8E1",
+    border: "1px solid var(--border)",
     borderRadius: 8,
     padding: "8px 10px",
     fontSize: 16,
-    color: "#2C2C2C",
+    color: "var(--ink)",
     background: "white",
     width: "100%",
     outline: "none",
   } as const;
 
   const labelStyle = {
-    fontSize: 12,
+    fontSize: 13,
     fontWeight: 600,
-    color: "#6B6460",
+    color: "var(--ink-muted)",
     display: "block",
     marginBottom: 4,
   } as const;
 
   return (
-    <div style={{ background: "#F5F0EA", borderRadius: 12, padding: 16, border: "1px solid #EDE8E1" }}>
-      <p style={{ fontSize: 12, fontWeight: 700, color: "#A8862A", marginBottom: 12, textTransform: "uppercase", letterSpacing: "0.05em" }}>
+    <div style={{ background: "var(--bg)", borderRadius: 12, padding: 16, border: "1px solid var(--border)" }}>
+      <p style={{ fontSize: 13, fontWeight: 700, color: "var(--gold-ink)", marginBottom: 12, textTransform: "uppercase", letterSpacing: "0.05em" }}>
         {es ? "Calculadora de volumen del molde" : "Mold volume calculator"}
       </p>
 
@@ -189,7 +189,7 @@ export function MoldCalculator({ locale, onVolume }: Props) {
             ))}
           </select>
         </div>
-        <div style={{ background: "white", border: "1px solid #EDE8E1", borderRadius: 8, padding: "4px 8px", flexShrink: 0 }}>
+        <div style={{ background: "white", border: "1px solid var(--border)", borderRadius: 8, padding: "4px 8px", flexShrink: 0 }}>
           <ShapeDiagram shape={shape} />
         </div>
       </div>
@@ -211,7 +211,7 @@ export function MoldCalculator({ locale, onVolume }: Props) {
                   style={{ ...inputStyle, paddingRight: 32 }}
                   placeholder="0"
                 />
-                <span style={{ position: "absolute", right: 8, top: "50%", transform: "translateY(-50%)", fontSize: 11, color: "#C4BDB5", pointerEvents: "none" }}>
+                <span style={{ position: "absolute", right: 8, top: "50%", transform: "translateY(-50%)", fontSize: 13, color: "var(--ink-subtle)", pointerEvents: "none" }}>
                   {meta.suffix}
                 </span>
               </div>
@@ -222,14 +222,14 @@ export function MoldCalculator({ locale, onVolume }: Props) {
 
       {/* Special instruction for irregular */}
       {shape === "irregular" && (
-        <div style={{ background: "white", border: "1px solid #EDE8E1", borderRadius: 8, padding: "8px 12px", marginBottom: 12 }}>
-          <p style={{ fontSize: 11, color: "#6B6460", margin: "0 0 4px", lineHeight: 1.5 }}>
+        <div style={{ background: "white", border: "1px solid var(--border)", borderRadius: 8, padding: "8px 12px", marginBottom: 12 }}>
+          <p style={{ fontSize: 13, color: "var(--ink-muted)", margin: "0 0 4px", lineHeight: 1.5 }}>
             {es ? "1. Pesa el molde vacío en una báscula de cocina y anota el peso." : "1. Weigh the empty mold on a kitchen scale and write down the weight."}
           </p>
-          <p style={{ fontSize: 11, color: "#6B6460", margin: "0 0 4px", lineHeight: 1.5 }}>
+          <p style={{ fontSize: 13, color: "var(--ink-muted)", margin: "0 0 4px", lineHeight: 1.5 }}>
             {es ? "2. Llena el molde con agua hasta el tope y vuelve a pesarlo." : "2. Fill the mold with water to the top and weigh it again."}
           </p>
-          <p style={{ fontSize: 11, color: "#6B6460", margin: 0, lineHeight: 1.5 }}>
+          <p style={{ fontSize: 13, color: "var(--ink-muted)", margin: 0, lineHeight: 1.5 }}>
             {es
               ? "3. Resta el primer peso al segundo: esa diferencia en gramos es el volumen del molde en mililitros (1 g de agua = 1 ml)."
               : "3. Subtract the first weight from the second: that difference in grams is the mold's volume in milliliters (1 g of water = 1 ml)."}
@@ -239,16 +239,16 @@ export function MoldCalculator({ locale, onVolume }: Props) {
 
       {/* Result */}
       {volume !== null && volume > 0 ? (
-        <div style={{ background: "white", borderRadius: 10, padding: "10px 14px", border: "1.5px solid #C9A347", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <span style={{ fontSize: 13, color: "#6B6460" }}>{es ? "Volumen del molde" : "Mold volume"}</span>
+        <div style={{ background: "white", borderRadius: 10, padding: "10px 14px", border: "1.5px solid var(--gold)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          <span style={{ fontSize: 13, color: "var(--ink-muted)" }}>{es ? "Volumen del molde" : "Mold volume"}</span>
           <div style={{ textAlign: "right" }}>
-            <span style={{ fontSize: 18, fontWeight: 800, color: "#A8862A" }}>{volume.toFixed(0)} ml</span>
-            <span style={{ fontSize: 11, color: "#C4BDB5", display: "block" }}>{(volume / 1000).toFixed(3)} L</span>
+            <span style={{ fontSize: 18, fontWeight: 800, color: "var(--gold-ink)" }}>{volume.toFixed(0)} ml</span>
+            <span style={{ fontSize: 13, color: "var(--ink-subtle)", display: "block" }}>{(volume / 1000).toFixed(3)} L</span>
           </div>
         </div>
       ) : (
         <div style={{ textAlign: "center", padding: "8px 0" }}>
-          <p style={{ fontSize: 12, color: "#C4BDB5", margin: 0 }}>
+          <p style={{ fontSize: 13, color: "var(--ink-subtle)", margin: 0 }}>
             {es ? "Ingresa las dimensiones para calcular el volumen" : "Enter dimensions to calculate volume"}
           </p>
         </div>
