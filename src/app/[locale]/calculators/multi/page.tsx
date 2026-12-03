@@ -340,7 +340,7 @@ export default function MultiCalculatorPage() {
 
                 <ResultPanel results={results} locale={locale} currency={currency} hideCostDistribution />
 
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
                   <Button variant="outline" className="flex-1" onClick={handleSave} loading={saving} disabled={saved}>
                     <Save className="h-4 w-4" />{saveFailed ? tCommon("saveFailed") : saved ? tCommon("saved") : tCommon("save")}
                   </Button>
